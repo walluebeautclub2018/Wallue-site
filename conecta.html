@@ -188,9 +188,9 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <section class="panel" style="margin:0 auto 24px;max-width:980px">
 <h2 style="color:var(--purple);margin-top:0">Carteira de créditos para conexões</h2>
 <p>O cliente não paga para solicitar um serviço. Para profissionais e salões, o desbloqueio individual de cada contato autorizado custa <strong>R$ 2,29 por indicação</strong>. Também estão disponíveis os pacotes de <strong>15 créditos por R$ 16,99</strong> e <strong>20 créditos por R$ 25,90</strong>.</p>
-<p class="fine">Um crédito libera um contato. Os créditos são pré-pagos e não expiram enquanto não forem utilizados. A compra não garante quantidade de clientes ou contratações. A busca e a visualização de perfis continuam gratuitas.</p>
+<p class="fine">Os créditos são pré-pagos e não expiram enquanto não forem utilizados.</p>
 
-<p class="fine">Disponível para profissionais e salões associados com assinatura ativa. A assinatura mensal da plataforma continua separada da compra de créditos.</p>
+
 
 </section>
 <section class="panel hidden" id="registrationPanel" aria-label="Cadastro ou entrada">
@@ -281,13 +281,13 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <section class="feature-panel hidden" id="creditWalletPanel">
 <div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
 <h3>Minha carteira de créditos</h3>
-<p class="fine">Use créditos para desbloquear contatos de clientes que autorizaram o compartilhamento. Um crédito libera um contato.</p>
+<p class="fine">Use seus créditos para desbloquear contatos de clientes que autorizaram o compartilhamento.</p>
 <div class="feature-item"><strong>Saldo disponível</strong><div id="creditWalletBalance" style="font-size:30px;font-weight:800;color:var(--purple)">— créditos</div><p class="fine" id="creditWalletStatus">Consultando sua carteira…</p></div>
 <div class="feature-actions"><button type="button" id="buyCreditPack15Button" class="primary">Comprar 15 créditos — R$ 16,99</button><button type="button" id="buyCreditPack20Button" class="primary">Comprar 20 créditos — R$ 25,90</button></div>
 <h4 style="color:var(--purple)">Indicações disponíveis para desbloqueio</h4>
 <div id="chargeableReferrals" class="feature-list"></div>
 <div id="creditWalletMessage" class="feature-message hidden" role="status" aria-live="polite"></div>
-<p class="fine">Créditos pré-pagos não expiram enquanto não utilizados. A compra não garante volume de indicações. A assinatura mensal da plataforma é independente.</p>
+
 </section>
 <section class="feature-panel hidden" id="myProfilePanel"><h3>Meu perfil</h3><p class="fine">Confira as informações apresentadas no seu perfil Wallue.</p><div id="profilePreview" class="feature-item"></div><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div></section>
 <section class="feature-panel hidden" id="profileEditPanel"><h3>Atualizar cadastro</h3><p class="fine">Altere seus dados e salve as atualizações.</p><div class="feature-form"><div><label for="editFullName">Nome completo</label><input id="editFullName" maxlength="120"></div><div id="editCompanyWrap" class="hidden"><label for="editCompanyName">Nome da empresa</label><input id="editCompanyName" maxlength="150"></div><div><label for="editCity">Cidade</label><input id="editCity" maxlength="100"></div><div><label for="editNeighborhood">Bairro</label><input id="editNeighborhood" maxlength="100"></div><div><label for="editWhatsapp">WhatsApp</label><input id="editWhatsapp" type="tel" maxlength="20"></div><div><label for="editService">Profissão, serviço ou interesse</label><input id="editService" maxlength="150"></div><div class="wide" id="editInstagramWrap"><label for="editInstagram">Instagram (opcional)</label><input id="editInstagram" type="url" placeholder="https://www.instagram.com/seuperfil/"></div></div><div class="feature-actions"><button type="button" id="saveProfileButton">Salvar alterações</button><button type="button" data-member-view="menu">Voltar ao menu</button></div><div id="profileEditMessage" class="feature-message hidden"></div></section><section class="panel hidden" id="mediaPanel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
@@ -334,7 +334,12 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
   <details><summary>Quem pode se cadastrar?</summary><p>Clientes, profissionais autônomos, proprietários de salão e empresas, conforme as opções de cadastro e planos disponíveis.</p></details>
   <details><summary>Meu telefone, WhatsApp e e-mail ficam públicos?</summary><p>Não. Dados privados não devem aparecer nos cards públicos nem nas imagens. O compartilhamento segue o fluxo autorizado da plataforma.</p></details>
   <details><summary>Posso colocar meu WhatsApp ou e-mail nas fotos?</summary><p>Não. Imagens com telefone, WhatsApp, e-mail, QR Code ou links de contato são proibidas e podem ser reprovadas ou removidas.</p></details>
-  <details><summary>O que posso publicar no meu perfil?</summary><p>Imagens e informações relacionadas aos serviços e trabalhos realizados, respeitando as regras de conteúdo, privacidade e autorização de uso de imagem.</p></details>
+  <details><summary>O que posso publicar no meu perfil?</summary><p>Você pode incluir suas informações profissionais, fotos dos seus trabalhos e a descrição dos serviços que realiza, sempre respeitando as regras de conteúdo, privacidade e autorização de uso de imagem.</p></details>
+  <details><summary>O que o associado profissional autônomo, esteticista ou dono de salão pode fazer ao se associar?</summary><p>Ao se associar, você pode criar e manter seu perfil profissional na Wallue Conecta, apresentar suas informações de atuação, informar os serviços que oferece e publicar fotos dos seus trabalhos. A Wallue Conecta organiza e disponibiliza essas informações na própria plataforma para ampliar a visibilidade dos perfis e facilitar que clientes conheçam os serviços e encontrem profissionais e salões. A divulgação não garante quantidade de contatos, clientes ou contratações.</p></details>
+  <details><summary>A busca de profissionais e a visualização dos perfis são gratuitas?</summary><p>Sim. A busca e a visualização dos perfis continuam gratuitas para os clientes.</p></details>
+  <details><summary>Os créditos têm validade?</summary><p>Os créditos são pré-pagos e não expiram enquanto não forem utilizados.</p></details>
+  <details><summary>A compra de créditos garante clientes ou contratações?</summary><p>Não. A compra não garante quantidade de clientes, contatos ou contratações.</p></details>
+  <details><summary>Quem pode comprar créditos e como funciona a mensalidade?</summary><p>A compra de créditos está disponível para profissionais e salões associados com assinatura ativa. A assinatura mensal da plataforma é cobrada separadamente e não está incluída nos créditos.</p></details>
   <details><summary>O crédito garante que vou conseguir um cliente?</summary><p>Não. O crédito permite desbloquear um contato elegível, mas não garante resposta, contratação ou prestação do serviço.</p></details>
   <details><summary>Como funciona a relação depois da conexão?</summary><p>A Wallue Conecta facilita a aproximação. A negociação e a execução do serviço são tratadas diretamente entre as partes.</p></details>
   <button type="button" class="info-close-button" data-info-close>Fechar</button>
@@ -367,7 +372,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </section>
 
 </main>
-<footer><strong>WALLUE CONECTA</strong><div>Conexões que transformam.</div><p style="margin:14px auto 0;font-size:14px;line-height:1.6">Dúvidas ou precisa de ajuda? Fale com nossa equipe:<br><a href="mailto:suporte.conecta@wallue.com.br" style="color:inherit;font-weight:700;text-decoration:underline">suporte.conecta@wallue.com.br</a></p></footer>
+<footer><strong>WALLUE CONECTA</strong><div>Conexões que transformam.</div><p style="margin:14px auto 0;font-size:14px;line-height:1.6">Entre em contato com a Wallue Conecta:<br><a href="mailto:wallueconecta@wallue.com.br" style="color:inherit;font-weight:700;text-decoration:underline">wallueconecta@wallue.com.br</a></p></footer>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 document.querySelectorAll('#regras-faq [data-info-panel]').forEach(button=>{
