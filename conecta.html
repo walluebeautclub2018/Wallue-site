@@ -190,7 +190,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p>O cliente não paga para solicitar um serviço. Para profissionais e salões, o desbloqueio de cada contato autorizado custa <strong>R$ 2,29 por indicação</strong>. Também haverá o <strong>pacote de 12 créditos por R$ 16,99</strong>.</p>
 <p class="fine">Um crédito libera um contato. Os créditos são pré-pagos e não expiram enquanto não forem utilizados. A compra não garante quantidade de clientes ou contratações. A busca e a visualização de perfis continuam gratuitas.</p>
 
-<p class="fine">Disponível para profissionais e salões associados. A assinatura mensal da plataforma continua separada da compra de créditos.</p>
+<p class="fine">Disponível para profissionais e salões associados com assinatura ativa. A assinatura mensal da plataforma continua separada da compra de créditos.</p>
+<div class="feature-actions"><button type="button" class="primary" id="openCreditWalletAccess">Acessar carteira de créditos</button></div>
 </section>
 <section class="panel hidden" id="registrationPanel" aria-label="Cadastro ou entrada">
 <div id="selectedPlanNotice" class="message" style="display:block;margin:0 0 16px">Escolha uma modalidade ou entre na sua conta.</div>
@@ -526,24 +527,29 @@ document.querySelectorAll('[data-plan]').forEach(button=>button.addEventListener
 }));
 document.querySelectorAll('[data-profile]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.profile;const plans={professional:'professional_monthly',salon:'salon_monthly',client:'client_monthly',company:'company_monthly'};const labels={professional:'Profissional autônomo',salon:'Salão de beleza',client:'Cliente',company:'Empresa'};const prices={professional:'R$ 16,99/mês',salon:'R$ 16,99/mês',client:'R$ 4,99/mês',company:'R$ 16,99/mês'};openSignup(target,plans[target],'Perfil: '+labels[target]+' — '+prices[target]+'. Informe seu e-mail para pagar. O formulário de cadastro será liberado após a confirmação do Mercado Pago.');}));
 function openSignup(profile,planCode,notice){
+  const panel=document.getElementById('registrationPanel');
   selectedPlanCode=planCode||'';
   approvedCheckoutToken='';
-  preCheckoutPanel.classList.remove('hidden');
+  // Troca o fluxo de login/cadastro por uma única ficha limpa.
   document.getElementById('authForm').classList.add('hidden');
+  document.getElementById('signupFields').classList.add('hidden');
+  document.getElementById('consentWrap').classList.add('hidden');
   document.getElementById('paidCheckoutNotice').classList.add('hidden');
+  document.getElementById('email').readOnly=false;
+  document.getElementById('email').value='';
+  document.getElementById('password').value='';
+  preCheckoutPanel.classList.remove('hidden');
   document.getElementById('checkoutEmail').value='';
   document.getElementById('checkoutProfile').value=profile||'';
   document.getElementById('profile').value=profile||'professional';
-  syncProfileFields();
   setMode('signup');
-  // O formulário completo permanece bloqueado até o Mercado Pago confirmar o checkout.
   document.getElementById('authForm').classList.add('hidden');
   document.getElementById('signupFields').classList.add('hidden');
   document.getElementById('consentWrap').classList.add('hidden');
   selectedPlanNotice.textContent=notice;
   selectedPlanNotice.style.display='block';
-  document.getElementById('registrationPanel').classList.remove('hidden');
-  document.getElementById('registrationPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  panel.classList.remove('hidden');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function openPlanSelection(){
@@ -576,13 +582,21 @@ document.getElementById('checkoutProfile').addEventListener('change',()=>{
 
 document.getElementById('openLoginButton').addEventListener('click',()=>{
   selectedPlanCode='';
-  document.getElementById('registrationPanel').classList.remove('hidden');
-  document.getElementById('authForm').classList.remove('hidden');
+  approvedCheckoutToken='';
+  const panel=document.getElementById('registrationPanel');
   document.getElementById('preCheckoutPanel').classList.add('hidden');
+  document.getElementById('paidCheckoutNotice').classList.add('hidden');
   document.getElementById('signupFields').classList.add('hidden');
+  document.getElementById('consentWrap').classList.add('hidden');
+  document.getElementById('email').readOnly=false;
+  document.getElementById('email').value='';
+  document.getElementById('password').value='';
+  document.getElementById('authForm').classList.remove('hidden');
   setMode('login');
   selectedPlanNotice.textContent='Entre com o e-mail e a senha da sua conta.';
-  document.getElementById('registrationPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  selectedPlanNotice.style.display='block';
+  panel.classList.remove('hidden');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
 });
 function setMode(next){mode=next;signupFields.classList.toggle('hidden',mode!=='signup');document.getElementById('consentWrap').classList.toggle('hidden',mode!=='signup');document.getElementById('consent').required=mode==='signup';document.getElementById('fullName').required=mode==='signup';document.getElementById('profile').required=mode==='signup';document.getElementById('city').required=mode==='signup';document.getElementById('whatsapp').required=mode==='signup';syncProfileFields();document.getElementById('companyName').required=mode==='signup'&&document.getElementById('profile').value==='company';document.getElementById('neighborhood').required=mode==='signup'&&document.getElementById('profile').value!=='company';document.getElementById('password').autocomplete=mode==='login'?'current-password':'new-password';submitButton.textContent=mode==='login'?'Entrar':mode==='recovery'?'Salvar nova senha':'Criar minha conta';document.getElementById('forgotPasswordButton').style.display=mode==='login'?'block':'none';message.style.display='none'}
 document.getElementById('forgotPasswordButton').addEventListener('click',async()=>{
@@ -1020,7 +1034,24 @@ async function startCreditCheckout(kind,referralId,button){
  }catch(error){message.textContent=error.message||'Não foi possível iniciar a compra. A carteira permanece sem cobrança.';message.classList.remove('hidden');message.classList.add('error');button.disabled=false;button.textContent=old;}
 }
 document.getElementById('buyCreditPackButton').addEventListener('click',event=>startCreditCheckout('credit_pack_12',null,event.currentTarget));
-
+document.getElementById('openCreditWalletAccess').addEventListener('click',async()=>{
+ const button=document.getElementById('openCreditWalletAccess');
+ button.disabled=true;
+ try{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){document.getElementById('openLoginButton').click();return;}
+  await openMemberAreas(session.user);
+  if(['professional','salon'].includes(signedInProfile)){
+    showMemberView('wallet');
+    document.getElementById('creditWalletPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  }else{
+    showFeatureMessage('directoryMessage','A carteira de créditos está disponível somente para profissionais e salões associados com assinatura ativa.',true);
+    document.getElementById('memberHub').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+ }catch(error){
+  showFeatureMessage('directoryMessage',error.message||'Não foi possível abrir a carteira agora.',true);
+ }finally{button.disabled=false;}
+});
 
 document.getElementById('searchDirectory').addEventListener('click',loadDirectory);
 document.getElementById('publishOpportunity').addEventListener('click',async()=>{const btn=document.getElementById('publishOpportunity');btn.disabled=true;try{const title=document.getElementById('oppTitle').value.trim(),description=document.getElementById('oppDescription').value.trim(),category=document.getElementById('oppCategory').value.trim(),city=document.getElementById('oppCity').value.trim();if(title.length<3||description.length<10||category.length<2||city.length<2)throw new Error('Preencha título, descrição, categoria e cidade.');if(!document.getElementById('oppConsent').checked)throw new Error('Autorize a publicação antes de continuar.');const type=document.getElementById('oppType').value;const publisher_type=signedInProfile==='company'?'empresa':'profissional';const {error}=await supabase.from('opportunities').insert({publisher_user_id:signedInUser.id,publisher_type,opportunity_type:type,title,description,category,city,neighborhood:document.getElementById('oppNeighborhood').value.trim()||null,contact_method:'platform',status:'published',consent_to_publish:true});if(error)throw error;showFeatureMessage('publishMessage','Oportunidade publicada com sucesso!');['oppTitle','oppDescription','oppCategory','oppCity','oppNeighborhood'].forEach(id=>document.getElementById(id).value='');document.getElementById('oppConsent').checked=false;await loadOpportunities();}catch(err){showFeatureMessage('publishMessage',err.message||'Não foi possível publicar.',true);}finally{btn.disabled=false;}});
