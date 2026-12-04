@@ -989,10 +989,25 @@ async function openMemberAreas(user,target='auto'){
   }
 }
 async function refreshCreditBalance(){
- const {data:ledger,error}=await supabase.from('wallue_referral_credit_ledger').select('credits_delta').eq('user_id',signedInUser.id);
+ const {data:ledger,error}=await supabase.from('wallue_referral_credit_ledger')
+  .select('id,credits_delta,expires_at,transaction_type,source_credit_id')
+  .eq('user_id',signedInUser.id);
  if(error)throw error;
- const total=Math.max(0,(ledger||[]).reduce((sum,row)=>sum+Number(row.credits_delta||0),0));
- const label=total+' '+(total===1?'crédito disponível':'créditos disponíveis');
+ const rows=ledger||[],now=Date.now();
+ const debits=new Map();
+ rows.filter(row=>Number(row.credits_delta)<0&&row.source_credit_id)
+  .forEach(row=>debits.set(row.source_credit_id,(debits.get(row.source_credit_id)||0)+Math.abs(Number(row.credits_delta))));
+ let bonus=0,purchased=0;
+ rows.filter(row=>Number(row.credits_delta)>0&&['monthly_bonus','purchase_credit'].includes(row.transaction_type))
+  .forEach(row=>{
+   if(row.expires_at&&new Date(row.expires_at).getTime()<=now)return;
+   const available=Math.max(0,Number(row.credits_delta)-Number(debits.get(row.id)||0));
+   if(row.transaction_type==='monthly_bonus')bonus+=available;
+   else purchased+=available;
+  });
+ const total=bonus+purchased;
+ const label=total+' '+(total===1?'crédito disponível':'créditos disponíveis')+
+  ' · '+bonus+' bônus · '+purchased+' comprados';
  const profileBalance=document.getElementById('profileCreditBalance');if(profileBalance)profileBalance.textContent=label;
  const walletBalance=document.getElementById('creditWalletBalance');if(walletBalance)walletBalance.textContent=label;
  return total;
