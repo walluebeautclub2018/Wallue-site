@@ -720,10 +720,13 @@ if(paidRecoveryMode){
 }
 if(result.error) throw result.error;
 if(!result.data.user?.id) throw new Error('Não foi possível identificar a conta criada. Verifique o e-mail antes de tentar novamente.');
-const {data:finalized,error:finalizeError}=isFreeJobSeeker
- ? await supabase.functions.invoke('finalize-free-job-seeker-registration')
- : await supabase.functions.invoke('finalize-paid-registration',{body:{token:approvedCheckoutToken,user_id:result.data.user.id}});
-if(finalizeError||(isFreeJobSeeker?!finalized?.ok:!finalized?.subscription_linked)) throw new Error(finalized?.error||'A conta foi criada, mas não conseguimos concluir a ativação. Procure o suporte antes de tentar novamente.');
+if(!isFreeJobSeeker){
+ const {data:finalized,error:finalizeError}=await supabase.functions.invoke('finalize-paid-registration',{body:{token:approvedCheckoutToken,user_id:result.data.user.id}});
+ if(finalizeError||!finalized?.subscription_linked) throw new Error(finalized?.error||'A conta foi criada, mas não conseguimos vincular a assinatura. Não tente pagar novamente; procure o suporte.');
+}else if(result.data.session){
+ const {data:finalized,error:finalizeError}=await supabase.functions.invoke('finalize-free-job-seeker-registration');
+ if(finalizeError||!finalized?.ok) throw new Error(finalized?.error||'Não foi possível ativar seu cadastro gratuito. Entre novamente após confirmar o e-mail ou procure o suporte.');
+}
 let insertError=null;
 if(profile==='company'){
 const {error}=await supabase.from('company_registrations').insert({
@@ -761,6 +764,10 @@ if(result.data.session){form.reset();setMode('login');}
 }else{
 result=await supabase.auth.signInWithPassword({email,password});
 if(result.error) throw result.error;
+if(result.data.user?.user_metadata?.plan_code==='job_seeker_free'){
+ const {data:freeFinalized,error:freeFinalizeError}=await supabase.functions.invoke('finalize-free-job-seeker-registration');
+ if(freeFinalizeError||!freeFinalized?.ok) throw new Error(freeFinalized?.error||'Não foi possível ativar o cadastro gratuito. Procure o suporte.');
+}
 await resumeInvitedPaidAccount();
 if(approvedCheckoutToken){
  message.textContent='Pagamento confirmado. O formulário de conclusão do cadastro foi aberto.';
