@@ -196,7 +196,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <option value="">Selecione seu perfil</option>
 <option value="professional">Profissional autônomo — R$ 16,99/mês</option>
 <option value="salon">Proprietário de salão — R$ 16,99/mês</option>
-<option value="client">Cliente — R$ 4,99/mês</option>
+<option value="client">Cliente que procura serviços de beleza — R$ 4,99/mês</option>
+<option value="job_seeker_free">Pessoa em busca de emprego — gratuito</option>
 <option value="company">Empresa parceira — R$ 16,99/mês</option>
 </select>
 <label for="checkoutEmail">E-mail para receber a confirmação do pagamento</label>
@@ -399,6 +400,21 @@ document.getElementById('startCheckoutButton').addEventListener('click',async()=
  const email=document.getElementById('checkoutEmail').value.trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showPreCheckoutMessage('Informe um e-mail válido antes de continuar.',true);return;}
  if(!selectedPlanCode){showPreCheckoutMessage('Escolha primeiro uma modalidade e um plano.',true);return;}
+ if(selectedPlanCode==='job_seeker_free'){
+  document.getElementById('profile').value='client';
+  document.getElementById('clientIntent').value='job_opportunities';
+  syncProfileFields();
+  document.getElementById('email').value=email;
+  document.getElementById('email').readOnly=true;
+  document.getElementById('password').value='';
+  preCheckoutPanel.classList.add('hidden');
+  document.getElementById('authForm').classList.remove('hidden');
+  document.getElementById('signupFields').classList.remove('hidden');
+  document.getElementById('consentWrap').classList.remove('hidden');
+  setMode('signup');
+  showPreCheckoutMessage('Cadastro gratuito para quem procura emprego. Não há cobrança nem redirecionamento ao Mercado Pago. Preencha seus dados e crie sua senha.');
+  return;
+ }
  const btn=document.getElementById('startCheckoutButton');btn.disabled=true;btn.textContent='Preparando pagamento…';
  try{
   const {data,error}=await supabase.functions.invoke('create-pending-checkout',{body:{plan_code:selectedPlanCode,email}});
@@ -572,8 +588,8 @@ function openPlanSelection(){
 
 document.getElementById('checkoutProfile').addEventListener('change',()=>{
   const profile=document.getElementById('checkoutProfile').value;
-  const plans={professional:'professional_monthly',salon:'salon_monthly',client:'client_monthly',company:'company_monthly'};
-  const labels={professional:'Profissional autônomo',salon:'Proprietário de salão',client:'Cliente',company:'Empresa parceira'};
+  const plans={professional:'professional_monthly',salon:'salon_monthly',client:'client_monthly',company:'company_monthly',job_seeker_free:'job_seeker_free'};
+  const labels={professional:'Profissional autônomo',salon:'Proprietário de salão',client:'Cliente que procura serviços de beleza',company:'Empresa parceira',job_seeker_free:'Pessoa em busca de emprego — gratuito'};
   selectedPlanCode=plans[profile]||'';
   if(profile){
     document.getElementById('profile').value=profile;
@@ -647,13 +663,18 @@ if(mode==='recovery'){
  setMode('login');
  document.getElementById('password').value='';
 }else if(mode==='signup'){
-if(!approvedCheckoutToken) throw new Error('Conclua o pagamento e aguarde a confirmação antes de preencher o cadastro.');
-const {data:checkoutCheck,error:checkoutCheckError}=await supabase.functions.invoke('verify-pending-checkout',{body:{token:approvedCheckoutToken}});
-if(checkoutCheckError||!checkoutCheck?.paid) throw new Error('Não encontramos a confirmação do pagamento. O cadastro permanece bloqueado.');
+
+const isFreeJobSeeker=selectedPlanCode==='job_seeker_free';
+if(!approvedCheckoutToken&&!isFreeJobSeeker) throw new Error('Conclua o pagamento e aguarde a confirmação antes de preencher o cadastro.');
+if(!isFreeJobSeeker){
+ const {data:checkoutCheck,error:checkoutCheckError}=await supabase.functions.invoke('verify-pending-checkout',{body:{token:approvedCheckoutToken}});
+ if(checkoutCheckError||!checkoutCheck?.paid) throw new Error('Não encontramos a confirmação do pagamento. O cadastro permanece bloqueado.');
+}
 const {data:{session:activeSession},error:sessionError}=await supabase.auth.getSession();
 if(sessionError) throw sessionError;
 if(activeSession&&!paidRecoveryMode) throw new Error('Você já está conectada a uma conta. Saia da conta atual antes de iniciar um novo cadastro. Seus dados atuais foram preservados.');
 const profile=document.getElementById('profile').value;
+if(isFreeJobSeeker&&(profile!=='client'||document.getElementById('clientIntent').value!=='job_opportunities')) throw new Error('O cadastro gratuito é exclusivo para pessoas que procuram oportunidades de trabalho.');
 const fullName=document.getElementById('fullName').value.trim();
 const city=document.getElementById('city').value.trim();
 const whatsapp=document.getElementById('whatsapp').value.trim();
@@ -670,14 +691,14 @@ if(!document.getElementById('consent').checked) throw new Error('Marque a autori
 const signupPhoto=document.getElementById('signupPhoto').files[0];if(['professional','salon','company'].includes(profile)&&!signupPhoto)throw new Error('Adicione uma foto de perfil para concluir este cadastro.');if(signupPhoto&&(!['image/jpeg','image/png','image/webp'].includes(signupPhoto.type)||signupPhoto.size>5*1024*1024))throw new Error('A foto deve ser JPEG, PNG ou WebP e ter até 5 MB.');
 const plan_code=selectedPlanCode || (profile==='client'?'client_monthly':(profile==='salon'?'salon_monthly':(profile==='company'?'company_monthly':'professional_monthly')));
 if(!selectedPlanCode) throw new Error('Escolha seu perfil no card antes de criar a conta.');
-if((profile==='client'&&plan_code!=='client_monthly')||(profile==='professional'&&plan_code!=='professional_monthly')||(profile==='salon'&&plan_code!=='salon_monthly')||(profile==='company'&&plan_code!=='company_monthly')) throw new Error('O plano escolhido não corresponde ao perfil selecionado. Escolha novamente.');
+if(!isFreeJobSeeker&&((profile==='client'&&plan_code!=='client_monthly')||(profile==='professional'&&plan_code!=='professional_monthly')||(profile==='salon'&&plan_code!=='salon_monthly')||(profile==='company'&&plan_code!=='company_monthly'))) throw new Error('O plano escolhido não corresponde ao perfil selecionado. Escolha novamente.');
 const metadata={
 full_name:fullName,profile_type:profile,
 company_name:profile==='company'?companyName:null,
 city,neighborhood:profile==='company'?'':document.getElementById('neighborhood').value.trim(),
 whatsapp,service_interest:service,instagram_url:profile==='client'?null:instagramUrl,
-planned_monthly_price_cents:profile==='client'?499:1699,
-plan_code,
+planned_monthly_price_cents:isFreeJobSeeker?0:(profile==='client'?499:1699),
+plan_code:isFreeJobSeeker?'job_seeker_free':plan_code,
 referral_fee_cents:profile==='professional'||profile==='salon'?229:null,
 consent_to_data_processing:true,
 client_intent:profile==='client'?document.getElementById('clientIntent').value:null,
@@ -695,12 +716,14 @@ if(paidRecoveryMode){
  if(!activeSession?.user?.id)throw new Error('Abra o link de recuperação enviado ao seu e-mail antes de concluir o cadastro.');
  result=await supabase.auth.updateUser({data:metadata});
 }else{
- result=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname+'?checkout_token='+encodeURIComponent(approvedCheckoutToken),data:metadata}});
+ result=await supabase.auth.signUp({email,password,options:{emailRedirectTo:isFreeJobSeeker?location.origin+location.pathname:location.origin+location.pathname+'?checkout_token='+encodeURIComponent(approvedCheckoutToken),data:metadata}});
 }
 if(result.error) throw result.error;
 if(!result.data.user?.id) throw new Error('Não foi possível identificar a conta criada. Verifique o e-mail antes de tentar novamente.');
-const {data:finalized,error:finalizeError}=await supabase.functions.invoke('finalize-paid-registration',{body:{token:approvedCheckoutToken,user_id:result.data.user.id}});
-if(finalizeError||!finalized?.subscription_linked) throw new Error(finalized?.error||'A conta foi criada, mas não conseguimos vincular a assinatura. Não tente pagar novamente; procure o suporte.');
+const {data:finalized,error:finalizeError}=isFreeJobSeeker
+ ? await supabase.functions.invoke('finalize-free-job-seeker-registration')
+ : await supabase.functions.invoke('finalize-paid-registration',{body:{token:approvedCheckoutToken,user_id:result.data.user.id}});
+if(finalizeError||(isFreeJobSeeker?!finalized?.ok:!finalized?.subscription_linked)) throw new Error(finalized?.error||'A conta foi criada, mas não conseguimos concluir a ativação. Procure o suporte antes de tentar novamente.');
 let insertError=null;
 if(profile==='company'){
 const {error}=await supabase.from('company_registrations').insert({
@@ -713,7 +736,7 @@ insertError=error;
 const {error}=await supabase.from('client_registrations').insert({
 nome:fullName,cidade:city,whatsapp,
 interesse:service||'Encontrar profissionais e serviços na Wallue Conecta',
-payment_method:'mercadopago',consentimento:true,whatsapp_notifications_opt_in:false
+payment_method:isFreeJobSeeker?'gratuito':'mercadopago',consentimento:true,whatsapp_notifications_opt_in:false
 });
 insertError=error;
 }else{
@@ -941,13 +964,14 @@ async function openMemberAreas(user,target='auto'){
   document.getElementById('publicDirectoryPreview').classList.add('hidden');
   document.getElementById('registrationPanel').classList.add('hidden');
   signedInUser=user;
-  const {data:profile,error}=await supabase.from('wallue_profiles').select('profile_type,full_name,company_name,city,neighborhood,whatsapp,service_interest,instagram_url').eq('user_id',user.id).maybeSingle();
+  const {data:profile,error}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,instagram_url').eq('user_id',user.id).maybeSingle();
   if(error||!profile){showFeatureMessage('directoryMessage','Seu perfil ainda não está disponível. Entre em contato com o suporte para regularizar o cadastro.',true);return;}
   const {data:subscriptionRows,error:subscriptionError}=await supabase.from('wallue_subscriptions').select('id,status,plan_code,access_expires_at').eq('user_id',user.id).eq('status','authorized').order('updated_at',{ascending:false}).limit(10);
   if(subscriptionError){message.textContent='Não foi possível confirmar seu pagamento agora. Sua área ficará protegida até a verificação ser concluída.';message.className='message error';message.style.display='block';return;}
   const now=Date.now();
+  const isFreeJobSeeker=profile.profile_type==='client'&&profile.client_intent==='job_opportunities';
   const activeSubscription=(subscriptionRows||[]).find(row=>!row.access_expires_at||Date.parse(row.access_expires_at)>now);
-  if(!activeSubscription){
+  if(!activeSubscription&&!isFreeJobSeeker){
     memberHub.classList.add('hidden');
     checkoutButton.style.display='block';
     checkoutButton.disabled=false;
@@ -969,10 +993,10 @@ async function openMemberAreas(user,target='auto'){
   document.getElementById('memberWalletButton').classList.toggle('hidden',!['professional','salon'].includes(profile.profile_type));
   if(['professional','salon'].includes(profile.profile_type)){await uploadPendingProfilePhoto(user);await loadMyMedia();}
   await renderProfilePreview(profile);
-  const profileLabels={client:'Cliente',professional:'Profissional',salon:'Salão de beleza',company:'Empresa'};
+  const profileLabels={client:profile.client_intent==='job_opportunities'?'Pessoa em busca de emprego':'Cliente que procura serviços de beleza',professional:'Profissional',salon:'Salão de beleza',company:'Empresa'};
   document.getElementById('memberWelcome').textContent='Olá! Esta é sua área Wallue Conecta. Perfil de acesso: '+(profileLabels[profile.profile_type]||'Associado')+'.';
   // Pré-carrega os dados sem abrir ferramentas incompatíveis com o perfil.
-  if(profile.profile_type==='client')await loadDirectory();
+  if(profile.profile_type==='client'&&profile.client_intent!=='job_opportunities')await loadDirectory();
   if(['client','professional','salon','company'].includes(profile.profile_type))await loadOpportunities();
   if(['professional','salon','client'].includes(profile.profile_type))await loadMyInterests();
   if(canPublish)await loadReceivedInterests();
