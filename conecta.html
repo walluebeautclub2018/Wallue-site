@@ -185,14 +185,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 
 
 
-<section class="panel" style="margin:0 auto 24px;max-width:980px">
-<h2 style="color:var(--purple);margin-top:0">Carteira de créditos para conexões</h2>
-<p>O cliente associado não paga para solicitar serviços. Para profissionais autônomos e salões, a Wallue Conecta oferece opções atrativas de créditos pré-pagos: <strong>1 crédito por R$ 2,29</strong>, <strong>15 créditos por R$ 16,99</strong> ou <strong>20 créditos por R$ 25,90</strong>.</p>
-<p class="fine">Consulte as condições de utilização na seção <strong>Perguntas e Respostas</strong>.</p>
 
-
-
-</section>
 <section class="panel hidden" id="registrationPanel" aria-label="Cadastro ou entrada">
 <div id="selectedPlanNotice" class="message" style="display:block;margin:0 0 16px">Escolha uma modalidade ou entre na sua conta.</div>
 <div id="sessionControls" class="message hidden" role="status" style="margin:12px 0"><span id="sessionStatusText">Você já está conectada a uma conta.</span><button type="button" id="signOutButton" class="secondary" style="display:block;margin-top:10px">Sair da conta</button></div>
@@ -210,6 +203,15 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button type="button" class="primary" id="startCheckoutButton">Ir para pagamento seguro</button>
 <button type="button" class="secondary" id="recoverPaidRegistrationButton" style="display:block;margin-top:10px;width:100%">Já paguei — recuperar meu cadastro</button>
 <p class="fine">Primeiro você escolhe o perfil, informa seu e-mail e paga a mensalidade no Mercado Pago. O formulário completo de cadastro será liberado após a confirmação do pagamento. Os créditos pré-pagos são opcionais, cobrados separadamente e comprados depois, na carteira da área de membros; não estão incluídos na mensalidade. Se já pagou e não conseguiu concluir, use a recuperação segura.</p>
+</div>
+<div id="creditPackPurchasePanel" class="panel" style="margin:0 0 16px;border:1px solid #d9c6e8">
+<h3 style="color:var(--purple);margin-top:0">Pacotes pré-pagos para associados</h3>
+<p class="fine">Créditos opcionais, comprados separadamente da mensalidade. Disponíveis para profissionais autônomos e salões com associação ativa.</p>
+<div class="feature-actions">
+<button type="button" class="primary" id="publicBuyCreditPack15">Comprar 15 créditos — R$ 16,99</button>
+<button type="button" class="primary" id="publicBuyCreditPack20">Comprar 20 créditos — R$ 25,90</button>
+</div>
+<p id="creditPackageMessage" class="message hidden" role="status" aria-live="polite"></p>
 </div>
 <div id="paidCheckoutNotice" class="message hidden" role="status"></div>
 <form id="authForm">
@@ -249,6 +251,10 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button class="primary" id="submitButton" type="submit">Criar minha conta</button>
 <div class="message" id="message" role="status" aria-live="polite"></div>
 </form>
+<div id="creditSignupSwitchWrap" class="feature-item hidden" style="margin-top:12px">
+<p class="fine">Ainda não é associado? Primeiro escolha e ative sua associação mensal. Depois, entre na conta para comprar os créditos pré-pagos.</p>
+<button type="button" class="secondary" id="creditSignupSwitch">Ver planos mensais e criar cadastro</button>
+</div>
 <p class="fine">Os valores exibidos são mensalidades planejadas. A cobrança e a ativação de assinaturas serão habilitadas após a integração segura do pagamento. Nunca compartilhe sua senha.</p>
 </section>
 
@@ -523,6 +529,7 @@ function syncClientIntentFields(){const isJob=document.getElementById('profile')
 document.getElementById('profile').addEventListener('change',syncProfileFields);
 document.getElementById('clientIntent').addEventListener('change',()=>{syncClientIntentFields();syncProfileFields();});
 let selectedPlanCode='';
+let pendingCreditPurchaseKind='';
 const selectedPlanNotice=document.getElementById('selectedPlanNotice');
 document.querySelectorAll('[data-plan]').forEach(button=>button.addEventListener('click',()=>{
   const profileChoice=button.dataset.profileChoice;
@@ -558,6 +565,8 @@ function openSignup(profile,planCode,notice){
 }
 
 function openPlanSelection(){
+  document.getElementById('creditPackPurchasePanel').classList.remove('hidden');
+  document.getElementById('creditSignupSwitchWrap').classList.add('hidden');
   selectedPlanCode='';
   approvedCheckoutToken='';
   document.getElementById('registrationPanel').classList.remove('hidden');
@@ -585,6 +594,33 @@ document.getElementById('checkoutProfile').addEventListener('change',()=>{
   }
 });
 
+function openCreditPackageAccess(kind,button){
+  pendingCreditPurchaseKind=kind;
+  const panel=document.getElementById('registrationPanel');
+  panel.classList.remove('hidden');
+  document.getElementById('creditPackPurchasePanel').classList.add('hidden');
+  preCheckoutPanel.classList.add('hidden');
+  document.getElementById('paidCheckoutNotice').classList.add('hidden');
+  document.getElementById('creditSignupSwitchWrap').classList.remove('hidden');
+  document.getElementById('authForm').classList.remove('hidden');
+  document.getElementById('signupFields').classList.add('hidden');
+  document.getElementById('consentWrap').classList.add('hidden');
+  document.getElementById('email').readOnly=false;
+  document.getElementById('email').value='';
+  document.getElementById('password').value='';
+  setMode('login');
+  selectedPlanNotice.textContent='Para comprar créditos pré-pagos, entre com sua conta Wallue. A compra será validada para profissionais e salões com associação mensal ativa.';
+  selectedPlanNotice.style.display='block';
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('publicBuyCreditPack15').addEventListener('click',event=>openCreditPackageAccess('credit_pack_15',event.currentTarget));
+document.getElementById('publicBuyCreditPack20').addEventListener('click',event=>openCreditPackageAccess('credit_pack_20',event.currentTarget));
+document.getElementById('creditSignupSwitch').addEventListener('click',()=>{
+  pendingCreditPurchaseKind='';
+  document.getElementById('creditSignupSwitchWrap').classList.add('hidden');
+  document.getElementById('creditPackPurchasePanel').classList.remove('hidden');
+  openPlanSelection();
+});
 document.getElementById('openLoginButton').addEventListener('click',()=>{
   selectedPlanCode='';
   approvedCheckoutToken='';
@@ -766,6 +802,18 @@ if(savedPlan&&['client_monthly','professional_monthly','salon_monthly','company_
 await openMemberAreas(result.data.user,requestedHubTarget);
 requestedHubTarget='auto';
 await refreshSessionControls();
+if(pendingCreditPurchaseKind){
+  const requestedKind=pendingCreditPurchaseKind;
+  pendingCreditPurchaseKind='';
+  if(['professional','salon'].includes(signedInProfile)){
+    const packageButton=document.getElementById(requestedKind==='credit_pack_15'?'publicBuyCreditPack15':'publicBuyCreditPack20');
+    await startCreditCheckout(requestedKind,null,packageButton);
+  }else{
+    const packageMessage=document.getElementById('creditPackageMessage');
+    packageMessage.textContent='A compra de créditos é exclusiva para profissionais e salões com associação mensal ativa.';
+    packageMessage.classList.remove('hidden');packageMessage.classList.add('error');
+  }
+}
 checkReturnedCheckout();
 }
 message.className='message';message.style.display='block';
@@ -1029,7 +1077,7 @@ async function consumeReferralCredit(referralId,button){
  }catch(error){message.textContent=error.message||'Não foi possível usar o crédito.';message.classList.remove('hidden');message.classList.add('error');button.disabled=false;button.textContent=old;}
 }
 async function startCreditCheckout(kind,referralId,button){
- const message=document.getElementById('creditWalletMessage');
+ const message=document.getElementById('creditPackageMessage')||document.getElementById('creditWalletMessage');
  button.disabled=true;const old=button.textContent;button.textContent='Preparando pagamento…';
  try{
   const {data,error}=await supabase.functions.invoke('create-referral-credit-checkout',{body:{purchase_kind:kind,...(referralId?{referral_event_id:referralId}:{})}});
