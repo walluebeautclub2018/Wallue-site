@@ -202,7 +202,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <input id="checkoutEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
 <button type="button" class="primary" id="startCheckoutButton">Ir para pagamento seguro</button>
 <button type="button" class="secondary" id="recoverPaidRegistrationButton" style="display:block;margin-top:10px;width:100%">Já paguei — recuperar meu cadastro</button>
-<p class="fine">Primeiro você escolhe o perfil, informa seu e-mail e paga a mensalidade no Mercado Pago. O formulário completo de cadastro será liberado após a confirmação do pagamento. Os créditos pré-pagos são opcionais, cobrados separadamente e comprados depois, na carteira da área de membros; não estão incluídos na mensalidade. Se já pagou e não conseguiu concluir, use a recuperação segura.</p>
+<p class="fine">Primeiro você escolhe o perfil, informa seu e-mail e paga a mensalidade no Mercado Pago. O formulário completo de cadastro será liberado após a confirmação do pagamento. Os pacotes pré-pagos são opcionais, cobrados separadamente e apresentados nesta mesma etapa; não estão incluídos na mensalidade. A compra exige login e associação mensal ativa de profissional ou salão. Se já pagou e não conseguiu concluir, use a recuperação segura.</p>
 </div>
 <div id="creditPackPurchasePanel" class="panel" style="margin:0 0 16px;border:1px solid #d9c6e8">
 <h3 style="color:var(--purple);margin-top:0">Pacotes pré-pagos para associados</h3>
@@ -806,6 +806,7 @@ if(pendingCreditPurchaseKind){
   const requestedKind=pendingCreditPurchaseKind;
   pendingCreditPurchaseKind='';
   if(['professional','salon'].includes(signedInProfile)){
+    showMemberView('wallet');
     const packageButton=document.getElementById(requestedKind==='credit_pack_15'?'publicBuyCreditPack15':'publicBuyCreditPack20');
     await startCreditCheckout(requestedKind,null,packageButton);
   }else{
@@ -1077,7 +1078,7 @@ async function consumeReferralCredit(referralId,button){
  }catch(error){message.textContent=error.message||'Não foi possível usar o crédito.';message.classList.remove('hidden');message.classList.add('error');button.disabled=false;button.textContent=old;}
 }
 async function startCreditCheckout(kind,referralId,button){
- const message=document.getElementById('creditPackageMessage')||document.getElementById('creditWalletMessage');
+ const message=document.getElementById('creditWalletMessage');
  button.disabled=true;const old=button.textContent;button.textContent='Preparando pagamento…';
  try{
   const {data,error}=await supabase.functions.invoke('create-referral-credit-checkout',{body:{purchase_kind:kind,...(referralId?{referral_event_id:referralId}:{})}});
