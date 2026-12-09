@@ -1048,18 +1048,26 @@ async function loadCreditWallet(){
    .order('chargeable_at',{ascending:true}).limit(30);
   if(eventError)throw eventError;
   if(!events?.length){list.innerHTML='<p class="fine">Nenhuma indicação disponível para desbloqueio no momento.</p>';return;}
-  list.innerHTML=events.map(event=>'<div class="feature-item"><strong>'+(event.service_label?'Interesse em '+esc(event.service_label):'Indicação disponível')+'</strong><p class="fine">'+(event.status==='pending_professional'?'O cliente autorizou o compartilhamento do contato. Confirme se deseja receber esta indicação.':'Indicação confirmada por você. Os dados continuam protegidos até o desbloqueio.')+' O WhatsApp só aparece após a confirmação e o uso de 1 crédito; e-mail e endereço não são exibidos.</p><button type="button" class="primary" data-unlock-referral="'+esc(event.id)+'" data-referral-status="'+esc(event.status)+'">'+(event.status==='pending_professional'?'Confirmar e liberar contato':'Usar 1 crédito')+'</button></div>').join('');
+  list.innerHTML=events.map(event=>'<div class="feature-item"><strong>'+(event.service_label?'Interesse em '+esc(event.service_label):'Indicação disponível')+'</strong><p class="fine">'+(event.status==='pending_professional'?'O cliente autorizou o compartilhamento do contato. Confirme primeiro se deseja receber esta indicação.':'Indicação confirmada por você. Os dados continuam protegidos até o desbloqueio.')+' O WhatsApp só aparece depois de uma ação separada de desbloqueio e do uso de 1 crédito; e-mail e endereço não são exibidos.</p><button type="button" class="primary" data-unlock-referral="'+esc(event.id)+'" data-referral-status="'+esc(event.status)+'">'+(event.status==='pending_professional'?'Confirmar interesse':'Desbloquear com 1 crédito')+'</button></div>').join('');
   list.querySelectorAll('[data-unlock-referral]').forEach(button=>button.addEventListener('click',async()=>{
    const referralId=button.dataset.unlockReferral;
    if(button.dataset.referralStatus==='pending_professional'){
-    const accepted=confirm('Você confirma que deseja receber esta indicação? A confirmação autoriza o desbloqueio mediante consumo de 1 crédito. O contato do cliente só será exibido depois da confirmação e do débito.');
+    const accepted=confirm('Confirmar que deseja receber esta indicação? Nenhum crédito será consumido nesta etapa e nenhum contato será exibido.');
     if(!accepted)return;
     button.disabled=true;
     const {error:approvalError}=await supabase.rpc('wallue_approve_service_referral',{p_referral_event_id:referralId});
     if(approvalError){button.disabled=false;showFeatureMessage('creditWalletMessage','Não foi possível confirmar a indicação. '+(approvalError.message||''),true);return;}
+    showFeatureMessage('creditWalletMessage','Indicação confirmada. Para ver o WhatsApp, use separadamente a opção “Desbloquear com 1 crédito”.');
+    await loadCreditWallet();
+    return;
    }
-   if(total>0) await consumeReferralCredit(referralId,button);
-   else startCreditCheckout('single_referral',referralId,button);
+   if(total<=0){
+    showFeatureMessage('creditWalletMessage','Você não tem créditos disponíveis. Escolha um pacote na carteira para comprar créditos quando estiver pronto. Nenhum checkout foi iniciado.',true);
+    return;
+   }
+   const accepted=confirm('Desbloquear o WhatsApp desta indicação usando exatamente 1 crédito? Esta ação consumirá 1 crédito da sua carteira.');
+   if(!accepted)return;
+   await consumeReferralCredit(referralId,button);
   }));
  }catch(error){status.textContent='Não foi possível consultar o saldo.';message.textContent=error.message||'Erro ao consultar carteira.';message.classList.remove('hidden');message.classList.add('error');}
 }
