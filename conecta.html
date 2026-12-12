@@ -277,7 +277,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button type="button" data-member-view="photos" id="memberAreaButton">Meu perfil e minhas fotos</button>
 <button type="button" data-member-view="wallet" id="memberWalletButton" class="hidden">Carteira de créditos</button>
 <button type="button" data-member-view="directory">Profissionais</button>
-<button type="button" data-member-view="opportunities">Oportunidades</button>
+<button type="button" data-member-view="opportunities" id="opportunitiesButton">Oportunidades</button>
 <button type="button" id="memberRenewButton">Renovar meu acesso</button>
 <button type="button" data-member-view="moderation" id="memberModerationButton" class="hidden">Aprovação de fotos <span id="moderationCount"></span></button>
 </nav>
@@ -961,6 +961,7 @@ async function refreshModerationButton(user){
     }
   }catch(e){btn.classList.add('hidden');}
 }
+async function refreshOpportunityBadge(){const b=document.getElementById('opportunitiesButton');if(!b||!signedInUser)return;const {data}=await supabase.from('opportunity_interests').select('id,interested_user_id');const n=(data||[]).filter(i=>i.interested_user_id!==signedInUser.id).length;b.textContent=n?('Oportunidades ('+n+' interessado'+(n>1?'s':'')+')'):'Oportunidades';}
 async function loadPhotoModeration(){
   const box=document.getElementById('moderationResults');box.innerHTML='Carregando…';
   const {data:items,error}=await supabase.from('wallue_profile_media').select('id,user_id,media_kind,object_path,caption,created_at').eq('moderation_status','pending').order('created_at',{ascending:true}).limit(50);
