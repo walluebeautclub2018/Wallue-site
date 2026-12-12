@@ -303,6 +303,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <select id="mediaKind"><option value="profile">Foto de perfil</option><option value="service">Foto de serviço / portfólio</option></select>
 <label for="mediaFile">Imagem (JPEG, PNG ou WebP — até 5 MB)</label>
 <input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp">
+<img id="mediaPreview" alt="Prévia da imagem escolhida" class="hidden" style="width:100%;max-width:340px;border-radius:12px;margin:10px 0">
 <label for="mediaCaption">Legenda (opcional)</label>
 <input id="mediaCaption" maxlength="120" placeholder="Ex.: Alongamento de unhas">
 <button class="primary" type="button" id="uploadMediaButton">Enviar imagem</button>
@@ -1195,7 +1196,7 @@ document.addEventListener('click',async event=>{
 const mediaMessage=document.getElementById('mediaMessage');
 async function loadMyMedia(){
   const {data:{user}}=await supabase.auth.getUser();if(!user)return;
-  const {data,error}=await supabase.from('wallue_profile_media').select('id,media_kind,object_path,caption').eq('user_id',user.id).order('created_at',{ascending:false});
+  const {data,error}=await supabase.from('wallue_profile_media').select('id,media_kind,object_path,caption,moderation_status,moderation_reason').eq('user_id',user.id).order('created_at',{ascending:false});
   const list=document.getElementById('mediaList');list.innerHTML='';
   if(error){mediaMessage.textContent='Não foi possível carregar suas imagens: '+error.message;mediaMessage.className='message error';mediaMessage.style.display='block';return;}
   const serviceCount=(data||[]).filter(item=>item.media_kind==='service').length;
@@ -1204,11 +1205,12 @@ async function loadMyMedia(){
     const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(item.object_path);
     const card=document.createElement('div');card.className='media-item';
     const img=document.createElement('img');img.src=publicUrl;img.alt=item.caption||'Imagem do portfólio';img.loading='lazy';img.style.maxWidth='100px';img.style.maxHeight='100px';img.style.objectFit='cover';
-    const label=document.createElement('span');label.textContent=(item.media_kind==='profile'?'Foto de perfil':'Foto de serviço')+(item.caption?' — '+item.caption:'');
+    const label=document.createElement('span');label.textContent=(item.media_kind==='profile'?'Foto de perfil':'Foto de serviço')+(item.caption?' — '+item.caption:'')+' · '+(item.moderation_status==='approved'?'publicada':item.moderation_status==='rejected'?('reprovada'+(item.moderation_reason?': '+item.moderation_reason:'')):'em análise');
     const del=document.createElement('button');del.type='button';del.textContent=item.media_kind==='service'?'Excluir e liberar vaga':'Excluir foto';del.addEventListener('click',async()=>{if(!confirm(item.media_kind==='service'?'Excluir esta imagem de serviço? O arquivo também será removido do armazenamento e você poderá enviar outra imediatamente.':'Excluir esta foto de perfil? O arquivo também será removido do armazenamento.'))return;del.disabled=true;const {error:re}=await supabase.storage.from('wallue-public-media').remove([item.object_path]);if(re){del.disabled=false;mediaMessage.textContent='Não foi possível remover o arquivo: '+re.message;mediaMessage.className='message error';mediaMessage.style.display='block';return;}const {error:de}=await supabase.from('wallue_profile_media').delete().eq('id',item.id);if(de){mediaMessage.textContent='O arquivo foi removido do armazenamento, mas o registro não foi atualizado. Contate o suporte.';mediaMessage.className='message error';mediaMessage.style.display='block';return;}mediaMessage.textContent='Imagem excluída do perfil e do armazenamento.';mediaMessage.className='message';mediaMessage.style.display='block';await loadMyMedia();});
     card.append(img,label,del);list.append(card);
   }
 }
+document.getElementById('mediaFile').addEventListener('change',e=>{const f=e.target.files[0],p=document.getElementById('mediaPreview');if(!f){p.classList.add('hidden');return;}p.src=URL.createObjectURL(f);p.classList.remove('hidden');});
 document.getElementById('uploadMediaButton').addEventListener('click',async()=>{
   const button=document.getElementById('uploadMediaButton');button.disabled=true;button.textContent='Enviando…';mediaMessage.style.display='none';
   try{
@@ -1225,7 +1227,7 @@ document.getElementById('uploadMediaButton').addEventListener('click',async()=>{
     }
     await uploadWallueMedia(user,file,kind,document.getElementById('mediaCaption').value.trim());
     document.getElementById('mediaFile').value='';document.getElementById('mediaCaption').value='';document.getElementById('mediaRulesConsent').checked=false;
-    mediaMessage.textContent='Imagem enviada e registrada. A publicação continua sujeita às regras de divulgação e à revisão da Wallue.';mediaMessage.className='message';mediaMessage.style.display='block';await loadMyMedia();
+    mediaMessage.textContent='Imagem enviada e em análise. Ela aparece no perfil e no mural depois da aprovação da Wallue.';document.getElementById('mediaPreview').classList.add('hidden');mediaMessage.className='message';mediaMessage.style.display='block';await loadMyMedia();
   }catch(err){mediaMessage.textContent=err.message||'Não foi possível enviar a imagem.';mediaMessage.className='message error';mediaMessage.style.display='block';}
   finally{button.disabled=false;button.textContent='Enviar imagem';}
 });
