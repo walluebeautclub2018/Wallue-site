@@ -238,7 +238,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </div></div>
 </div>
 <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
-<label for="password">Senha (mínimo de 8 caracteres)</label><input id="password" type="password" minlength="8" autocomplete="new-password" required>
+<label for="password">Senha (mínimo de 8 caracteres)</label><div style="display:flex;gap:8px;align-items:stretch"><input id="password" type="password" minlength="8" autocomplete="new-password" required style="flex:1"><button type="button" id="togglePasswordButton" aria-label="Mostrar ou ocultar senha" style="border:1px solid #d9cddd;border-radius:10px;background:#f7ebdd;padding:0 14px;font-size:18px">👁️</button></div><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px"><input id="keepConnected" type="checkbox" checked style="width:auto"><span>Continuar conectado neste aparelho</span></label>
 <button type="button" class="secondary" id="forgotPasswordButton" style="display:none;margin-top:10px;width:100%">Esqueci minha senha</button>
 <div id="consentWrap"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px"><input id="consent" type="checkbox" required style="width:auto;margin-top:4px"><span>Autorizo o uso dos meus dados para criar meu cadastro e receber retorno da Wallue Conecta, conforme a finalidade informada.</span></label></div>
 <button class="primary" id="submitButton" type="submit">Criar minha conta</button>
@@ -276,13 +276,15 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button type="button" data-member-view="edit">Atualizar cadastro</button>
 <button type="button" data-member-view="area" id="memberAreaButton">Área de divulgação e conexões</button>
 <button type="button" data-member-view="wallet" id="memberWalletButton" class="hidden">Carteira de créditos</button>
+<button type="button" data-member-view="directory">Profissionais</button>
+<button type="button" data-member-view="opportunities">Oportunidades</button>
 </nav>
 <section class="feature-panel hidden" id="creditWalletPanel">
 <div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
 <h3>Minha carteira de créditos</h3>
 <p class="fine">Você recebe a indicação sem visualizar WhatsApp, e-mail ou endereço do cliente. O WhatsApp só é liberado depois que o cliente autoriza o compartilhamento e você desbloqueia a indicação com 1 crédito. Esta carteira não exibe e-mail nem endereço.</p>
 <div class="feature-item"><strong>Saldo disponível</strong><div id="creditWalletBalance" style="font-size:30px;font-weight:800;color:var(--purple)">— créditos</div><p class="fine" id="creditWalletStatus">Consultando sua carteira…</p></div>
-<div class="feature-actions"><button type="button" id="buyCreditPack15Button" class="primary">Comprar 15 créditos — R$ 16,99</button><button type="button" id="buyCreditPack20Button" class="primary">Comprar 20 créditos — R$ 25,90</button></div>
+<div class="feature-actions"><button type="button" id="buySingleCreditButton" class="primary">Comprar 1 crédito — R$ 2,29</button><button type="button" id="buyCreditPack15Button" class="primary">Comprar 15 créditos — R$ 16,99</button><button type="button" id="buyCreditPack20Button" class="primary">Comprar 20 créditos — R$ 25,90</button></div>
 <h4 style="color:var(--purple)">Indicações disponíveis para desbloqueio</h4>
 <div id="chargeableReferrals" class="feature-list"></div>
 <div id="creditWalletMessage" class="feature-message hidden" role="status" aria-live="polite"></div>
@@ -742,7 +744,7 @@ message.textContent=result.data.session
 :'Cadastro registrado. Confira seu e-mail para confirmar a conta antes de entrar.';
 if(result.data.session){form.reset();setMode('login');}
 }else{
-result=await supabase.auth.signInWithPassword({email,password});
+localStorage.setItem('wallue_keep_connected',document.getElementById('keepConnected')?.checked?'1':'0');result=await supabase.auth.signInWithPassword({email,password});if(document.getElementById('keepConnected')&&!document.getElementById('keepConnected').checked){window.addEventListener('beforeunload',()=>{supabase.auth.signOut();},{once:true});}
 if(result.error) throw result.error;
 await resumeInvitedPaidAccount();
 if(approvedCheckoutToken){
@@ -818,6 +820,8 @@ function showPasswordRecovery(session){
   document.getElementById('registrationPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')showPasswordRecovery(session);});
+document.getElementById('togglePasswordButton')?.addEventListener('click',()=>{const i=document.getElementById('password');i.type=i.type==='password'?'text':'password';});
+(async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session?.user&&localStorage.getItem('wallue_keep_connected')!=='0'&&!location.search.includes('checkout_token')){await openMemberAreas(session.user);}}catch(e){}})();
 async function performSignOut(button){
   button.disabled=true;button.textContent='Saindo…';
   try{
@@ -907,10 +911,8 @@ function showMemberView(view){
   if(view==='profile'){document.getElementById('myProfilePanel').classList.remove('hidden');return;}
   if(view==='edit'){document.getElementById('profileEditPanel').classList.remove('hidden');return;}
   if(view==='directory'){
-    if(signedInProfile==='client'&&signedInClientIntent!=='job_opportunities'){
-      document.getElementById('memberDirectory').classList.remove('hidden');
-      document.getElementById('memberInterests').classList.remove('hidden');
-    }
+    document.getElementById('memberDirectory').classList.remove('hidden');
+    if(signedInProfile==='client')document.getElementById('memberInterests').classList.remove('hidden');
     return;
   }
   if(view==='opportunities'){
@@ -1059,6 +1061,7 @@ async function startCreditCheckout(kind,referralId,button){
   location.assign(data.checkout_url);
  }catch(error){message.textContent=error.message||'Não foi possível iniciar a compra. A carteira permanece sem cobrança.';message.classList.remove('hidden');message.classList.add('error');button.disabled=false;button.textContent=old;}
 }
+document.getElementById('buySingleCreditButton').addEventListener('click',event=>startCreditCheckout('single_credit',null,event.currentTarget));
 document.getElementById('buyCreditPack15Button').addEventListener('click',event=>startCreditCheckout('credit_pack_15',null,event.currentTarget));
 document.getElementById('buyCreditPack20Button').addEventListener('click',event=>startCreditCheckout('credit_pack_20',null,event.currentTarget));
 
