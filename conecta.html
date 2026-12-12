@@ -389,6 +389,7 @@ document.querySelectorAll('#regras-faq .info-close-button').forEach(button=>butt
 }));
 const SUPABASE_URL='https://gfjxhyhhmebqespecbwp.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_QB-yCQBRh1vBx_3Dfx25hw_ehPWmiCj';
+let wallueRecoveryPending=location.hash.includes('type=recovery');
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const form=document.getElementById('authForm'), signupFields=document.getElementById('signupFields');
 const submitButton=document.getElementById('submitButton'),message=document.getElementById('message');
@@ -644,7 +645,7 @@ let result;
 if(mode==='recovery'){
  result=await supabase.auth.updateUser({password});
  if(result.error)throw result.error;
- message.textContent='Senha atualizada com sucesso. Agora você já pode entrar com seu e-mail e a nova senha.';
+ wallueRecoveryPending=false;message.textContent='Senha atualizada com sucesso. Agora você já pode entrar com seu e-mail e a nova senha.';
  message.className='message';message.style.display='block';
  history.replaceState({},document.title,location.pathname);
  setMode('login');
@@ -948,6 +949,7 @@ document.querySelectorAll('[data-member-view]').forEach(button=>button.addEventL
   if(button.dataset.memberView==='menu')document.getElementById('memberMenu').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 async function openMemberAreas(user,target='auto'){
+  if(wallueRecoveryPending)return;
   document.getElementById('publicDirectoryPreview').classList.add('hidden');
   document.getElementById('registrationPanel').classList.add('hidden');
   signedInUser=user;
