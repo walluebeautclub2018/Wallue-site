@@ -820,8 +820,9 @@ function showPasswordRecovery(session){
   document.getElementById('registrationPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')showPasswordRecovery(session);});
+if(location.hash.includes('type=recovery')){supabase.auth.getSession().then(({data:{session}})=>{if(session)showPasswordRecovery(session);});}
 document.getElementById('togglePasswordButton')?.addEventListener('click',()=>{const i=document.getElementById('password');i.type=i.type==='password'?'text':'password';});
-(async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session?.user&&localStorage.getItem('wallue_keep_connected')!=='0'&&!location.search.includes('checkout_token')){await openMemberAreas(session.user);}}catch(e){}})();
+(async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session?.user&&localStorage.getItem('wallue_keep_connected')!=='0'&&!location.search.includes('checkout_token')&&!location.hash.includes('type=recovery')){await openMemberAreas(session.user);}}catch(e){}})();
 async function performSignOut(button){
   button.disabled=true;button.textContent='Saindo…';
   try{
