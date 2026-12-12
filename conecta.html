@@ -1227,7 +1227,7 @@ document.getElementById('uploadMediaButton').addEventListener('click',async()=>{
     }
     await uploadWallueMedia(user,file,kind,document.getElementById('mediaCaption').value.trim());
     document.getElementById('mediaFile').value='';document.getElementById('mediaCaption').value='';document.getElementById('mediaRulesConsent').checked=false;
-    mediaMessage.textContent='Imagem enviada e em análise. Ela aparece no perfil e no mural depois da aprovação da Wallue.';document.getElementById('mediaPreview').classList.add('hidden');mediaMessage.className='message';mediaMessage.style.display='block';await loadMyMedia();
+    mediaMessage.textContent='Imagem enviada e em análise. Ela aparece no perfil e no mural após análise da Wallue Conecta.';document.getElementById('mediaPreview').classList.add('hidden');mediaMessage.className='message';mediaMessage.style.display='block';await loadMyMedia();
   }catch(err){mediaMessage.textContent=err.message||'Não foi possível enviar a imagem.';mediaMessage.className='message error';mediaMessage.style.display='block';}
   finally{button.disabled=false;button.textContent='Enviar imagem';}
 });
