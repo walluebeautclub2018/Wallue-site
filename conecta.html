@@ -731,8 +731,11 @@ whatsapp_notifications_opt_in:false
 insertError=error;
 }
 if(insertError){
-console.error('Falha ao gravar cadastro de perfil:',insertError);
-throw new Error('Sua conta foi criada, mas os dados do perfil não foram gravados. Entre em contato com o suporte antes de tentar outro cadastro.');
+// O perfil oficial (wallue_profiles) e a assinatura já foram gravados por
+// finalize-paid-registration. Esta inserção é apenas o registro legado
+// complementar; se o RLS a recusar (ex.: sessão ainda não confirmada por
+// e-mail), isso não invalida o cadastro concluído.
+console.warn('Registro legado complementar não gravado:',insertError);
 }
 message.textContent=result.data.session
 ?'Cadastro criado e registrado. Você já pode entrar.'
