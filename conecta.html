@@ -278,6 +278,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button type="button" data-member-view="wallet" id="memberWalletButton" class="hidden">Carteira de créditos</button>
 <button type="button" data-member-view="directory">Profissionais</button>
 <button type="button" data-member-view="opportunities">Oportunidades</button>
+<button type="button" id="memberRenewButton">Renovar meu acesso</button>
 </nav>
 <section class="feature-panel hidden" id="creditWalletPanel">
 <div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
@@ -944,6 +945,17 @@ function showMemberView(view){
     return;
   }
 }
+document.getElementById('memberRenewButton')?.addEventListener('click',async()=>{
+  const b=document.getElementById('memberRenewButton');
+  const preco=signedInProfile==='client'?'R$ 4,99':'R$ 16,99';
+  if(!confirm('Renovar seu acesso por mais 30 dias com pagamento avulso de '+preco+'? Não há débito automático.'))return;
+  b.disabled=true;b.textContent='Preparando pagamento…';
+  try{
+    const {data,error}=await supabase.functions.invoke('create-manual-renewal-checkout',{body:{}});
+    if(error||!data?.checkout_url)throw new Error(data?.error||'Não foi possível iniciar a renovação. Tente novamente.');
+    location.href=data.checkout_url;
+  }catch(e){alert(e.message||'Não foi possível iniciar a renovação.');b.disabled=false;b.textContent='Renovar meu acesso';}
+});
 document.querySelectorAll('[data-member-view]').forEach(button=>button.addEventListener('click',()=>{
   showMemberView(button.dataset.memberView);
   if(button.dataset.memberView==='menu')document.getElementById('memberMenu').scrollIntoView({behavior:'smooth',block:'start'});
