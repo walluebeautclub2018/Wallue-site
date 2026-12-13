@@ -357,7 +357,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div style="display:grid;gap:12px;max-width:760px;margin:22px auto 0;text-align:left">
 <p style="text-align:center;color:#f6e2a6;font-weight:700;margin:0">Veja como funciona na prática:</p>
 <div style="background:#fff;border-radius:14px;padding:16px;color:#2d0e35"><strong>Cliente em busca de manicure toda semana</strong><p style="margin:6px 0 0">Guarulhos — Limoeiro · Interesse registrado na plataforma</p><p style="margin:6px 0 0;color:#7a5b12"><strong>Contato liberado após desbloqueio</strong></p></div>
-<div style="background:#fff;border-radius:14px;padding:16px;color:#2d0e35"><strong>Salão procurando cabeleireira para fins de semana</strong><p style="margin:6px 0 0">São Paulo — Zona Leste · Profissionais interessados aparecem para o salão</p><p style="margin:6px 0 0;color:#7a5b12"><strong>1 crédito desbloqueia o WhatsApp</strong></p></div>
+<div style="background:#fff;border-radius:14px;padding:16px;color:#2d0e35"><strong>Salão procurando cabeleireira para fins de semana</strong><p style="margin:6px 0 0">São Paulo — Zona Leste · Profissionais interessados aparecem para o salão</p><p style="margin:6px 0 0;color:#7a5b12"><strong>1 crédito desbloqueia o WhatsApp da indicação aceita</strong></p></div>
 <div style="background:#fff;border-radius:14px;padding:16px;color:#2d0e35"><strong>Diarista disponível para faxina semanal</strong><p style="margin:6px 0 0">Grande São Paulo · Perfil com foto aprovada pela Wallue Conecta</p><p style="margin:6px 0 0;color:#7a5b12"><strong>Sem telefone exposto na vitrine</strong></p></div>
 </div>
 <div class="feature-cards">
@@ -976,19 +976,21 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-unlo
 async function renderProfilePreview(p){const box=document.getElementById('profilePreview');box.innerHTML='';const {data:m}=await supabase.from('wallue_profile_media').select('object_path').eq('user_id',signedInUser.id).eq('media_kind','profile').eq('is_public',true).order('created_at',{ascending:false}).limit(1).maybeSingle();if(m?.object_path){const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(m.object_path);const img=document.createElement('img');img.src=publicUrl;img.alt='Foto de perfil';img.style.cssText='width:88px;height:88px;object-fit:cover;border-radius:50%;float:left;margin:0 12px 8px 0';box.append(img);}const n=document.createElement('strong');n.textContent=p.company_name||p.full_name||'Perfil Wallue';const d=document.createElement('p');d.textContent=(p.service_interest||'Associado Wallue')+' · '+(p.city||'')+(p.neighborhood?' — '+p.neighborhood:'');box.append(n,d);if(serviceModeLabel(p.service_mode)){const attendance=document.createElement('p');attendance.innerHTML='<strong>Forma de atendimento:</strong> ';attendance.append(document.createTextNode(serviceModeLabel(p.service_mode)));box.append(attendance);}const priv=document.createElement('p');priv.className='fine';priv.textContent='Seus dados cadastrados (só você vê): '+(p.whatsapp?'WhatsApp '+p.whatsapp:'sem WhatsApp cadastrado')+(signedInUser?.email?' · E-mail '+signedInUser.email:'');box.append(priv);if(['professional','salon'].includes(signedInProfile)){const wallet=document.createElement('div');wallet.className='feature-item';wallet.style.cssText='clear:both;margin-top:14px;border:1px solid #d8c8ec;border-radius:12px;padding:12px';const label=document.createElement('strong');label.textContent='Minha carteira Wallue';const balance=document.createElement('div');balance.id='profileCreditBalance';balance.style.cssText='font-size:24px;font-weight:800;color:var(--purple);margin:5px 0';balance.textContent='Consultando…';const link=document.createElement('button');link.type='button';link.className='primary';link.textContent='Ver minha carteira de créditos';link.addEventListener('click',()=>showMemberView('wallet'));wallet.append(label,balance,link);box.append(wallet);refreshCreditBalance().catch(()=>{balance.textContent='Saldo indisponível no momento';});}if(p.instagram_url){const a=document.createElement('a');a.href=p.instagram_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ver Instagram';box.append(a);}const note=document.createElement('p');note.className='fine';note.textContent='Seu WhatsApp e e-mail não aparecem nesta prévia pública.';box.append(note);}
 document.getElementById('saveProfileButton').addEventListener('click',async()=>{const b=document.getElementById('saveProfileButton'),m=document.getElementById('profileEditMessage');b.disabled=true;try{const full_name=document.getElementById('editFullName').value.trim(),city=document.getElementById('editCity').value.trim(),whatsapp=document.getElementById('editWhatsapp').value.trim(),instagram_url=document.getElementById('editInstagram').value.trim();if(full_name.length<2||city.length<2)throw new Error('Informe nome completo e cidade.');const digits=whatsapp.replace(/\\D/g,'');if(digits.length<10||digits.length>15)throw new Error('Informe um WhatsApp válido com DDD.');if(instagram_url){const u=new URL(instagram_url);if(!['instagram.com','www.instagram.com'].includes(u.hostname.toLowerCase()))throw new Error('Informe um link válido do Instagram.');}const serviceModeApplicable=['professional','salon'].includes(signedInProfile)||(signedInProfile==='client'&&signedInClientIntent==='job_opportunities');const service_mode=document.getElementById('editServiceMode').value||null;if(serviceModeApplicable&&!service_mode)throw new Error('Informe como você atende.');const patch={full_name,city,neighborhood:document.getElementById('editNeighborhood').value.trim()||null,whatsapp,service_interest:document.getElementById('editService').value.trim()||null,service_mode:serviceModeApplicable?service_mode:null,instagram_url:instagram_url||null,updated_at:new Date().toISOString()};if(signedInProfile==='company')patch.company_name=document.getElementById('editCompanyName').value.trim();const {error}=await supabase.from('wallue_profiles').update(patch).eq('user_id',signedInUser.id);if(error)throw error;const {data:p,error:re}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',signedInUser.id).single();if(re)throw re;await renderProfilePreview(p);m.textContent='Perfil atualizado com sucesso.';m.classList.remove('hidden','error');}catch(e){m.textContent=e.message||'Não foi possível salvar.';m.classList.remove('hidden');m.classList.add('error');}finally{b.disabled=false;}});
 
-function showMemberView(view){
+function showMemberView(view,scroll=true){
   const panels=['myProfilePanel','profileEditPanel','mediaPanel','memberDirectory','memberOpportunities','memberInterests','memberReceived','creditWalletPanel','photoModerationPanel'];
   panels.forEach(id=>document.getElementById(id)?.classList.add('hidden'));
   // Fecha fluxos públicos e de cadastro ao navegar dentro da área autenticada.
   document.getElementById('registrationPanel')?.classList.add('hidden');
   document.getElementById('publicDirectoryPreview')?.classList.add('hidden');
-  if(view==='menu')return;
-  if(view==='wallet'){if(['professional','salon'].includes(signedInProfile)){document.getElementById('creditWalletPanel').classList.remove('hidden');loadCreditWallet();}return;}
-  if(view==='profile'){document.getElementById('myProfilePanel').classList.remove('hidden');return;}
-  if(view==='edit'){document.getElementById('profileEditPanel').classList.remove('hidden');return;}
+  const scrollToMemberTarget=id=>{if(!scroll)return;requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}));};
+  if(view==='menu'){scrollToMemberTarget('memberMenu');return;}
+  if(view==='wallet'){if(['professional','salon'].includes(signedInProfile)){document.getElementById('creditWalletPanel').classList.remove('hidden');loadCreditWallet();scrollToMemberTarget('creditWalletPanel');}else scrollToMemberTarget('memberMenu');return;}
+  if(view==='profile'){document.getElementById('myProfilePanel').classList.remove('hidden');scrollToMemberTarget('myProfilePanel');return;}
+  if(view==='edit'){document.getElementById('profileEditPanel').classList.remove('hidden');scrollToMemberTarget('profileEditPanel');return;}
   if(view==='directory'){
     document.getElementById('memberDirectory').classList.remove('hidden');
     if(signedInProfile==='client')document.getElementById('memberInterests').classList.remove('hidden');
+    scrollToMemberTarget('memberDirectory');
     return;
   }
   if(view==='opportunities'){
@@ -999,10 +1001,11 @@ function showMemberView(view){
       document.getElementById('memberReceived').classList.toggle('hidden',!canPublish);
       document.getElementById('memberInterests').classList.toggle('hidden',signedInProfile==='company');
     }
+    scrollToMemberTarget('memberOpportunities');
     return;
   }
-  if(view==='moderation'){document.getElementById('photoModerationPanel').classList.remove('hidden');loadPhotoModeration();return;}
-  if(view==='photos'){document.getElementById('mediaPanel').classList.toggle('hidden',!['professional','salon'].includes(signedInProfile));return;}
+  if(view==='moderation'){document.getElementById('photoModerationPanel').classList.remove('hidden');loadPhotoModeration();scrollToMemberTarget('photoModerationPanel');return;}
+  if(view==='photos'){const canShowPhotos=['professional','salon'].includes(signedInProfile);document.getElementById('mediaPanel').classList.toggle('hidden',!canShowPhotos);scrollToMemberTarget(canShowPhotos?'mediaPanel':'memberMenu');return;}
   if(view==='area'){
     const role=signedInProfile;
     const canPublish=['professional','salon','company'].includes(role);
@@ -1016,6 +1019,7 @@ function showMemberView(view){
       document.getElementById('memberReceived').classList.toggle('hidden',!canPublish);
       document.getElementById('memberInterests').classList.toggle('hidden',role==='company');
     }
+    scrollToMemberTarget(role==='client'?'memberOpportunities':(['professional','salon'].includes(role)?'mediaPanel':'memberOpportunities'));
     return;
   }
 }
@@ -1081,7 +1085,6 @@ document.getElementById('memberRenewButton')?.addEventListener('click',async()=>
 });
 document.querySelectorAll('[data-member-view]').forEach(button=>button.addEventListener('click',()=>{
   showMemberView(button.dataset.memberView);
-  if(button.dataset.memberView==='menu')document.getElementById('memberMenu').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 async function openMemberAreas(user,target='auto'){
   if(wallueRecoveryPending)return;
@@ -1128,16 +1131,14 @@ async function openMemberAreas(user,target='auto'){
   if(['client','professional','salon','company'].includes(profile.profile_type))await loadOpportunities();
   if(['professional','salon','client'].includes(profile.profile_type))await loadMyInterests();
   if(canPublish)await loadReceivedInterests();
-  showMemberView('menu');
+  showMemberView('menu',false);
   memberHub.scrollIntoView({behavior:'smooth',block:'start'});
   // Os atalhos do painel público devem abrir diretamente a ferramenta solicitada
   // depois que o login e a assinatura autorizada forem confirmados.
   if(target==='client'){
     showMemberView('directory');
-    document.getElementById('memberDirectory').scrollIntoView({behavior:'smooth',block:'start'});
   }else if(target==='opportunities'){
     showMemberView('opportunities');
-    document.getElementById('memberOpportunities').scrollIntoView({behavior:'smooth',block:'start'});
   }
 }
 async function refreshCreditBalance(){
