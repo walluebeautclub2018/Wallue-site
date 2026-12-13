@@ -89,18 +89,19 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 
 
 
-/* Abertura principal Wallue Conecta — arte responsiva com áreas clicáveis acessíveis. */
-.opening-card{max-width:474px;margin:24px auto 30px;padding:10px;border:2px solid var(--gold);border-radius:22px;background:#32104f;box-shadow:0 14px 34px #32104f25}
-.opening-stage{position:relative;width:100%;line-height:0;overflow:hidden;border-radius:14px}
-.opening-stage>img{display:block;width:100%;height:auto}
-.opening-hotspot{position:absolute;display:block;padding:0;margin:0;border:0;border-radius:22px;background:transparent;cursor:pointer;line-height:normal}
-.opening-hotspot:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #32104f}
-.opening-create{left:50.5%;top:44.2%;width:23%;height:6.5%}
-.opening-login{left:74%;top:44.2%;width:23%;height:6.5%}
-.opening-professional{left:3%;top:89%;width:30%;height:5.5%}
-.opening-client{left:34.5%;top:89%;width:30%;height:5.5%}
-.opening-company{left:66.3%;top:89%;width:30.5%;height:5.5%}
-@media(max-width:600px){.opening-card{margin:14px auto 22px;padding:6px;border-radius:16px}.opening-stage{border-radius:10px}}
+/* Abertura limpa Wallue Conecta — Ana, mensagem e ações reais em HTML. */
+.clean-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.72fr);gap:34px;align-items:center;max-width:1080px;margin:4px auto 28px;padding:34px;border:1px solid #e5d3ae;border-radius:28px;background:linear-gradient(135deg,#fffaf5 0%,#f7ebdd 58%,#f1e8f5 100%);box-shadow:0 16px 38px #32104f18;overflow:hidden}
+.clean-hero-copy{min-width:0}.clean-hero-kicker{margin:0 0 10px;color:#9a6b22;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.clean-hero h1{margin:0;color:var(--purple);font-family:Georgia,serif;font-size:clamp(36px,5vw,58px);line-height:1.05}
+.clean-hero-copy>p:not(.clean-hero-kicker){max-width:620px;margin:18px 0 0;color:#4c3b58;font-size:clamp(17px,2vw,20px);line-height:1.55}
+.clean-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.clean-hero-actions button{min-height:54px;border-radius:30px;padding:14px 24px;font:800 16px Arial,sans-serif;cursor:pointer}
+.clean-hero-actions .account-create{border:1px solid var(--purple);background:var(--purple);color:#fff}
+.clean-hero-actions .account-login{border:1px solid #b78a35;background:var(--gold);color:#2d0e35}
+.clean-hero-actions button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #32104f}
+.clean-hero-visual{margin:0;overflow:hidden;border:3px solid var(--gold);border-radius:24px;background:#32104f;box-shadow:0 14px 34px #32104f2b}
+.clean-hero-visual img{display:block;width:100%;height:min(520px,58vw);object-fit:cover;object-position:center 22%}
+@media(max-width:760px){main{padding-top:16px}.clean-hero{grid-template-columns:1fr;gap:22px;margin-bottom:22px;padding:24px 18px;border-radius:22px;text-align:center}.clean-hero-copy>p:not(.clean-hero-kicker){margin-left:auto;margin-right:auto}.clean-hero-actions{flex-direction:column}.clean-hero-actions button{width:100%}.clean-hero-visual{max-width:420px;width:100%;margin:auto}.clean-hero-visual img{height:300px;object-position:center 18%}}
 .social-media-strip{margin:34px 0 26px;padding:30px 22px;border:1px solid #eadfcf;border-radius:24px;background:linear-gradient(135deg,#fffaf5,#f1e8f5);text-align:center}.social-media-strip h2{margin:0 0 8px;color:var(--purple);font-family:Georgia,serif;font-size:clamp(25px,4vw,34px)}.social-media-strip>p{max-width:850px;margin:8px auto;color:var(--muted)}.social-media-strip .media-grid{max-width:920px;margin:20px auto}.social-media-strip .media-brand{min-height:100px}.social-media-strip .google-business-icon{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:contain}@media(max-width:600px){.social-media-strip{padding:24px 14px}.social-media-strip .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="wallue-info-cards-uniform">
@@ -111,24 +112,37 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 #regras-faq .info-panel details{padding:12px 0;border-bottom:1px solid #eadfcf}
 #regras-faq .info-panel summary{color:var(--purple);font-weight:700;cursor:pointer}
 #regras-faq .info-panel details p{margin:8px 0 0}
-</style></head>
+</style><style id="wallue-gallery">
+.wallue-gallery{margin:8px 0 28px;padding:30px 22px;border:1px solid #eadfcf;border-radius:24px;background:linear-gradient(145deg,#fff,#fffaf5);box-shadow:0 8px 24px #32104f0d;overflow:hidden}
+.wallue-gallery h2{margin:0 0 8px;color:var(--purple);font-family:Georgia,serif;font-size:clamp(26px,4vw,36px);text-align:center}
+.wallue-gallery-intro{max-width:820px;margin:0 auto 20px;color:var(--muted);text-align:center}
+.wallue-gallery-track{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;scrollbar-color:#c99a45 #f1e8f5}
+.wallue-gallery-card{flex:0 0 min(340px,82vw);margin:0;scroll-snap-align:start;border:1px solid #e5d3ae;border-radius:20px;background:#2d0e35;overflow:hidden;box-shadow:0 10px 24px #32104f1c}
+.wallue-gallery-card img{display:block;width:100%;height:min(68vw,460px);object-fit:contain;background:#2d0e35}
+.wallue-gallery-card figcaption{padding:13px 16px;background:#fff;color:var(--purple);font-weight:700;text-align:center}
+.wallue-gallery-hint{margin:2px 0 0;color:var(--muted);font-size:14px;text-align:center}
+.wallue-support{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:26px;align-items:center;margin:34px 0 26px;padding:28px;border:1px solid #e5d3ae;border-radius:24px;background:linear-gradient(135deg,#2d0e35,#4a1b50);color:#fff;overflow:hidden}
+.wallue-support figure{margin:0}.wallue-support img{display:block;width:100%;height:min(70vw,460px);object-fit:contain;border-radius:18px;background:#2d0e35}
+.wallue-support h2{margin:0 0 12px;color:#f6e2a6;font-family:Georgia,serif;font-size:clamp(26px,4vw,36px)}
+.wallue-support p{max-width:620px;margin:10px 0;color:#fff7e8}.wallue-support a{color:#f6e2a6;font-weight:700}
+@media(max-width:700px){.wallue-gallery{padding:26px 14px}.wallue-gallery-card{flex-basis:82vw}.wallue-support{grid-template-columns:1fr;padding:22px 16px;text-align:center}.wallue-support figure{max-width:340px;width:100%;margin:auto}.wallue-support p{margin-left:auto;margin-right:auto}}
+</style>
+</head>
 <body>
 <header><strong>WALLUE CONECTA</strong><span>Conexões que transformam</span></header>
 <main>
-<section class="opening-card" id="wallueOpeningCard" aria-label="Abertura da Wallue Conecta">
-<div class="opening-stage">
-<img id="wallueOpeningImage" src="/IMG_9698.jpeg" alt="Wallue Conecta — Ana apresenta as opções para profissionais, clientes e empresas" width="680" height="865">
-<button class="opening-hotspot opening-create" type="button" data-opening-action="create" aria-label="Criar conta"></button>
-<button class="opening-hotspot opening-login" type="button" data-opening-action="login" aria-label="Entrar na conta"></button>
-<button class="opening-hotspot opening-professional" type="button" data-opening-action="professional" aria-label="Cadastrar como profissional"></button>
-<button class="opening-hotspot opening-client" type="button" data-opening-action="client" aria-label="Cadastrar como cliente"></button>
-<button class="opening-hotspot opening-company" type="button" data-opening-action="company" aria-label="Cadastrar como empresa"></button>
+<section class="clean-hero" id="inicio" aria-labelledby="cleanHeroTitle">
+<div class="clean-hero-copy">
+<p class="clean-hero-kicker">Beleza • Limpeza • Serviços • Oportunidades</p>
+<h1 id="cleanHeroTitle">Conectamos talentos a novas oportunidades.</h1>
+<p>A Wallue Conecta aproxima beleza, diaristas e limpeza, serviços gerais, clientes e empresas em um só lugar, para você apresentar seu talento, encontrar profissionais e criar novas conexões.</p>
+<div class="clean-hero-actions">
+<button class="account-create" id="openSignupButton" type="button">Criar conta</button>
+<button class="account-login" id="openLoginButton" type="button">Já é associado? Entrar</button>
 </div>
+</div>
+<figure class="clean-hero-visual"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana, atendente virtual da Wallue Conecta, sorrindo em blazer roxo com detalhes dourados" width="640" height="795" loading="eager" fetchpriority="high" decoding="async"></figure>
 </section>
-<main>
-<!-- Bloco de explicações repetidas removido: os perfis e seus recursos já são apresentados nas abas acima. -->
-
-<section id="planSelection" class="account-entry" aria-label="Acesso à conta"><h2 style="color:var(--purple);margin:0 0 8px">Já faz parte da Wallue Conecta?</h2><p class="fine">Escolha se deseja criar seu cadastro ou entrar na sua conta.</p><div class="account-entry-actions"><button class="account-create" id="openSignupButton" type="button">Criar conta</button><button class="account-login" id="openLoginButton" type="button">Já possuo conta — Entrar</button></div></section>
 
 <section class="merch" id="apresentacao-wallue" aria-label="Apresentação da Wallue Conecta">
 <h2>Conheça a Wallue Conecta</h2>
@@ -139,22 +153,40 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </div>
 <div class="merch-panel" id="merch-panel-apresentacao" role="tabpanel">
 <h3>Quatro frentes. Muitas possibilidades de conexão.</h3>
-<p>Oi! Sou a Ana, da Wallue Conecta. Nossa plataforma aproxima quem procura serviços, quem oferece serviços e quem busca novas oportunidades de trabalho.</p>
-<div class="feature-item"><h4>1. Clientes — encontre serviços onde você precisa</h4><p>Procure profissionais por localidade e especialidade. Encontre opções para atendimento em casa, no escritório ou em outro local combinado. Você também pode conhecer profissionais que recebem clientes em seu próprio espaço e combinar o agendamento diretamente.</p><p><strong>Quer ser cliente associado?</strong> Consulte as regras, escolha seu plano e faça seu cadastro.</p></div>
-<div class="feature-item"><h4>2. Profissionais autônomos e esteticistas</h4><p>Apresente seus serviços, especialidades, fotos e disponibilidade. Você pode atender no endereço do cliente ou informar seu próprio local de atendimento, conforme sua atividade e sua preferência.</p><p><strong>Quer se associar?</strong> Consulte as regras, escolha seu plano e conheça os benefícios e as modalidades de indicação.</p></div>
-<div class="feature-item"><h4>3. Salões e espaços de beleza</h4><p>Divulgue seu estabelecimento, sua equipe, os serviços oferecidos e os trabalhos realizados. Amplie sua visibilidade e conecte-se com clientes interessados na sua região.</p><p><strong>Quer associar seu salão?</strong> Consulte as regras, escolha seu plano e conheça os benefícios e as modalidades de indicação.</p></div>
-<div class="feature-item"><h4>4. Oportunidades de trabalho — pessoas e empresas</h4><p><strong>Está procurando trabalho?</strong> Cadastre seu perfil e informe suas áreas de interesse e disponibilidade para que possa ser considerado em oportunidades compatíveis.</p><p><strong>É uma empresa e procura colaboradores?</strong> Informe o perfil profissional de que precisa. A Wallue Conecta organiza as informações e aproxima empresas de pessoas interessadas em oportunidades de trabalho. A empresa associada recebe três indicações mensais de bonificação, conforme as regras da plataforma, e pode contratar pacotes adicionais.</p><p>As indicações de oportunidades de trabalho são diferentes das indicações de clientes interessados em serviços.</p><p><strong>Quer participar como empresa?</strong> Consulte as regras, escolha seu plano e cadastre sua necessidade.</p></div>
-<p><strong>Já é associado?</strong> Entre com seu login e senha para acessar sua área.</p>
+<p>Olá! Sou a Ana, da Wallue Conecta. Apresento a você uma plataforma criada para aproximar quem procura um serviço, quem oferece seu trabalho e quem busca novas oportunidades de crescimento profissional e pessoal.</p>
+<div class="feature-item"><h4>1. Clientes — encontre serviços onde você precisa</h4><p>Procure profissionais por localidade e especialidade. Encontre opções para atendimento em casa, no escritório ou em outro local combinado. Você também pode conhecer profissionais que recebem clientes em seu próprio espaço e combinar o agendamento diretamente.</p></div>
+<div class="feature-item"><h4>2. Profissionais autônomos e esteticistas</h4><p>Apresente seus serviços, especialidades, fotos e disponibilidade. Você pode atender no endereço do cliente ou informar seu próprio local de atendimento, conforme sua atividade e sua preferência.</p></div>
+<div class="feature-item"><h4>3. Salões e espaços de beleza</h4><p>Divulgue seu estabelecimento, sua equipe, os serviços oferecidos e os trabalhos realizados. Amplie sua visibilidade e conecte-se com clientes interessados na sua região.</p></div>
+<div class="feature-item"><h4>4. Oportunidades de trabalho — pessoas e empresas</h4><p><strong>Está procurando trabalho?</strong> Cadastre seu perfil e informe suas áreas de interesse e disponibilidade para que possa ser considerado em oportunidades compatíveis.</p><p><strong>É uma empresa e procura colaboradores?</strong> Informe o perfil profissional de que precisa. A Wallue Conecta organiza as informações e aproxima empresas de pessoas interessadas em oportunidades de trabalho. A empresa associada recebe três indicações mensais de bonificação, conforme as regras da plataforma, e pode contratar pacotes adicionais.</p><p>As indicações de oportunidades de trabalho são diferentes das indicações de clientes interessados em serviços.</p></div>
+<p><strong>Quer fazer parte? Consulte as regras, escolha seu perfil e faça seu cadastro.</strong></p>
 </div>
 <div class="merch-panel" id="merch-panel-funciona" role="tabpanel" hidden>
 <h3>Regras e funcionamento das conexões</h3>
-<p><strong>Mensalidade:</strong> a associação é ativada após a confirmação do pagamento. A renovação é feita por novo pagamento avulso; não há débito automático recorrente.</p>
-<p><strong>Indicações de bonificação:</strong> cada associado elegível recebe três indicações por mês, de acordo com seu perfil e a finalidade da conexão. O saldo gratuito não utilizado não acumula para o mês seguinte.</p>
-<p><strong>Pacotes pré-pagos:</strong> são opcionais e independentes da mensalidade. Os créditos comprados ficam separados da bonificação mensal e seguem as condições de validade e utilização informadas na carteira.</p>
+<p><strong>Planos e pagamento:</strong> Profissional autônomo, proprietário de salão e empresa parceira: R$ 16,99 por 30 dias. Cliente procurando profissionais e cliente em busca de oportunidades: R$ 4,99 por 30 dias. O pagamento é avulso, sem débito automático e sem fidelidade. Para continuar depois dos 30 dias, renove quando quiser pelo botão “Renovar meu acesso”.</p>
+<p><strong>Créditos e bonificação mensal:</strong> Profissional autônomo e proprietário de salão recebem 3 créditos de bonificação por mês para desbloquear contatos elegíveis, sem acúmulo para o mês seguinte. A disponibilidade de contatos depende das buscas e oportunidades cadastradas na plataforma. Carteira pré-paga: crédito avulso por R$ 2,29; pacote com 15 créditos por R$ 16,99; pacote com 20 créditos por R$ 25,90. Créditos comprados não expiram enquanto não forem usados. Um crédito desbloqueia um contato elegível e não garante resposta ou contratação.</p>
+<p><strong>Presente de Natal Wallue Conecta, com extensão para janeiro: comprando a cartela de 20 créditos por R$ 25,90 até 31/01/2027, você ganha mais 20 de bônus e fica com 40 créditos. Os 20 comprados não expiram enquanto não forem usados; os 20 de bônus valem até 31/01/2027 e são usados primeiro. No mês em que aproveitar o dobro, você não recebe também os 3 créditos mensais de bonificação.</strong></p>
+<p><strong>Contato:</strong> Seu WhatsApp não fica público. Ele só aparece para quem desbloquear seu contato com 1 crédito, com a sua autorização.</p>
+<p><strong>Fotos:</strong> Foto de perfil + até 3 imagens de serviços, após análise da Wallue Conecta. Sem telefone, WhatsApp, e-mail ou QR Code na imagem.</p>
 <p><strong>Para profissionais e salões:</strong> as indicações são de potenciais clientes interessados nos serviços. O profissional pode escolher atender no local do cliente ou receber em seu próprio espaço, combinando as condições diretamente.</p>
 <p><strong>Para empresas:</strong> as indicações são de pessoas que manifestaram interesse em oportunidades de trabalho. Não se confundem com clientes que procuram serviços de beleza ou estética.</p>
-<p><strong>Importante:</strong> a indicação aproxima as partes, mas não garante contratação, agendamento ou prestação de serviço. A disponibilidade e as condições são combinadas entre os envolvidos.</p>
+<p><strong>Garantia:</strong> A Wallue Conecta aproxima pessoas e oportunidades, mas não garante contratação nem resultado financeiro.</p>
 </div>
+</section>
+<section class="wallue-gallery" id="areas-talentos" aria-label="Áreas e talentos da Wallue Conecta">
+<h2>Áreas e talentos que se conectam</h2>
+<p class="wallue-gallery-intro">Beleza, estética, limpeza, diaristas, serviços gerais, recepção e empresas: pessoas e oportunidades em um só lugar.</p>
+<div class="wallue-gallery-track" aria-label="Galeria de áreas da Wallue Conecta">
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/talento.webp.b64" alt="Arte Wallue Conecta com a Ana e a frase Seu talento merece ser visto" width="720" height="950" loading="lazy" decoding="async"><figcaption>Seu talento merece ser visto</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/esteticista.webp.b64" alt="Arte Wallue Conecta sobre esteticistas e novos clientes e oportunidades" width="720" height="720" loading="lazy" decoding="async"><figcaption>Beleza e estética</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/diarista.webp.b64" alt="Arte Wallue Conecta sobre diaristas de confiança para cuidar, limpar e organizar o lar" width="580" height="545" loading="lazy" decoding="async"><figcaption>Diaristas e limpeza</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/empresarios.webp.b64" alt="Arte Wallue Conecta para empresários conectarem suas empresas a profissionais, clientes e oportunidades" width="720" height="720" loading="lazy" decoding="async"><figcaption>Empresas e oportunidades</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/beleza-libertacao.webp.b64" alt="Arte Wallue Conecta com a frase Beleza também é libertação" width="640" height="950" loading="lazy" decoding="async"><figcaption>Beleza, saúde e autoestima</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/servicos-gerais.webp.b64" alt="Arte Wallue Conecta sobre profissionais de serviços gerais" width="580" height="514" loading="lazy" decoding="async"><figcaption>Serviços gerais</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/recepcionista.webp.b64" alt="Arte Wallue Conecta sobre recepcionistas e atendimento de excelência" width="580" height="545" loading="lazy" decoding="async"><figcaption>Recepção e atendimento</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/ana-diarista.webp.b64" alt="Ana, da Wallue Conecta, em uniforme de diarista e limpeza" width="640" height="952" loading="lazy" decoding="async"><figcaption>Limpeza com confiança</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/capacidade.webp.b64" alt="Arte Wallue Conecta com a frase Nunca diminua sua capacidade para caber nas expectativas dos outros" width="640" height="966" loading="lazy" decoding="async"><figcaption>Valorize sua capacidade</figcaption></figure>
+</div>
+<p class="wallue-gallery-hint">Deslize para o lado para ver as áreas.</p>
 </section>
 <section class="story" id="historia">
 <h2>Uma plataforma. Diversas redes. Infinitas possibilidades.</h2>
@@ -166,8 +198,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </div>
 <div class="story-panel active" id="story-panel-historia" role="tabpanel">
 <h3>Uma conexão que nasceu de uma necessidade real</h3>
-<p>A Wallue Conecta nasceu ao percebermos dois desafios: empresas e pessoas precisam encontrar profissionais de confiança para suas demandas; ao mesmo tempo, muitos trabalhadores e prestadores de serviços precisam de mais oportunidades para apresentar seu talento.</p>
-<p>A plataforma aproxima esses públicos em um só ambiente, facilitando a busca por serviços, a divulgação de oportunidades e novas conexões.</p>
+<p>A Wallue Conecta nasceu ao percebermos dois desafios: empresas e clientes precisando encontrar profissionais de confiança perto de sua localização, sem perder tempo na correria do dia a dia; e muitos trabalhadores e prestadores de serviços precisando de mais oportunidades para apresentar seu talento.</p>
+<p>A plataforma aproxima esses públicos em um só ambiente, facilitando a busca por serviços, a divulgação de oportunidades e a criação de novas conexões.</p>
 </div>
 <div class="story-panel" id="story-panel-proposito" role="tabpanel" hidden>
 <h3>O que nos move</h3>
@@ -194,17 +226,17 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <label for="checkoutProfile">Escolha seu perfil</label>
 <select id="checkoutProfile">
 <option value="">Selecione seu perfil</option>
-<option value="professional">Profissional autônomo — R$ 16,99/mês</option>
-<option value="salon">Proprietário de salão — R$ 16,99/mês</option>
-<option value="client">Cliente que procura serviços de beleza — R$ 4,99/mês</option>
-<option value="job_seeker_monthly">Cliente que procura oportunidades de emprego — R$ 4,99/mês</option>
-<option value="company">Empresa parceira — R$ 16,99/mês</option>
+<option value="professional">Profissional autônomo — R$ 16,99 por 30 dias</option>
+<option value="salon">Proprietário de salão — R$ 16,99 por 30 dias</option>
+<option value="client">Cliente que procura serviços de beleza — R$ 4,99 por 30 dias</option>
+<option value="job_seeker_monthly">Cliente que procura oportunidades de emprego — R$ 4,99 por 30 dias</option>
+<option value="company">Empresa parceira — R$ 16,99 por 30 dias</option>
 </select>
 <label for="checkoutEmail">E-mail para receber a confirmação do pagamento</label>
 <input id="checkoutEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
 <button type="button" class="primary" id="startCheckoutButton">Ir para pagamento seguro</button>
-<button type="button" class="secondary" id="recoverPaidRegistrationButton" style="display:block;margin-top:10px;width:100%">Já paguei — recuperar meu cadastro</button>
-<p class="fine">Primeiro você escolhe o perfil, informa seu e-mail e paga a mensalidade no Mercado Pago. O formulário completo de cadastro será liberado após a confirmação do pagamento. As opções pré-pagas são opcionais e independentes da mensalidade. Para profissionais e salões associados, a contratação fica disponível na carteira, após a ativação da associação. Se já pagou e não conseguiu concluir, use a recuperação segura.</p>
+<button type="button" class="primary" id="recoverPaidRegistrationButton" style="display:block;margin-top:10px;width:100%">Já paguei — recuperar meu cadastro</button>
+<p class="fine">Primeiro você escolhe o perfil, informa seu e-mail e paga o plano de 30 dias no Mercado Pago. O formulário completo de cadastro será liberado após a confirmação do pagamento. As opções pré-pagas são opcionais e independentes do plano de 30 dias. Para profissionais e salões associados, a contratação fica disponível na carteira, após a ativação da associação. Se já pagou e não conseguiu concluir, use a recuperação segura.</p>
 </div>
 <div id="paidCheckoutNotice" class="message hidden" role="status"></div>
 <form id="authForm">
@@ -216,6 +248,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <label for="whatsapp">WhatsApp</label><input id="whatsapp" type="tel" autocomplete="tel" placeholder="(71) 99999-9999" required>
 <div id="instagramField"><label for="instagramUrl">Instagram profissional ou comercial (opcional)</label><input id="instagramUrl" type="url" inputmode="url" placeholder="https://www.instagram.com/seuperfil/"><p class="fine">Informe o link do perfil público que representa seu trabalho ou empresa.</p></div>
 <label for="service" id="serviceLabel">Profissão, serviço ou interesse principal</label><select id="service"><option value="">Selecione uma opção</option><option>Manicure</option><option>Pedicure</option><option>Cabeleireiro(a)</option><option>Barbearia / Barbeiro(a)</option><option>Podologia</option><option>Estética</option><option>Bronzeamento</option><option>Depilação</option><option>Maquiagem</option><option>Design de sobrancelhas</option><option>Massoterapia</option><option>Tranças</option><option>Outro</option></select>
+<div id="serviceModeFields" class="hidden"><label for="serviceMode">Como você atende?</label><select id="serviceMode"><option value="">Selecione a forma de atendimento</option><option value="own_space">Atendo no meu espaço físico</option><option value="client_location">Atendo a domicílio ou no local do cliente</option><option value="both">Atendo das duas formas, a combinar</option><option value="online">Atendo online, quando o serviço permite</option></select><p class="fine">Essa informação aparece no seu perfil para o cliente saber como você atende antes de desbloquear o contato.</p></div>
 <div id="clientIntentFields" class="hidden">
 <label for="clientIntent">Qual é o seu objetivo na Wallue Conecta?</label>
 <select id="clientIntent"><option value="beauty_services">Cliente que procura serviços de beleza</option><option value="job_opportunities">Cliente que procura oportunidades de emprego</option></select>
@@ -238,7 +271,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </div></div>
 </div>
 <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
-<label for="password">Senha (mínimo de 8 caracteres)</label><input id="password" type="password" minlength="8" autocomplete="new-password" required>
+<label for="password">Senha (mínimo de 8 caracteres)</label><div style="display:flex;gap:8px;align-items:stretch"><input id="password" type="password" minlength="8" autocomplete="new-password" required style="flex:1"><button type="button" id="togglePasswordButton" aria-label="Mostrar ou ocultar senha" style="border:1px solid #d9cddd;border-radius:10px;background:#f7ebdd;padding:0 14px;font-size:18px">👁️</button></div><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px"><input id="keepConnected" type="checkbox" checked style="width:auto"><span>Continuar conectado neste aparelho</span></label>
 <button type="button" class="secondary" id="forgotPasswordButton" style="display:none;margin-top:10px;width:100%">Esqueci minha senha</button>
 <div id="consentWrap"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px"><input id="consent" type="checkbox" required style="width:auto;margin-top:4px"><span>Autorizo o uso dos meus dados para criar meu cadastro e receber retorno da Wallue Conecta, conforme a finalidade informada.</span></label></div>
 <button class="primary" id="submitButton" type="submit">Criar minha conta</button>
@@ -248,7 +281,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p class="fine">Ainda não é associado? Primeiro escolha e ative sua associação mensal. Depois, entre na conta para comprar os créditos pré-pagos.</p>
 <button type="button" class="secondary" id="creditSignupSwitch">Ver planos mensais e criar cadastro</button>
 </div>
-<p class="fine">Os valores exibidos são mensalidades planejadas. A cobrança e a ativação de assinaturas serão habilitadas após a integração segura do pagamento. Nunca compartilhe sua senha.</p>
+<p class="fine">Os valores exibidos são por 30 dias, com pagamento avulso, sem débito automático e sem fidelidade. A renovação é manual. Nunca compartilhe sua senha.</p>
 </section>
 
 
@@ -265,7 +298,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div><label for="publicDirectoryNeighborhood">Bairro</label><input id="publicDirectoryNeighborhood" placeholder="Filtrar por bairro"></div>
 <div class="wide"><label for="publicDirectoryService">Especialidade ou serviço</label><input id="publicDirectoryService" placeholder="Ex.: manicure, cabeleireira"></div>
 </div>
-<div class="feature-actions"><button type="button" id="searchPublicDirectory">🔎 Pesquisar</button></div>
+<div class="feature-actions"><label for="publicDirectoryServiceMode">Forma de atendimento</label><select id="publicDirectoryServiceMode"><option value="">Todas as formas</option><option value="own_space">No espaço do profissional</option><option value="client_location">A domicílio ou no local do cliente</option><option value="both">Das duas formas, a combinar</option><option value="online">Online, quando o serviço permite</option></select>
+<button id="searchPublicDirectory" type="button" class="primary">Buscar</button></div>
 <div id="publicDirectoryResults" class="feature-list" style="margin-top:14px"></div>
 <div id="publicDirectoryMessage" class="feature-message hidden"></div>
 <div class="feature-item" style="margin-top:16px;text-align:center"><strong>Quer abrir um perfil completo?</strong><p>Crie sua conta ou entre na Wallue Conecta para acessar as funcionalidades reservadas aos participantes.</p><button type="button" id="publicDirectoryLogin" class="primary">Criar conta ou entrar</button></div>
@@ -274,24 +308,30 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <h2 style="color:var(--purple);margin-top:0">Meu Espaço Wallue</h2><p id="memberWelcome" class="fine"></p><div style="display:flex;justify-content:flex-end;margin:8px 0 16px"><button type="button" id="memberSignOutButton" style="border:1px solid #d9cddd;border-radius:22px;background:#f1e6d8;color:#32104f;padding:10px 16px;font-weight:700">Sair da conta</button></div><nav class="member-menu" id="memberMenu" aria-label="Menu do Meu Espaço">
 <button type="button" data-member-view="profile">Acessar perfil</button>
 <button type="button" data-member-view="edit">Atualizar cadastro</button>
-<button type="button" data-member-view="area" id="memberAreaButton">Área de divulgação e conexões</button>
+<button type="button" data-member-view="photos" id="memberAreaButton">Meu perfil e minhas fotos</button>
 <button type="button" data-member-view="wallet" id="memberWalletButton" class="hidden">Carteira de créditos</button>
+<button type="button" data-member-view="directory">Profissionais</button>
+<button type="button" data-member-view="opportunities" id="opportunitiesButton">Oportunidades</button>
+<button type="button" id="memberRenewButton">Renovar meu acesso</button>
+<button type="button" data-member-view="moderation" id="memberModerationButton" class="hidden">Aprovação de fotos <span id="moderationCount"></span></button>
 </nav>
 <section class="feature-panel hidden" id="creditWalletPanel">
 <div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
 <h3>Minha carteira de créditos</h3>
-<p class="fine">Você recebe a indicação sem visualizar WhatsApp, e-mail ou endereço do cliente. O WhatsApp só é liberado depois que o cliente autoriza o compartilhamento e você desbloqueia a indicação com 1 crédito. Esta carteira não exibe e-mail nem endereço.</p>
+<p class="fine">Seu WhatsApp não fica público. Ele só aparece para quem desbloquear seu contato com 1 crédito, com a sua autorização. Esta carteira não exibe e-mail nem endereço.</p>
+<div class="feature-item" style="border:1px solid #e4c078;background:#fff7e8"><p class="fine"><strong>Presente de Natal Wallue Conecta, com extensão para janeiro: comprando a cartela de 20 créditos por R$ 25,90 até 31/01/2027, você ganha mais 20 de bônus e fica com 40 créditos. Os 20 comprados não expiram enquanto não forem usados; os 20 de bônus valem até 31/01/2027 e são usados primeiro. No mês em que aproveitar o dobro, você não recebe também os 3 créditos mensais de bonificação.</strong></p></div>
 <div class="feature-item"><strong>Saldo disponível</strong><div id="creditWalletBalance" style="font-size:30px;font-weight:800;color:var(--purple)">— créditos</div><p class="fine" id="creditWalletStatus">Consultando sua carteira…</p></div>
-<div class="feature-actions"><button type="button" id="buyCreditPack15Button" class="primary">Comprar 15 créditos — R$ 16,99</button><button type="button" id="buyCreditPack20Button" class="primary">Comprar 20 créditos — R$ 25,90</button></div>
+<div class="feature-actions"><button type="button" id="buySingleCreditButton" class="primary">Comprar 1 crédito — R$ 2,29</button><button type="button" id="buyCreditPack15Button" class="primary">Comprar 15 créditos — R$ 16,99</button><button type="button" id="buyCreditPack20Button" class="primary">Comprar 20 + 20 de bônus — R$ 25,90</button></div>
 <h4 style="color:var(--purple)">Indicações disponíveis para desbloqueio</h4>
 <div id="chargeableReferrals" class="feature-list"></div>
 <div id="creditWalletMessage" class="feature-message hidden" role="status" aria-live="polite"></div>
 
 </section>
 <section class="feature-panel hidden" id="myProfilePanel"><h3>Meu perfil</h3><p class="fine">Confira as informações apresentadas no seu perfil Wallue.</p><div id="profilePreview" class="feature-item"></div><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div></section>
-<section class="feature-panel hidden" id="profileEditPanel"><h3>Atualizar cadastro</h3><p class="fine">Altere seus dados e salve as atualizações.</p><div class="feature-form"><div><label for="editFullName">Nome completo</label><input id="editFullName" maxlength="120"></div><div id="editCompanyWrap" class="hidden"><label for="editCompanyName">Nome da empresa</label><input id="editCompanyName" maxlength="150"></div><div><label for="editCity">Cidade</label><input id="editCity" maxlength="100"></div><div><label for="editNeighborhood">Bairro</label><input id="editNeighborhood" maxlength="100"></div><div><label for="editWhatsapp">WhatsApp</label><input id="editWhatsapp" type="tel" maxlength="20"></div><div><label for="editService">Profissão, serviço ou interesse</label><input id="editService" maxlength="150"></div><div class="wide" id="editInstagramWrap"><label for="editInstagram">Instagram (opcional)</label><input id="editInstagram" type="url" placeholder="https://www.instagram.com/seuperfil/"></div></div><div class="feature-actions"><button type="button" id="saveProfileButton">Salvar alterações</button><button type="button" data-member-view="menu">Voltar ao menu</button></div><div id="profileEditMessage" class="feature-message hidden"></div></section><section class="panel hidden" id="mediaPanel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
+<section class="feature-panel hidden" id="profileEditPanel"><h3>Atualizar cadastro</h3><p class="fine">Altere seus dados e salve as atualizações.</p><div class="feature-form"><div><label for="editFullName">Nome completo</label><input id="editFullName" maxlength="120"></div><div id="editCompanyWrap" class="hidden"><label for="editCompanyName">Nome da empresa</label><input id="editCompanyName" maxlength="150"></div><div><label for="editCity">Cidade</label><input id="editCity" maxlength="100"></div><div><label for="editNeighborhood">Bairro</label><input id="editNeighborhood" maxlength="100"></div><div><label for="editWhatsapp">WhatsApp</label><input id="editWhatsapp" type="tel" maxlength="20"></div><div><label for="editService">Profissão, serviço ou interesse</label><input id="editService" maxlength="150"></div><div id="editServiceModeWrap" class="hidden"><label for="editServiceMode">Como você atende?</label><select id="editServiceMode"><option value="">Selecione a forma de atendimento</option><option value="own_space">Atendo no meu espaço físico</option><option value="client_location">Atendo a domicílio ou no local do cliente</option><option value="both">Atendo das duas formas, a combinar</option><option value="online">Atendo online, quando o serviço permite</option></select></div>
+<div id="editInstagramWrap"><label for="editInstagram">Instagram (opcional)</label><input id="editInstagram" type="url" placeholder="https://www.instagram.com/seuperfil/"></div></div><div class="feature-actions"><button type="button" id="saveProfileButton">Salvar alterações</button><button type="button" data-member-view="menu">Voltar ao menu</button></div><div id="profileEditMessage" class="feature-message hidden"></div></section><section class="panel hidden" id="mediaPanel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
 <h2>Meu perfil e minhas fotos</h2>
-<p class="fine">A foto de perfil é separada do limite. Você pode manter até <strong>3 imagens de serviços</strong> no perfil e substituir qualquer uma a qualquer momento, sem esperar o mês seguinte. Para trocar uma foto, exclua a antiga e envie a nova; o arquivo excluído também será removido do armazenamento. As imagens aprovadas ficam visíveis ao público.</p>
+<p class="fine"><strong>Foto de perfil + até 3 imagens de serviços, após análise da Wallue Conecta.</strong> Sem telefone, WhatsApp, e-mail ou QR Code na imagem. A foto de perfil é separada do limite das imagens de serviços. Você pode substituir qualquer imagem a qualquer momento; para trocar, exclua a antiga e envie a nova. O arquivo excluído também será removido do armazenamento.</p>
 <div class="feature-message" style="background:#fff7e8;border:1px solid #e4c078;color:#32104f"><strong>Regras obrigatórias para imagens de divulgação</strong><ul><li>Não inclua telefone, WhatsApp, e-mail, QR Code, links ou qualquer dado de contato na imagem.</li><li>Não publique dados pessoais de clientes ou terceiros sem autorização.</li><li>Imagens com informações de contato não serão aceitas para divulgação e poderão ser reprovadas na análise.</li><li>O contato entre clientes e profissionais deve começar pelos recursos da Wallue Conecta. Dados privados não ficam expostos nos cards públicos.</li></ul><span class="fine">A verificação automática de texto em imagens ainda será implantada; até lá, a aplicação desta regra depende de revisão antes da aprovação.</span></div>
 <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="mediaRulesConsent" type="checkbox" style="width:auto;margin-top:4px"><span>Confirmo que esta imagem não contém telefone, WhatsApp, e-mail, QR Code, links ou dados de contato e que tenho autorização para divulgar a imagem.</span></label>
 <p class="fine" id="serviceMediaCount" aria-live="polite">Imagens de serviços: carregando…</p>
@@ -299,18 +339,27 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <select id="mediaKind"><option value="profile">Foto de perfil</option><option value="service">Foto de serviço / portfólio</option></select>
 <label for="mediaFile">Imagem (JPEG, PNG ou WebP — até 5 MB)</label>
 <input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp">
+<img id="mediaPreview" alt="Prévia da imagem escolhida" class="hidden" style="width:100%;max-width:340px;border-radius:12px;margin:10px 0">
 <label for="mediaCaption">Legenda (opcional)</label>
 <input id="mediaCaption" maxlength="120" placeholder="Ex.: Alongamento de unhas">
 <button class="primary" type="button" id="uploadMediaButton">Enviar imagem</button>
 <div class="message" id="mediaMessage" role="status" aria-live="polite"></div>
 <div id="mediaList"></div>
 </section>
-<div id="memberDirectory" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Encontrar profissionais</h3><p class="fine">Consulte profissionais cadastrados. Os dados de contato privados não são exibidos publicamente.</p><div class="feature-form"><div class="wide"><label for="directoryName">Nome da pessoa ou salão</label><input id="directoryName" placeholder="Digite um nome para encontrar"></div><div><label for="directoryCity">Cidade</label><input id="directoryCity" placeholder="Filtrar por cidade"></div><div><label for="directoryNeighborhood">Bairro</label><input id="directoryNeighborhood" placeholder="Filtrar por bairro"></div><div><label for="directoryService">Serviço ou profissão</label><input id="directoryService" placeholder="Ex.: manicure, motorista"></div></div><div class="feature-actions"><button type="button" id="searchDirectory">🔎 Pesquisar</button></div><div id="directoryResults" class="feature-list" style="margin-top:14px"></div><div id="directoryMessage" class="feature-message hidden"></div></div>
+<div id="memberDirectory" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Encontrar profissionais</h3><p class="fine">Consulte profissionais cadastrados. Os dados de contato privados não são exibidos publicamente.</p><div class="feature-form"><div class="wide"><label for="directoryName">Nome da pessoa ou salão</label><input id="directoryName" placeholder="Digite um nome para encontrar"></div><div><label for="directoryCity">Cidade</label><input id="directoryCity" placeholder="Filtrar por cidade"></div><div><label for="directoryNeighborhood">Bairro</label><input id="directoryNeighborhood" placeholder="Filtrar por bairro"></div><div><label for="directoryService">Serviço ou profissão</label><input id="directoryService" placeholder="Ex.: manicure, motorista"></div></div><div class="feature-actions"><label for="directoryServiceMode">Forma de atendimento</label><select id="directoryServiceMode"><option value="">Todas as formas</option><option value="own_space">No espaço do profissional</option><option value="client_location">A domicílio ou no local do cliente</option><option value="both">Das duas formas, a combinar</option><option value="online">Online, quando o serviço permite</option></select>
+<button id="searchDirectory" type="button" class="primary">Buscar profissionais</button></div><div id="directoryResults" class="feature-list" style="margin-top:14px"></div><div id="directoryMessage" class="feature-message hidden"></div></div>
 <div id="memberOpportunities" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Mural de oportunidades</h3><p class="fine">Consulte vagas, serviços procurados, serviços oferecidos e parcerias.</p><div id="opportunityComposer" class="hidden"><h4 style="color:var(--purple)">Publicar oportunidade</h4><div class="feature-form"><div><label for="oppTitle">Título</label><input id="oppTitle" maxlength="120" placeholder="Ex.: Motorista para empresa"></div><div><label for="oppType">Tipo</label><select id="oppType"><option value="vaga">Vaga / oportunidade de trabalho</option><option value="servico_procurado">Serviço procurado</option><option value="servico_oferecido">Serviço oferecido</option><option value="parceria">Parceria</option></select></div><div><label for="oppCategory">Categoria</label><input id="oppCategory" maxlength="100" placeholder="Ex.: Serviços gerais"></div><div><label for="oppCity">Cidade</label><input id="oppCity" maxlength="100" placeholder="Cidade"></div><div><label for="oppNeighborhood">Bairro (opcional)</label><input id="oppNeighborhood" maxlength="100" placeholder="Bairro"></div><div class="wide"><label for="oppDescription">Descrição</label><textarea id="oppDescription" maxlength="2000" placeholder="Descreva a atividade, requisitos e condições. Não inclua dados pessoais sensíveis."></textarea></div></div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="oppConsent" type="checkbox" style="width:auto;margin-top:4px"><span>Autorizo a publicação destas informações na Wallue Conecta.</span></label><div class="feature-actions"><button type="button" id="publishOpportunity">Publicar oportunidade</button></div><div id="publishMessage" class="feature-message hidden"></div><hr style="border:0;border-top:1px solid #eadfcf;margin:20px 0"></div><div id="opportunityResults" class="feature-list"></div><div id="opportunityMessage" class="feature-message hidden"></div></div>
-<div id="memberInterests" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Minhas manifestações de interesse</h3><div id="interestResults" class="feature-list"></div></div><div id="memberReceived" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Interesses recebidos nas minhas publicações</h3><div id="receivedResults" class="feature-list"></div></div>
+<div id="memberInterests" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Minhas manifestações de interesse</h3><div id="interestResults" class="feature-list"></div></div><div id="photoModerationPanel" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Aprovação de fotos</h3><p class="fine">Confira se a imagem não contém telefone, WhatsApp, e-mail, QR Code, links ou dados de contato. Aprovada, ela aparece no perfil e no mural. Reprovada, continua fora do ar e o profissional deve enviar outra.</p><div id="moderationResults" class="feature-list"></div><div id="moderationMessage" class="feature-message hidden"></div></div>
+<div id="memberReceived" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Interesses recebidos nas minhas publicações</h3><div id="receivedResults" class="feature-list"></div></div>
 </section>
 <section class="feature-hub" id="connectionHub" aria-label="Áreas de conexão Wallue Conecta">
 <h2>Encontre Profissionais e Oportunidades em um só lugar.</h2><p style="text-align:center;color:#fff;max-width:760px;margin:auto">Pesquise profissionais de beleza e serviços por atividade e localização, conheça perfis e trabalhos publicados e consulte oportunidades de trabalho e prestação de serviços.</p>
+<div style="display:grid;gap:12px;max-width:760px;margin:22px auto 0;text-align:left">
+<p style="text-align:center;color:#f6e2a6;font-weight:700;margin:0">Veja como funciona na prática:</p>
+<div style="background:#fff;border-radius:14px;padding:16px;color:#2d0e35"><strong>Cliente em busca de manicure toda semana</strong><p style="margin:6px 0 0">Guarulhos — Limoeiro · Interesse registrado na plataforma</p><p style="margin:6px 0 0;color:#7a5b12"><strong>Contato liberado após desbloqueio</strong></p></div>
+<div style="background:#fff;border-radius:14px;padding:16px;color:#2d0e35"><strong>Salão procurando cabeleireira para fins de semana</strong><p style="margin:6px 0 0">São Paulo — Zona Leste · Profissionais interessados aparecem para o salão</p><p style="margin:6px 0 0;color:#7a5b12"><strong>1 crédito desbloqueia o WhatsApp da indicação aceita</strong></p></div>
+<div style="background:#fff;border-radius:14px;padding:16px;color:#2d0e35"><strong>Diarista disponível para faxina semanal</strong><p style="margin:6px 0 0">Grande São Paulo · Perfil com foto aprovada pela Wallue Conecta</p><p style="margin:6px 0 0;color:#7a5b12"><strong>Sem telefone exposto na vitrine</strong></p></div>
+</div>
 <div class="feature-cards">
 <article class="feature-card"><div class="feature-icon">✦</div><h3>Encontrar profissionais</h3><p>Pesquise profissionais de beleza e serviços por atividade e localização. Conheça seus perfis e trabalhos publicados.</p><button type="button" data-hub-login="client">Acessar busca de profissionais</button></article>
 <article class="feature-card"><div class="feature-icon">✧</div><h3>Oportunidades</h3><p>Consulte oportunidades de trabalho e prestação de serviços ou publique uma necessidade, conforme seu perfil.</p><button type="button" data-hub-login="opportunities">Acessar oportunidades</button></article>
@@ -321,7 +370,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
  <div class="feature-cards info-card-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:18px 0">
   <article class="feature-card"><h3>Regras para utilização</h3><p>Conheça as condições de participação, divulgação e conexão.</p><button class="info-card-button" type="button" data-info-open="regras-utilizacao" aria-controls="regras-utilizacao" aria-expanded="false">Consultar regras</button></article>
   <article class="feature-card"><h3>Perguntas e Respostas (FAQ)</h3><p>Respostas sobre cadastro, contatos, créditos e oportunidades.</p><button class="info-card-button" type="button" data-info-open="perguntas-frequentes" aria-controls="perguntas-frequentes" aria-expanded="false">Ver perguntas</button></article>
-  <article class="feature-card"><h3>Segurança e Privacidade</h3><p>Entenda como protegemos os dados dos associados.</p><button class="info-card-button" type="button" data-info-open="seguranca-privacidade" aria-controls="seguranca-privacidade" aria-expanded="false">Ver orientações</button></article>
+  <article class="feature-card"><h3>Termos de Uso</h3><p>Planos, créditos, campanha, fotos e responsabilidades.</p><button class="info-card-button" type="button" data-info-open="termos-uso" aria-controls="termos-uso" aria-expanded="false">Ler os Termos</button></article>
+  <article class="feature-card"><h3>Privacidade</h3><p>Entenda quais dados coletamos e como protegemos você.</p><button class="info-card-button" type="button" data-info-open="seguranca-privacidade" aria-controls="seguranca-privacidade" aria-expanded="false">Ler a Privacidade</button></article>
  </div>
  <div id="regras-utilizacao" class="feature-panel info-panel" style="text-align:left" hidden><h3>Regras para utilização da plataforma</h3><ul>
   <li>Forneça informações verdadeiras e mantenha seu cadastro atualizado.</li><li>Respeite clientes, profissionais, empresas e demais associados.</li>
@@ -331,19 +381,38 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
  </ul><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
  <div id="perguntas-frequentes" class="feature-panel info-panel" style="text-align:left" hidden><h3>Perguntas e Respostas (FAQ)</h3>
   <details><summary>Quem pode se cadastrar?</summary><p>Clientes, profissionais autônomos, proprietários de salão e empresas, conforme as opções de cadastro e planos disponíveis.</p></details>
-  <details><summary>Meu telefone, WhatsApp e e-mail ficam públicos?</summary><p>Não. Dados privados não devem aparecer nos cards públicos nem nas imagens. O compartilhamento segue o fluxo autorizado da plataforma.</p></details>
-  <details><summary>Posso colocar meu WhatsApp ou e-mail nas fotos?</summary><p>Não. Imagens com telefone, WhatsApp, e-mail, QR Code ou links de contato são proibidas e podem ser reprovadas ou removidas.</p></details>
+  <details><summary>Meu WhatsApp fica público ou pode ir nas fotos?</summary><p>Não. Seu WhatsApp não fica público e só aparece para quem desbloquear seu contato com 1 crédito, com a sua autorização. Nas imagens, não coloque telefone, WhatsApp, e-mail ou QR Code.</p></details>
   <details><summary>O que posso publicar no meu perfil?</summary><p>Você pode incluir suas informações profissionais, fotos dos seus trabalhos e a descrição dos serviços que realiza, sempre respeitando as regras de conteúdo, privacidade e autorização de uso de imagem.</p></details>
-  <details><summary>O que o associado profissional autônomo, esteticista ou dono de salão pode fazer ao se associar?</summary><p>Ao se associar, você pode criar e manter seu perfil profissional na Wallue Conecta, apresentar suas informações de atuação, informar os serviços que oferece e publicar fotos dos seus trabalhos. A Wallue Conecta organiza e disponibiliza essas informações na própria plataforma para ampliar a visibilidade dos perfis e facilitar que clientes conheçam os serviços e encontrem profissionais e salões. A divulgação não garante quantidade de contatos, clientes ou contratações.</p></details>
+  <details><summary>O que o profissional ou salão pode fazer ao se associar?</summary><p>Criar o perfil, apresentar serviços e publicar foto de perfil + até 3 imagens de serviços, após análise da Wallue Conecta.</p></details>
   <details><summary>A busca de profissionais e a visualização dos perfis são gratuitas?</summary><p>Sim. A busca e a visualização dos perfis continuam gratuitas para os clientes.</p></details>
-  <details><summary>Os créditos têm validade?</summary><p>Os créditos são pré-pagos e não expiram enquanto não forem utilizados.</p></details>
-  <details><summary>A compra de créditos garante clientes ou contratações?</summary><p>Não. A compra não garante quantidade de clientes, contatos ou contratações.</p></details>
-  <details><summary>Quem pode comprar créditos e como funciona a mensalidade?</summary><p>A compra de créditos está disponível para profissionais e salões associados com assinatura ativa. A assinatura mensal da plataforma é cobrada separadamente e não está incluída nos créditos.</p></details>
-  <details><summary>O crédito garante que vou conseguir um cliente?</summary><p>Não. O crédito permite desbloquear um contato elegível, mas não garante resposta, contratação ou prestação do serviço.</p></details>
+  <details><summary>Os créditos têm validade?</summary><p>Créditos comprados não expiram enquanto não forem usados. Os 3 créditos mensais de bonificação valem dentro do próprio mês e não acumulam. Na campanha de créditos em dobro, os 20 de bônus valem até 31/01/2027 e são usados primeiro.</p></details>
+  <details><summary>Quem pode comprar créditos e como funciona o pagamento?</summary><p>Profissionais e salões associados. O pagamento do plano é avulso, sem débito automático e sem fidelidade, e libera 30 dias. Para continuar depois dos 30 dias, renove quando quiser pelo botão “Renovar meu acesso”.</p></details>
+  <details><summary>A Wallue Conecta garante contratação ou resultado?</summary><p>A Wallue Conecta aproxima pessoas e oportunidades, mas não garante contratação nem resultado financeiro. Um crédito desbloqueia um contato elegível, sem garantir resposta.</p></details>
   <details><summary>Como funciona a relação depois da conexão?</summary><p>A Wallue Conecta facilita a aproximação. A negociação e a execução do serviço são tratadas diretamente entre as partes.</p></details>
   <button type="button" class="info-close-button" data-info-close>Fechar</button>
  </div>
- <div id="seguranca-privacidade" class="feature-panel info-panel" style="text-align:left" hidden><h3>Segurança e privacidade</h3><p>Não compartilhe senhas ou códigos de acesso. Não publique dados pessoais em imagens. Denuncie conteúdos que exponham informações privadas.</p><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
+ <div id="termos-uso" class="feature-panel info-panel" style="text-align:left" hidden><h3>Termos de Uso — Wallue Conecta</h3><ol>
+  <li>A Wallue Conecta é uma plataforma que aproxima profissionais autônomos, clientes, salões e empresas parceiras. Não somos empregadores nem garantimos contratação, quantidade de contatos ou resultado financeiro.</li>
+  <li>Planos e pagamento: profissional autônomo, proprietário de salão e empresa parceira: R$ 16,99 por 30 dias. Cliente procurando profissionais e cliente em busca de oportunidades: R$ 4,99 por 30 dias. O pagamento é avulso, sem débito automático e sem fidelidade. Para continuar depois dos 30 dias, renove quando quiser pelo botão “Renovar meu acesso”.</li>
+  <li>Créditos e bonificação mensal: profissional autônomo e proprietário de salão recebem 3 créditos de bonificação por mês para desbloquear contatos elegíveis, sem acúmulo para o mês seguinte. A disponibilidade de contatos depende das buscas e oportunidades cadastradas na plataforma. Carteira pré-paga: crédito avulso por R$ 2,29; pacote com 15 créditos por R$ 16,99; pacote com 20 créditos por R$ 25,90. Créditos comprados não expiram enquanto não forem usados. Um crédito desbloqueia um contato elegível e não garante resposta ou contratação.</li>
+  <li>Campanha de créditos em dobro: Presente de Natal Wallue Conecta, com extensão para janeiro: comprando a cartela de 20 créditos por R$ 25,90 até 31/01/2027, você ganha mais 20 de bônus e fica com 40 créditos. Os 20 comprados não expiram enquanto não forem usados; os 20 de bônus valem até 31/01/2027 e são usados primeiro. No mês em que aproveitar o dobro, você não recebe também os 3 créditos mensais de bonificação.</li>
+  <li>Contato: telefone, WhatsApp e e-mail não ficam públicos. O WhatsApp só é liberado para quem desbloquear o contato com 1 crédito, com autorização de quem compartilhou.</li>
+  <li>Fotos: foto de perfil e até 3 imagens de serviços, publicadas após análise da Wallue Conecta. É proibido incluir telefone, WhatsApp, e-mail, QR Code ou links nas imagens, e expor dados de terceiros sem autorização. Conteúdo irregular pode ser reprovado ou removido.</li>
+  <li>O associado é responsável pelas informações do cadastro, pelos serviços oferecidos e pela negociação e execução combinadas diretamente com a outra parte.</li>
+  <li>Campanhas e bonificações têm regras e prazos próprios, divulgados na plataforma. Na campanha de créditos em dobro, no mês do aproveitamento não há os 3 créditos mensais de bonificação.</li>
+  <li>Podemos suspender contas que violem estes termos, pratiquem fraude ou exponham dados de terceiros.</li>
+ </ol><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
+ <div id="seguranca-privacidade" class="feature-panel info-panel" style="text-align:left" hidden><h3>Privacidade — Wallue Conecta</h3><ol>
+  <li>Coletamos nome, e-mail, WhatsApp, cidade/bairro, tipo de perfil e informações de atuação para operar a plataforma e viabilizar conexões.</li>
+  <li>Dados de contato só são compartilhados no fluxo de desbloqueio autorizado. Não vendemos dados pessoais.</li>
+  <li>Pagamentos são processados pelo Mercado Pago; não guardamos dados de cartão.</li>
+  <li>E-mails automáticos saem de noreply@wallue.com.br. Suporte: wallueconecta@wallue.com.br e WhatsApp oficial.</li>
+  <li>Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail de suporte.</li>
+ </ol><p>Não compartilhe senhas ou códigos de acesso. Não publique dados pessoais em imagens. Denuncie conteúdos que exponham informações privadas.</p><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
+</section>
+<section class="wallue-support" id="atendimento-wallue" aria-label="Atendimento Wallue Conecta">
+<figure><img data-wallue-b64="/assets-wallue/atendimento.webp.b64" alt="Atendimento Wallue Conecta: suporte, vagas e oportunidades para profissionais, empresas e clientes" width="560" height="1201" loading="lazy" decoding="async"></figure>
+<div><h2>Atendimento Wallue Conecta</h2><p>Suporte para profissionais, empresas e clientes, com orientação sobre cadastro, oportunidades e uso da plataforma.</p><p>Escreva para <a href="mailto:wallueconecta@wallue.com.br">wallueconecta@wallue.com.br</a>.</p></div>
 </section>
 <section class="social-media-strip" id="redes-sociais" aria-label="Canais oficiais de divulgação da Wallue Conecta">
 <h2>Encontre a Wallue Conecta nas mídias sociais</h2>
@@ -371,7 +440,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </section>
 
 </main>
-<footer><strong>WALLUE CONECTA</strong><div>Conexões que transformam.</div><p style="margin:14px auto 0;font-size:14px;line-height:1.6">Entre em contato com a Wallue Conecta:<br><a href="mailto:wallueconecta@wallue.com.br" style="color:inherit;font-weight:700;text-decoration:underline">wallueconecta@wallue.com.br</a></p></footer>
+<footer><strong>WALLUE CONECTA</strong><div>Conexões que transformam.</div><p style="margin:14px auto 0;font-size:14px;line-height:1.6"><a href="#termos-uso" data-info-open="termos-uso" style="color:inherit;font-weight:700;text-decoration:underline">Termos de Uso</a> · <a href="#seguranca-privacidade" data-info-open="seguranca-privacidade" style="color:inherit;font-weight:700;text-decoration:underline">Privacidade</a><br>Entre em contato com a Wallue Conecta:<br><a href="mailto:wallueconecta@wallue.com.br" style="color:inherit;font-weight:700;text-decoration:underline">wallueconecta@wallue.com.br</a></p></footer>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 document.querySelectorAll('#regras-faq [data-info-panel]').forEach(button=>{
@@ -385,8 +454,9 @@ document.querySelectorAll('#regras-faq [data-info-panel]').forEach(button=>{
 document.querySelectorAll('#regras-faq .info-close-button').forEach(button=>button.addEventListener('click',()=>{
  const panel=button.closest('.info-panel');if(panel)panel.hidden=true;
 }));
-const SUPABASE_URL='https://jfpjokqdaobgxfplupqr.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ZgS9uChB0Kxc3ssWlbb0lQ_q-G97h9c';
+const SUPABASE_URL='https://gfjxhyhhmebqespecbwp.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_QB-yCQBRh1vBx_3Dfx25hw_ehPWmiCj';
+let wallueRecoveryPending=location.hash.includes('type=recovery');
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const form=document.getElementById('authForm'), signupFields=document.getElementById('signupFields');
 const submitButton=document.getElementById('submitButton'),message=document.getElementById('message');
@@ -511,13 +581,16 @@ function openWallueDraftDB(){return new Promise((ok,no)=>{const r=indexedDB.open
 async function savePendingProfilePhoto(email,file){const d=await openWallueDraftDB();await new Promise((ok,no)=>{const t=d.transaction('photos','readwrite');t.objectStore('photos').put({file},email.toLowerCase());t.oncomplete=ok;t.onerror=()=>no(t.error);});d.close();}
 async function takePendingProfilePhoto(email){const d=await openWallueDraftDB();const v=await new Promise((ok,no)=>{const t=d.transaction('photos','readonly'),r=t.objectStore('photos').get(email.toLowerCase());r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error);});d.close();return v;}
 async function clearPendingProfilePhoto(email){const d=await openWallueDraftDB();await new Promise((ok,no)=>{const t=d.transaction('photos','readwrite');t.objectStore('photos').delete(email.toLowerCase());t.oncomplete=ok;t.onerror=()=>no(t.error);});d.close();}
-async function uploadWallueMedia(user,file,kind,caption){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('A imagem deve ser JPEG, PNG ou WebP e ter até 5 MB.');const ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp',path=user.id+'/'+kind+'/'+crypto.randomUUID()+'.'+ext;const {error:u}=await supabase.storage.from('wallue-public-media').upload(path,file,{cacheControl:'31536000',contentType:file.type,upsert:false});if(u)throw u;const {error:i}=await supabase.from('wallue_profile_media').insert({user_id:user.id,media_kind:kind,object_path:path,mime_type:file.type,file_size_bytes:file.size,caption:caption||null,is_public:true});if(i){await supabase.storage.from('wallue-public-media').remove([path]);throw i;}}
+async function uploadWallueMedia(user,file,kind,caption){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('A imagem deve ser JPEG, PNG ou WebP e ter até 5 MB.');const ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp',path=user.id+'/'+kind+'/'+crypto.randomUUID()+'.'+ext;const {error:u}=await supabase.storage.from('wallue-public-media').upload(path,file,{cacheControl:'31536000',contentType:file.type,upsert:false});if(u)throw u;const {error:i}=await supabase.from('wallue_profile_media').insert({user_id:user.id,media_kind:kind,object_path:path,mime_type:file.type,file_size_bytes:file.size,caption:caption||null,is_public:false});if(i){await supabase.storage.from('wallue-public-media').remove([path]);throw i;}}
 async function uploadPendingProfilePhoto(user){try{const draft=await takePendingProfilePhoto(user.email||'');if(draft?.file){await uploadWallueMedia(user,draft.file,'profile','Foto de perfil');await clearPendingProfilePhoto(user.email||'');}}catch(e){console.warn('A foto poderá ser enviada pela área Meu Espaço:',e);}}
 document.getElementById('signupPhoto').addEventListener('change',e=>{const f=e.target.files[0],p=document.getElementById('signupPhotoPreview');if(!f){p.classList.add('hidden');return;}if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){e.target.value='';p.classList.add('hidden');message.textContent='Escolha JPEG, PNG ou WebP de até 5 MB.';message.className='message error';message.style.display='block';return;}p.src=URL.createObjectURL(f);p.classList.remove('hidden');});
 
 let mode='signup';
 let requestedHubTarget='auto';
-function syncProfileFields(){const selectedProfile=document.getElementById('profile').value;const isCompany=selectedProfile==='company',isClient=selectedProfile==='client';document.getElementById('instagramField').classList.toggle('hidden',isClient);document.getElementById('companyFields').classList.toggle('hidden',!isCompany);document.getElementById('companyName').required=isCompany;document.getElementById('neighborhood').required=!isCompany;document.getElementById('clientIntentFields').classList.toggle('hidden',!isClient);syncClientIntentFields();const service=document.getElementById('service');const label=document.getElementById('serviceLabel');const intent=document.getElementById('clientIntent').value;const cleaning=['Diarista','Auxiliar de limpeza','Serviços gerais','Limpeza comercial','Limpeza residencial','Organização de eventos','Auxiliar de eventos','Limpeza pós-festa','Conservação e manutenção de ambientes','Outra função'];const beauty=['Manicure','Pedicure','Cabeleireiro(a)','Barbearia / Barbeiro(a)','Podologia','Estética','Bronzeamento','Depilação','Maquiagem','Design de sobrancelhas','Massoterapia','Tranças','Outro'];const options=isCompany?cleaning:(isClient&&intent==='job_opportunities'?cleaning:beauty);const previous=service.value;label.textContent=isCompany?'Profissão ou serviço que sua empresa procura':(isClient&&intent==='job_opportunities'?'Área ou serviço que você oferece':'Profissão, serviço ou interesse principal');service.replaceChildren(new Option('Selecione uma opção',''),...options.map(value=>new Option(value,value)));service.value=options.includes(previous)?previous:'';service.required=isCompany;}
+function syncProfileFields(){const selectedProfile=document.getElementById('profile').value;const isCompany=selectedProfile==='company',isClient=selectedProfile==='client';document.getElementById('instagramField').classList.toggle('hidden',isClient);document.getElementById('companyFields').classList.toggle('hidden',!isCompany);document.getElementById('companyName').required=isCompany;document.getElementById('neighborhood').required=!isCompany;document.getElementById('clientIntentFields').classList.toggle('hidden',!isClient);syncClientIntentFields();
+ const serviceModeApplicable=['professional','salon'].includes(selectedProfile)||(selectedProfile==='client'&&document.getElementById('clientIntent').value==='job_opportunities');
+ document.getElementById('serviceModeFields').classList.toggle('hidden',!serviceModeApplicable);
+ document.getElementById('serviceMode').required=mode==='signup'&&serviceModeApplicable;const service=document.getElementById('service');const label=document.getElementById('serviceLabel');const intent=document.getElementById('clientIntent').value;const cleaning=['Diarista','Auxiliar de limpeza','Serviços gerais','Limpeza comercial','Limpeza residencial','Organização de eventos','Auxiliar de eventos','Limpeza pós-festa','Conservação e manutenção de ambientes','Outra função'];const beauty=['Manicure','Pedicure','Cabeleireiro(a)','Barbearia / Barbeiro(a)','Podologia','Estética','Bronzeamento','Depilação','Maquiagem','Design de sobrancelhas','Massoterapia','Tranças','Outro'];const options=isCompany?cleaning:(isClient&&intent==='job_opportunities'?cleaning:beauty);const previous=service.value;label.textContent=isCompany?'Profissão ou serviço que sua empresa procura':(isClient&&intent==='job_opportunities'?'Área ou serviço que você oferece':'Profissão, serviço ou interesse principal');service.replaceChildren(new Option('Selecione uma opção',''),...options.map(value=>new Option(value,value)));service.value=options.includes(previous)?previous:'';service.required=isCompany;}
 function syncClientIntentFields(){const isJob=document.getElementById('profile').value==='client'&&document.getElementById('clientIntent').value==='job_opportunities';document.getElementById('jobSeekerFields').classList.toggle('hidden',!isJob);}
 document.getElementById('profile').addEventListener('change',syncProfileFields);
 document.getElementById('clientIntent').addEventListener('change',()=>{syncClientIntentFields();syncProfileFields();});
@@ -529,7 +602,7 @@ document.querySelectorAll('[data-plan]').forEach(button=>button.addEventListener
   const price=button.closest('.plan').querySelector('.price').textContent.trim();
   openSignup(profileChoice,button.dataset.plan,'Plano escolhido: '+planName+' — '+price+'. Informe seu e-mail para pagar. O cadastro completo será liberado após a confirmação do Mercado Pago.');
 }));
-document.querySelectorAll('[data-profile]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.profile;const plans={professional:'professional_monthly',salon:'salon_monthly',client:'client_monthly',company:'company_monthly'};const labels={professional:'Profissional autônomo',salon:'Salão de beleza',client:'Cliente',company:'Empresa'};const prices={professional:'R$ 16,99/mês',salon:'R$ 16,99/mês',client:'R$ 4,99/mês',company:'R$ 16,99/mês'};openSignup(target,plans[target],'Perfil: '+labels[target]+' — '+prices[target]+'. Informe seu e-mail para pagar. O formulário de cadastro será liberado após a confirmação do Mercado Pago.');}));
+document.querySelectorAll('[data-profile]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.profile;const plans={professional:'professional_monthly',salon:'salon_monthly',client:'client_monthly',company:'company_monthly'};const labels={professional:'Profissional autônomo',salon:'Salão de beleza',client:'Cliente',company:'Empresa'};const prices={professional:'R$ 16,99 por 30 dias',salon:'R$ 16,99 por 30 dias',client:'R$ 4,99 por 30 dias',company:'R$ 16,99 por 30 dias'};openSignup(target,plans[target],'Perfil: '+labels[target]+' — '+prices[target]+'. Informe seu e-mail para pagar. O formulário de cadastro será liberado após a confirmação do Mercado Pago.');}));
 function openSignup(profile,planCode,notice){
   const panel=document.getElementById('registrationPanel');
   selectedPlanCode=planCode||'';
@@ -642,7 +715,7 @@ let result;
 if(mode==='recovery'){
  result=await supabase.auth.updateUser({password});
  if(result.error)throw result.error;
- message.textContent='Senha atualizada com sucesso. Agora você já pode entrar com seu e-mail e a nova senha.';
+ wallueRecoveryPending=false;message.textContent='Senha atualizada com sucesso. Agora você já pode entrar com seu e-mail e a nova senha.';
  message.className='message';message.style.display='block';
  history.replaceState({},document.title,location.pathname);
  setMode('login');
@@ -669,7 +742,8 @@ if(city.length<2||city.length>100) throw new Error('Informe uma cidade válida.'
 const whatsappDigits=whatsapp.replace(/\D/g,'');
 if(whatsappDigits.length<10||whatsappDigits.length>15) throw new Error('Informe um WhatsApp com DDD e entre 10 e 15 números.');
 if(profile==='company'&&(companyName.length<2||companyName.length>150)) throw new Error('Informe o nome da empresa (de 2 a 150 caracteres).');
-if(!document.getElementById('consent').checked) throw new Error('Marque a autorização para concluir seu cadastro.');
+if((['professional','salon'].includes(profile)||(profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'))&&!document.getElementById('serviceMode').value)throw new Error('Informe como você atende.');
+ if(!document.getElementById('consent').checked) throw new Error('Marque a autorização para concluir seu cadastro.');
 const signupPhoto=document.getElementById('signupPhoto').files[0];if(['professional','salon','company'].includes(profile)&&!signupPhoto)throw new Error('Adicione uma foto de perfil para concluir este cadastro.');if(signupPhoto&&(!['image/jpeg','image/png','image/webp'].includes(signupPhoto.type)||signupPhoto.size>5*1024*1024))throw new Error('A foto deve ser JPEG, PNG ou WebP e ter até 5 MB.');
 const plan_code=selectedPlanCode || (profile==='client'?'client_monthly':(profile==='salon'?'salon_monthly':(profile==='company'?'company_monthly':'professional_monthly')));
 if(!selectedPlanCode) throw new Error('Escolha seu perfil no card antes de criar a conta.');
@@ -684,6 +758,7 @@ plan_code,
 referral_fee_cents:profile==='professional'||profile==='salon'?229:null,
 consent_to_data_processing:true,
 client_intent:profile==='client'?document.getElementById('clientIntent').value:null,
+ service_mode:(['professional','salon'].includes(profile)||(profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'))?document.getElementById('serviceMode').value:null,
 has_cleaning_team:profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'?document.getElementById('hasCleaningTeam').value==='true':false,
 has_mei_or_cnpj:profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'?document.getElementById('hasMeiCnpj').value==='true':false,
 company_discovery_consent:profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'?document.getElementById('companyDiscoveryConsent').value==='true':false,
@@ -731,15 +806,18 @@ whatsapp_notifications_opt_in:false
 insertError=error;
 }
 if(insertError){
-console.error('Falha ao gravar cadastro de perfil:',insertError);
-throw new Error('Sua conta foi criada, mas os dados do perfil não foram gravados. Entre em contato com o suporte antes de tentar outro cadastro.');
+// O perfil oficial (wallue_profiles) e a assinatura já foram gravados por
+// finalize-paid-registration. Esta inserção é apenas o registro legado
+// complementar; se o RLS a recusar (ex.: sessão ainda não confirmada por
+// e-mail), isso não invalida o cadastro concluído.
+console.warn('Registro legado complementar não gravado:',insertError);
 }
 message.textContent=result.data.session
 ?'Cadastro criado e registrado. Você já pode entrar.'
 :'Cadastro registrado. Confira seu e-mail para confirmar a conta antes de entrar.';
 if(result.data.session){form.reset();setMode('login');}
 }else{
-result=await supabase.auth.signInWithPassword({email,password});
+localStorage.setItem('wallue_keep_connected',document.getElementById('keepConnected')?.checked?'1':'0');result=await supabase.auth.signInWithPassword({email,password});if(document.getElementById('keepConnected')&&!document.getElementById('keepConnected').checked){window.addEventListener('beforeunload',()=>{supabase.auth.signOut();},{once:true});}
 if(result.error) throw result.error;
 await resumeInvitedPaidAccount();
 if(approvedCheckoutToken){
@@ -815,6 +893,9 @@ function showPasswordRecovery(session){
   document.getElementById('registrationPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')showPasswordRecovery(session);});
+if(location.hash.includes('type=recovery')){supabase.auth.getSession().then(({data:{session}})=>{if(session)showPasswordRecovery(session);});}
+document.getElementById('togglePasswordButton')?.addEventListener('click',()=>{const i=document.getElementById('password');i.type=i.type==='password'?'text':'password';});
+(async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session?.user&&localStorage.getItem('wallue_keep_connected')!=='0'&&!location.search.includes('checkout_token')&&!location.hash.includes('type=recovery')){await openMemberAreas(session.user);}}catch(e){}})();
 async function performSignOut(button){
   button.disabled=true;button.textContent='Saindo…';
   try{
@@ -886,28 +967,30 @@ refreshSessionControls();
 let signedInProfile=null, signedInUser=null, signedInClientIntent=null;
 function showFeatureMessage(id,text,isError=false){const el=document.getElementById(id);el.textContent=text;el.classList.remove('hidden');el.classList.toggle('error',isError);}
 function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function loadDirectory(){const results=document.getElementById('directoryResults');results.innerHTML='';let query=supabase.from('wallue_public_professional_directory').select('user_id,display_name,profile_type,company_name,city,neighborhood,service_interest,instagram_url').order('display_name').limit(100);const name=document.getElementById('directoryName').value.trim();const city=document.getElementById('directoryCity').value.trim();const neighborhood=document.getElementById('directoryNeighborhood').value.trim();const service=document.getElementById('directoryService').value.trim();if(name)query=query.or('display_name.ilike.%'+name+'%,company_name.ilike.%'+name+'%');if(city)query=query.ilike('city','%'+city+'%');if(neighborhood)query=query.ilike('neighborhood','%'+neighborhood+'%');if(service)query=query.ilike('service_interest','%'+service+'%');const {data,error}=await query;if(error){showFeatureMessage('directoryMessage','Não foi possível carregar os profissionais. Tente novamente.',true);return;}if(!data?.length){results.textContent='Nenhum profissional encontrado com esses filtros.';return;}for(const p of data){const card=document.createElement('article');card.className='feature-item';card.innerHTML='<strong>'+esc(p.display_name)+'</strong><p>'+esc(p.service_interest|| (p.profile_type==='salon'?'Salão de beleza':'Profissional'))+'</p><p>'+esc(p.city)+(p.neighborhood?' — '+esc(p.neighborhood):'')+'</p><p class="fine">'+(p.profile_type==='salon'?'Salão':'Profissional autônomo')+'</p>';const {data:media}=await supabase.from('wallue_profile_media').select('object_path,caption').eq('user_id',p.user_id).eq('is_public',true).eq('media_kind','service').order('created_at',{ascending:false}).limit(3);for(const m of (media||[])){const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(m.object_path);const img=document.createElement('img');img.src=publicUrl;img.alt=m.caption||'Portfólio';img.loading='lazy';img.style.cssText='width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px';card.append(img);}if(p.instagram_url){const a=document.createElement('a');a.href=p.instagram_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ver Instagram';a.className='fine';card.append(a);}results.append(card);}}
+function serviceModeLabel(value){return ({own_space:'Atende no próprio espaço físico',client_location:'Atende a domicílio ou no local do cliente',both:'Atende no próprio espaço e a domicílio, a combinar',online:'Atende online, quando o serviço permite'})[value]||'';}
+async function loadDirectory(){const results=document.getElementById('directoryResults');results.innerHTML='';let query=supabase.from('wallue_public_professional_directory').select('user_id,display_name,profile_type,company_name,city,neighborhood,service_interest,service_mode,instagram_url').order('display_name').limit(100);const name=document.getElementById('directoryName').value.trim();const city=document.getElementById('directoryCity').value.trim();const neighborhood=document.getElementById('directoryNeighborhood').value.trim();const service=document.getElementById('directoryService').value.trim();if(name)query=query.or('display_name.ilike.%'+name+'%,company_name.ilike.%'+name+'%');if(city)query=query.ilike('city','%'+city+'%');if(neighborhood)query=query.ilike('neighborhood','%'+neighborhood+'%');if(service)query=query.ilike('service_interest','%'+service+'%');const serviceMode=document.getElementById('directoryServiceMode').value;if(serviceMode==='own_space'||serviceMode==='client_location')query=query.or('service_mode.eq.'+serviceMode+',service_mode.eq.both');else if(serviceMode)query=query.eq('service_mode',serviceMode);const {data,error}=await query;if(error){showFeatureMessage('directoryMessage','Não foi possível carregar os profissionais. Tente novamente.',true);return;}if(!data?.length){results.textContent='Nenhum profissional encontrado com esses filtros.';return;}for(const p of data){const card=document.createElement('article');card.className='feature-item';card.innerHTML='<strong>'+esc(p.display_name)+'</strong><p>'+esc(p.service_interest|| (p.profile_type==='salon'?'Salão de beleza':'Profissional'))+'</p><p>'+esc(p.city)+(p.neighborhood?' — '+esc(p.neighborhood):'')+'</p><p class="fine">'+(p.profile_type==='salon'?'Salão':'Profissional autônomo')+'</p>'+(serviceModeLabel(p.service_mode)?'<p><strong>Forma de atendimento:</strong> '+esc(serviceModeLabel(p.service_mode))+'</p>':'');const {data:media}=await supabase.from('wallue_profile_media').select('object_path,caption').eq('user_id',p.user_id).eq('is_public',true).eq('media_kind','service').order('created_at',{ascending:false}).limit(3);for(const m of (media||[])){const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(m.object_path);const img=document.createElement('img');img.src=publicUrl;img.alt=m.caption||'Portfólio';img.loading='lazy';img.style.cssText='width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px';card.append(img);}if(p.instagram_url){const a=document.createElement('a');a.href=p.instagram_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ver Instagram';a.className='fine';card.append(a);}results.append(card);}}
 async function loadOpportunities(){const results=document.getElementById('opportunityResults');results.innerHTML='';const {data,error}=await supabase.from('opportunities').select('id,publisher_user_id,opportunity_type,title,description,category,city,neighborhood,created_at').eq('status','published').order('created_at',{ascending:false}).limit(100);if(error){showFeatureMessage('opportunityMessage','Não foi possível carregar as oportunidades.',true);return;}if(!data?.length){results.textContent='Ainda não há oportunidades publicadas. Volte em breve!';return;}for(const o of data){const card=document.createElement('article');card.className='feature-item';card.innerHTML='<strong>'+esc(o.title)+'</strong><p>'+esc(o.description)+'</p><p><b>'+esc(o.category||o.opportunity_type)+'</b> · '+esc(o.city)+(o.neighborhood?' — '+esc(o.neighborhood):'')+'</p><p class="fine">'+new Date(o.created_at).toLocaleDateString('pt-BR')+'</p>';if(o.publisher_user_id!==signedInUser.id){const btn=document.createElement('button');btn.type='button';btn.textContent='Tenho interesse';btn.addEventListener('click',async()=>{const shareProfile=confirm('Deseja autorizar que quem publicou esta oportunidade veja seu nome, cidade e tipo de perfil? Se escolher Cancelar, seu interesse será enviado sem identificar você.');const shareContact=shareProfile&&confirm('Deseja também autorizar o compartilhamento do seu WhatsApp para facilitar o contato?');btn.disabled=true;const {error:ie}=await supabase.from('opportunity_interests').insert({opportunity_id:o.id,interested_user_id:signedInUser.id,share_profile:shareProfile,share_contact:shareContact});btn.disabled=false;if(ie){btn.textContent=ie.code==='23505'?'Interesse já enviado':'Tentar novamente';showFeatureMessage('opportunityMessage',ie.code==='23505'?'Você já demonstrou interesse nesta oportunidade.':'Não foi possível enviar seu interesse.',ie.code!=='23505');}else{btn.textContent='Interesse enviado';showFeatureMessage('opportunityMessage','Seu interesse foi registrado. A empresa ou responsável poderá consultar sua manifestação.');}});card.append(btn);}results.append(card);}}
-async function loadReceivedInterests(){const el=document.getElementById('receivedResults');el.innerHTML='';const {data,error}=await supabase.rpc('get_received_opportunity_interests');if(error){el.textContent='Não foi possível carregar os interesses recebidos.';return;}if(!data?.length){el.textContent='Ainda não há manifestações de interesse nas suas publicações.';return;}for(const item of data){const c=document.createElement('article');c.className='feature-item';let contact=item.applicant_whatsapp?'<p><strong>Contato autorizado:</strong> '+esc(item.applicant_whatsapp)+'</p><p><a href="https://wa.me/'+esc(item.applicant_whatsapp.replace(/\\D/g,''))+'" target="_blank" rel="noopener">Conversar pelo WhatsApp</a></p>':'<p class="fine">A pessoa ainda não autorizou compartilhar o WhatsApp. Você pode responder pela plataforma quando essa função estiver disponível.</p>';c.innerHTML='<strong>'+esc(item.opportunity_title||'Oportunidade')+'</strong><p>Interessado(a): '+esc(item.applicant_name||'Membro Wallue')+'</p><p>'+esc(item.applicant_profile_type||'')+' · '+esc(item.applicant_city||'')+(item.applicant_neighborhood?' — '+esc(item.applicant_neighborhood):'')+'</p>'+contact+'<p class="fine">Interesse recebido · '+new Date(item.interest_created_at).toLocaleDateString('pt-BR')+'</p>';el.append(c);}}
+async function loadReceivedInterests(){const el=document.getElementById('receivedResults');el.innerHTML='';const {data,error}=await supabase.rpc('get_received_opportunity_interests');if(error){el.textContent='Não foi possível carregar os interesses recebidos.';return;}if(!data?.length){el.textContent='Ainda não há manifestações de interesse nas suas publicações.';return;}for(const item of data){const c=document.createElement('article');c.className='feature-item';let contact=item.applicant_whatsapp?'<p><strong>Contato desbloqueado:</strong> '+esc(item.applicant_whatsapp)+'</p><p><a href="https://wa.me/'+esc(item.applicant_whatsapp.replace(/\\D/g,''))+'" target="_blank" rel="noopener">Conversar pelo WhatsApp</a></p>':item.contact_authorized?'<p class="fine">A pessoa autorizou a liberação do WhatsApp. Desbloqueie com 1 crédito para ver o contato.</p><button type="button" class="primary" data-unlock-interest="'+esc(item.interest_id)+'">Desbloquear contato — 1 crédito</button>':'<p class="fine">A pessoa ainda não autorizou compartilhar o WhatsApp.</p>';c.innerHTML='<strong>'+esc(item.opportunity_title||'Oportunidade')+'</strong><p>Interessado(a): '+esc(item.applicant_name||'Membro Wallue')+'</p><p>'+esc(({client:'Cliente',job_seeker:'Busca oportunidades',professional:'Profissional autônomo',salon:'Proprietário de salão',company:'Empresa parceira'})[item.applicant_profile_type]||item.applicant_profile_type||'')+' · '+esc(item.applicant_city||'')+(item.applicant_neighborhood?' — '+esc(item.applicant_neighborhood):'')+'</p>'+(serviceModeLabel(item.applicant_service_mode)?'<p><strong>Forma de atendimento:</strong> '+esc(serviceModeLabel(item.applicant_service_mode))+'</p>':'')+contact+'<p class="fine">Interesse recebido · '+new Date(item.interest_created_at).toLocaleDateString('pt-BR')+'</p>';el.append(c);}}
 async function loadMyInterests(){const el=document.getElementById('interestResults');el.innerHTML='';const {data,error}=await supabase.from('opportunity_interests').select('id,status,created_at,opportunities(title,city,category)').eq('interested_user_id',signedInUser.id).order('created_at',{ascending:false}).limit(50);if(error){el.textContent='Não foi possível carregar suas manifestações.';return;}if(!data?.length){el.textContent='Você ainda não demonstrou interesse em oportunidades.';return;}for(const item of data){const c=document.createElement('article');c.className='feature-item';c.innerHTML='<strong>'+esc(item.opportunities?.title||'Oportunidade')+'</strong><p>'+esc(item.opportunities?.category||'')+' · '+esc(item.opportunities?.city||'')+'</p><p class="fine">Situação: '+esc(item.status)+'</p>';el.append(c);}}
-async function renderProfilePreview(p){const box=document.getElementById('profilePreview');box.innerHTML='';const {data:m}=await supabase.from('wallue_profile_media').select('object_path').eq('user_id',signedInUser.id).eq('media_kind','profile').eq('is_public',true).order('created_at',{ascending:false}).limit(1).maybeSingle();if(m?.object_path){const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(m.object_path);const img=document.createElement('img');img.src=publicUrl;img.alt='Foto de perfil';img.style.cssText='width:88px;height:88px;object-fit:cover;border-radius:50%;float:left;margin:0 12px 8px 0';box.append(img);}const n=document.createElement('strong');n.textContent=p.company_name||p.full_name||'Perfil Wallue';const d=document.createElement('p');d.textContent=(p.service_interest||'Associado Wallue')+' · '+(p.city||'')+(p.neighborhood?' — '+p.neighborhood:'');box.append(n,d);if(['professional','salon'].includes(signedInProfile)){const wallet=document.createElement('div');wallet.className='feature-item';wallet.style.cssText='clear:both;margin-top:14px;border:1px solid #d8c8ec;border-radius:12px;padding:12px';const label=document.createElement('strong');label.textContent='Minha carteira Wallue';const balance=document.createElement('div');balance.id='profileCreditBalance';balance.style.cssText='font-size:24px;font-weight:800;color:var(--purple);margin:5px 0';balance.textContent='Consultando…';const link=document.createElement('button');link.type='button';link.className='primary';link.textContent='Ver carteira e desbloquear contatos';link.addEventListener('click',()=>showMemberView('wallet'));wallet.append(label,balance,link);box.append(wallet);refreshCreditBalance();}if(p.instagram_url){const a=document.createElement('a');a.href=p.instagram_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ver Instagram';box.append(a);}const note=document.createElement('p');note.className='fine';note.textContent='Seu WhatsApp e e-mail não aparecem nesta prévia pública.';box.append(note);}
-document.getElementById('saveProfileButton').addEventListener('click',async()=>{const b=document.getElementById('saveProfileButton'),m=document.getElementById('profileEditMessage');b.disabled=true;try{const full_name=document.getElementById('editFullName').value.trim(),city=document.getElementById('editCity').value.trim(),whatsapp=document.getElementById('editWhatsapp').value.trim(),instagram_url=document.getElementById('editInstagram').value.trim();if(full_name.length<2||city.length<2)throw new Error('Informe nome completo e cidade.');const digits=whatsapp.replace(/\\D/g,'');if(digits.length<10||digits.length>15)throw new Error('Informe um WhatsApp válido com DDD.');if(instagram_url){const u=new URL(instagram_url);if(!['instagram.com','www.instagram.com'].includes(u.hostname.toLowerCase()))throw new Error('Informe um link válido do Instagram.');}const patch={full_name,city,neighborhood:document.getElementById('editNeighborhood').value.trim()||null,whatsapp,service_interest:document.getElementById('editService').value.trim()||null,instagram_url:instagram_url||null,updated_at:new Date().toISOString()};if(signedInProfile==='company')patch.company_name=document.getElementById('editCompanyName').value.trim();const {error}=await supabase.from('wallue_profiles').update(patch).eq('user_id',signedInUser.id);if(error)throw error;const {data:p,error:re}=await supabase.from('wallue_profiles').select('profile_type,full_name,company_name,city,neighborhood,service_interest,instagram_url').eq('user_id',signedInUser.id).single();if(re)throw re;await renderProfilePreview(p);m.textContent='Perfil atualizado com sucesso.';m.classList.remove('hidden','error');}catch(e){m.textContent=e.message||'Não foi possível salvar.';m.classList.remove('hidden');m.classList.add('error');}finally{b.disabled=false;}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-unlock-interest]');if(!b)return;if(!confirm('Usar 1 crédito para desbloquear o WhatsApp desta pessoa?'))return;b.disabled=true;b.textContent='Desbloqueando…';const {data,error}=await supabase.rpc('unlock_opportunity_interest',{p_interest_id:b.dataset.unlockInterest});if(error){b.disabled=false;b.textContent='Desbloquear contato — 1 crédito';alert(error.message.includes('insufficient_credits')?'Você não tem créditos. Compre créditos na carteira para desbloquear.':'Não foi possível desbloquear agora. Tente novamente.');return;}await loadReceivedInterests();refreshOpportunityBadge();});
+async function renderProfilePreview(p){const box=document.getElementById('profilePreview');box.innerHTML='';const {data:m}=await supabase.from('wallue_profile_media').select('object_path').eq('user_id',signedInUser.id).eq('media_kind','profile').eq('is_public',true).order('created_at',{ascending:false}).limit(1).maybeSingle();if(m?.object_path){const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(m.object_path);const img=document.createElement('img');img.src=publicUrl;img.alt='Foto de perfil';img.style.cssText='width:88px;height:88px;object-fit:cover;border-radius:50%;float:left;margin:0 12px 8px 0';box.append(img);}const n=document.createElement('strong');n.textContent=p.company_name||p.full_name||'Perfil Wallue';const d=document.createElement('p');d.textContent=(p.service_interest||'Associado Wallue')+' · '+(p.city||'')+(p.neighborhood?' — '+p.neighborhood:'');box.append(n,d);if(serviceModeLabel(p.service_mode)){const attendance=document.createElement('p');attendance.innerHTML='<strong>Forma de atendimento:</strong> ';attendance.append(document.createTextNode(serviceModeLabel(p.service_mode)));box.append(attendance);}const priv=document.createElement('p');priv.className='fine';priv.textContent='Seus dados cadastrados (só você vê): '+(p.whatsapp?'WhatsApp '+p.whatsapp:'sem WhatsApp cadastrado')+(signedInUser?.email?' · E-mail '+signedInUser.email:'');box.append(priv);if(['professional','salon'].includes(signedInProfile)){const wallet=document.createElement('div');wallet.className='feature-item';wallet.style.cssText='clear:both;margin-top:14px;border:1px solid #d8c8ec;border-radius:12px;padding:12px';const label=document.createElement('strong');label.textContent='Minha carteira Wallue';const balance=document.createElement('div');balance.id='profileCreditBalance';balance.style.cssText='font-size:24px;font-weight:800;color:var(--purple);margin:5px 0';balance.textContent='Consultando…';const link=document.createElement('button');link.type='button';link.className='primary';link.textContent='Ver minha carteira de créditos';link.addEventListener('click',()=>showMemberView('wallet'));wallet.append(label,balance,link);box.append(wallet);refreshCreditBalance().catch(()=>{balance.textContent='Saldo indisponível no momento';});}if(p.instagram_url){const a=document.createElement('a');a.href=p.instagram_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ver Instagram';box.append(a);}const note=document.createElement('p');note.className='fine';note.textContent='Seu WhatsApp e e-mail não aparecem nesta prévia pública.';box.append(note);}
+document.getElementById('saveProfileButton').addEventListener('click',async()=>{const b=document.getElementById('saveProfileButton'),m=document.getElementById('profileEditMessage');b.disabled=true;try{const full_name=document.getElementById('editFullName').value.trim(),city=document.getElementById('editCity').value.trim(),whatsapp=document.getElementById('editWhatsapp').value.trim(),instagram_url=document.getElementById('editInstagram').value.trim();if(full_name.length<2||city.length<2)throw new Error('Informe nome completo e cidade.');const digits=whatsapp.replace(/\\D/g,'');if(digits.length<10||digits.length>15)throw new Error('Informe um WhatsApp válido com DDD.');if(instagram_url){const u=new URL(instagram_url);if(!['instagram.com','www.instagram.com'].includes(u.hostname.toLowerCase()))throw new Error('Informe um link válido do Instagram.');}const serviceModeApplicable=['professional','salon'].includes(signedInProfile)||(signedInProfile==='client'&&signedInClientIntent==='job_opportunities');const service_mode=document.getElementById('editServiceMode').value||null;if(serviceModeApplicable&&!service_mode)throw new Error('Informe como você atende.');const patch={full_name,city,neighborhood:document.getElementById('editNeighborhood').value.trim()||null,whatsapp,service_interest:document.getElementById('editService').value.trim()||null,service_mode:serviceModeApplicable?service_mode:null,instagram_url:instagram_url||null,updated_at:new Date().toISOString()};if(signedInProfile==='company')patch.company_name=document.getElementById('editCompanyName').value.trim();const {error}=await supabase.from('wallue_profiles').update(patch).eq('user_id',signedInUser.id);if(error)throw error;const {data:p,error:re}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',signedInUser.id).single();if(re)throw re;await renderProfilePreview(p);m.textContent='Perfil atualizado com sucesso.';m.classList.remove('hidden','error');}catch(e){m.textContent=e.message||'Não foi possível salvar.';m.classList.remove('hidden');m.classList.add('error');}finally{b.disabled=false;}});
 
-function showMemberView(view){
-  const panels=['myProfilePanel','profileEditPanel','mediaPanel','memberDirectory','memberOpportunities','memberInterests','memberReceived','creditWalletPanel'];
+function showMemberView(view,scroll=true){
+  const panels=['myProfilePanel','profileEditPanel','mediaPanel','memberDirectory','memberOpportunities','memberInterests','memberReceived','creditWalletPanel','photoModerationPanel'];
   panels.forEach(id=>document.getElementById(id)?.classList.add('hidden'));
   // Fecha fluxos públicos e de cadastro ao navegar dentro da área autenticada.
   document.getElementById('registrationPanel')?.classList.add('hidden');
   document.getElementById('publicDirectoryPreview')?.classList.add('hidden');
-  if(view==='menu')return;
-  if(view==='wallet'){if(['professional','salon'].includes(signedInProfile)){document.getElementById('creditWalletPanel').classList.remove('hidden');loadCreditWallet();}return;}
-  if(view==='profile'){document.getElementById('myProfilePanel').classList.remove('hidden');return;}
-  if(view==='edit'){document.getElementById('profileEditPanel').classList.remove('hidden');return;}
+  const scrollToMemberTarget=id=>{if(!scroll)return;requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}));};
+  if(view==='menu'){scrollToMemberTarget('memberMenu');return;}
+  if(view==='wallet'){if(['professional','salon'].includes(signedInProfile)){document.getElementById('creditWalletPanel').classList.remove('hidden');loadCreditWallet();scrollToMemberTarget('creditWalletPanel');}else scrollToMemberTarget('memberMenu');return;}
+  if(view==='profile'){document.getElementById('myProfilePanel').classList.remove('hidden');scrollToMemberTarget('myProfilePanel');return;}
+  if(view==='edit'){document.getElementById('profileEditPanel').classList.remove('hidden');scrollToMemberTarget('profileEditPanel');return;}
   if(view==='directory'){
-    if(signedInProfile==='client'&&signedInClientIntent!=='job_opportunities'){
-      document.getElementById('memberDirectory').classList.remove('hidden');
-      document.getElementById('memberInterests').classList.remove('hidden');
-    }
+    document.getElementById('memberDirectory').classList.remove('hidden');
+    if(signedInProfile==='client')document.getElementById('memberInterests').classList.remove('hidden');
+    scrollToMemberTarget('memberDirectory');
     return;
   }
   if(view==='opportunities'){
@@ -918,8 +1001,11 @@ function showMemberView(view){
       document.getElementById('memberReceived').classList.toggle('hidden',!canPublish);
       document.getElementById('memberInterests').classList.toggle('hidden',signedInProfile==='company');
     }
+    scrollToMemberTarget('memberOpportunities');
     return;
   }
+  if(view==='moderation'){document.getElementById('photoModerationPanel').classList.remove('hidden');loadPhotoModeration();scrollToMemberTarget('photoModerationPanel');return;}
+  if(view==='photos'){const canShowPhotos=['professional','salon'].includes(signedInProfile);document.getElementById('mediaPanel').classList.toggle('hidden',!canShowPhotos);scrollToMemberTarget(canShowPhotos?'mediaPanel':'memberMenu');return;}
   if(view==='area'){
     const role=signedInProfile;
     const canPublish=['professional','salon','company'].includes(role);
@@ -933,18 +1019,80 @@ function showMemberView(view){
       document.getElementById('memberReceived').classList.toggle('hidden',!canPublish);
       document.getElementById('memberInterests').classList.toggle('hidden',role==='company');
     }
+    scrollToMemberTarget(role==='client'?'memberOpportunities':(['professional','salon'].includes(role)?'mediaPanel':'memberOpportunities'));
     return;
   }
 }
+
+async function refreshModerationButton(user){
+  const btn=document.getElementById('memberModerationButton');if(!btn)return;
+  try{
+    const {data:admin}=await supabase.from('wallue_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+    btn.classList.toggle('hidden',!admin);
+    if(admin){
+      const {count}=await supabase.from('wallue_profile_media').select('id',{count:'exact',head:true}).eq('moderation_status','pending');
+      document.getElementById('moderationCount').textContent=count?('('+count+' aguardando)'):'';
+    }
+  }catch(e){btn.classList.add('hidden');}
+}
+async function refreshOpportunityBadge(){const b=document.getElementById('opportunitiesButton');if(!b||!signedInUser)return;const {data}=await supabase.from('opportunity_interests').select('id,interested_user_id');const n=(data||[]).filter(i=>i.interested_user_id!==signedInUser.id).length;b.textContent=n?('Oportunidades ('+n+' interessado'+(n>1?'s':'')+')'):'Oportunidades';}
+async function loadPhotoModeration(){
+  const box=document.getElementById('moderationResults');box.innerHTML='Carregando…';
+  const {data:items,error}=await supabase.from('wallue_profile_media').select('id,user_id,media_kind,object_path,caption,created_at').eq('moderation_status','pending').order('created_at',{ascending:true}).limit(50);
+  if(error){box.textContent='Não foi possível carregar a fila de fotos.';return;}
+  if(!items?.length){box.textContent='Nenhuma foto aguardando aprovação. 🎉';return;}
+  const ids=[...new Set(items.map(i=>i.user_id))];
+  const {data:profiles}=await supabase.from('wallue_profiles').select('user_id,full_name,company_name,email,city,profile_type').in('user_id',ids);
+  const byId=Object.fromEntries((profiles||[]).map(p=>[p.user_id,p]));
+  box.innerHTML='';
+  for(const item of items){
+    const prof=byId[item.user_id]||{};
+    const card=document.createElement('article');card.className='feature-item';
+    const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(item.object_path);
+    const img=document.createElement('img');img.src=publicUrl;img.alt='Foto aguardando aprovação';img.style.cssText='width:100%;max-width:340px;border-radius:12px;display:block;margin-bottom:8px';
+    const title=document.createElement('strong');title.textContent=(prof.company_name||prof.full_name||'Profissional Wallue')+' · '+(item.media_kind==='profile'?'foto de perfil':'foto de serviço');
+    const meta=document.createElement('p');meta.className='fine';meta.textContent=[prof.city,prof.email,item.caption].filter(Boolean).join(' · ');
+    const actions=document.createElement('div');actions.className='feature-actions';
+    const approve=document.createElement('button');approve.type='button';approve.className='primary';approve.textContent='Aprovar e publicar';
+    const reject=document.createElement('button');reject.type='button';reject.textContent='Reprovar';
+    approve.addEventListener('click',async()=>{
+      approve.disabled=reject.disabled=true;
+      const {error:e}=await supabase.from('wallue_profile_media').update({moderation_status:'approved',is_public:true,moderation_reason:null,moderated_at:new Date().toISOString()}).eq('id',item.id);
+      if(e){alert('Não foi possível aprovar. Tente novamente.');approve.disabled=reject.disabled=false;return;}
+      card.remove();refreshModerationButton(signedInUser);
+    });
+    reject.addEventListener('click',async()=>{
+      const reason=prompt('Motivo da reprovação (ex.: contém telefone na imagem):','A imagem contém dados de contato. Envie outra sem telefone, WhatsApp, e-mail, QR Code ou links.');
+      if(reason===null)return;
+      approve.disabled=reject.disabled=true;
+      const {error:e}=await supabase.from('wallue_profile_media').update({moderation_status:'rejected',is_public:false,moderation_reason:reason,moderated_at:new Date().toISOString()}).eq('id',item.id);
+      if(e){alert('Não foi possível reprovar. Tente novamente.');approve.disabled=reject.disabled=false;return;}
+      card.remove();refreshModerationButton(signedInUser);
+    });
+    actions.append(approve,reject);card.append(img,title,meta,actions);box.append(card);
+  }
+}
+document.getElementById('memberRenewButton')?.addEventListener('click',async()=>{
+  const b=document.getElementById('memberRenewButton');
+  const preco=signedInProfile==='client'?'R$ 4,99':'R$ 16,99';
+  if(!confirm('Renovar seu acesso por mais 30 dias com pagamento avulso de '+preco+'? Não há débito automático.'))return;
+  b.disabled=true;b.textContent='Preparando pagamento…';
+  try{
+    const {data,error}=await supabase.functions.invoke('create-manual-renewal-checkout',{body:{}});
+    if(error||!data?.checkout_url)throw new Error(data?.error||'Não foi possível iniciar a renovação. Tente novamente.');
+    location.href=data.checkout_url;
+  }catch(e){alert(e.message||'Não foi possível iniciar a renovação.');b.disabled=false;b.textContent='Renovar meu acesso';}
+});
 document.querySelectorAll('[data-member-view]').forEach(button=>button.addEventListener('click',()=>{
   showMemberView(button.dataset.memberView);
-  if(button.dataset.memberView==='menu')document.getElementById('memberMenu').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 async function openMemberAreas(user,target='auto'){
+  if(wallueRecoveryPending)return;
   document.getElementById('publicDirectoryPreview').classList.add('hidden');
   document.getElementById('registrationPanel').classList.add('hidden');
   signedInUser=user;
-  const {data:profile,error}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,instagram_url').eq('user_id',user.id).maybeSingle();
+  refreshModerationButton(user);
+  const {data:profile,error}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',user.id).maybeSingle();
   if(error||!profile){showFeatureMessage('directoryMessage','Seu perfil ainda não está disponível. Entre em contato com o suporte para regularizar o cadastro.',true);return;}
   const {data:subscriptionRows,error:subscriptionError}=await supabase.from('wallue_subscriptions').select('id,status,plan_code,access_expires_at').eq('user_id',user.id).eq('status','authorized').order('updated_at',{ascending:false}).limit(10);
   if(subscriptionError){message.textContent='Não foi possível confirmar seu pagamento agora. Sua área ficará protegida até a verificação ser concluída.';message.className='message error';message.style.display='block';return;}
@@ -962,10 +1110,13 @@ async function openMemberAreas(user,target='auto'){
   signedInProfile=profile.profile_type;
   signedInClientIntent=profile.client_intent||null;
   memberHub.classList.remove('hidden');
-  const editIds={editFullName:profile.full_name,editCompanyName:profile.company_name,editCity:profile.city,editNeighborhood:profile.neighborhood,editWhatsapp:profile.whatsapp,editService:profile.service_interest,editInstagram:profile.instagram_url};
+  const editIds={editFullName:profile.full_name,editCompanyName:profile.company_name,editCity:profile.city,editNeighborhood:profile.neighborhood,editWhatsapp:profile.whatsapp,editService:profile.service_interest,editServiceMode:profile.service_mode,editInstagram:profile.instagram_url};
   Object.entries(editIds).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value||'';});
   document.getElementById('editCompanyWrap').classList.toggle('hidden',profile.profile_type!=='company');
   document.getElementById('editInstagramWrap').classList.toggle('hidden',profile.profile_type==='client');
+  const editServiceModeApplicable=['professional','salon'].includes(profile.profile_type)||(profile.profile_type==='client'&&profile.client_intent==='job_opportunities');
+  document.getElementById('editServiceModeWrap').classList.toggle('hidden',!editServiceModeApplicable);
+  document.getElementById('editServiceMode').required=editServiceModeApplicable;
   const canPublish=['professional','salon','company'].includes(profile.profile_type);
   document.getElementById('mediaPanel').classList.toggle('hidden',!['professional','salon'].includes(profile.profile_type));
   document.getElementById('opportunityComposer').classList.toggle('hidden',!canPublish);
@@ -980,16 +1131,14 @@ async function openMemberAreas(user,target='auto'){
   if(['client','professional','salon','company'].includes(profile.profile_type))await loadOpportunities();
   if(['professional','salon','client'].includes(profile.profile_type))await loadMyInterests();
   if(canPublish)await loadReceivedInterests();
-  showMemberView('menu');
+  showMemberView('menu',false);
   memberHub.scrollIntoView({behavior:'smooth',block:'start'});
   // Os atalhos do painel público devem abrir diretamente a ferramenta solicitada
   // depois que o login e a assinatura autorizada forem confirmados.
   if(target==='client'){
     showMemberView('directory');
-    document.getElementById('memberDirectory').scrollIntoView({behavior:'smooth',block:'start'});
   }else if(target==='opportunities'){
     showMemberView('opportunities');
-    document.getElementById('memberOpportunities').scrollIntoView({behavior:'smooth',block:'start'});
   }
 }
 async function refreshCreditBalance(){
@@ -1002,11 +1151,11 @@ async function refreshCreditBalance(){
  rows.filter(row=>Number(row.credits_delta)<0&&row.source_credit_id)
   .forEach(row=>debits.set(row.source_credit_id,(debits.get(row.source_credit_id)||0)+Math.abs(Number(row.credits_delta))));
  let bonus=0,purchased=0;
- rows.filter(row=>Number(row.credits_delta)>0&&['monthly_bonus','purchase_credit'].includes(row.transaction_type))
+ rows.filter(row=>Number(row.credits_delta)>0&&['campaign_bonus','monthly_bonus','purchase_credit'].includes(row.transaction_type))
   .forEach(row=>{
    if(row.expires_at&&new Date(row.expires_at).getTime()<=now)return;
    const available=Math.max(0,Number(row.credits_delta)-Number(debits.get(row.id)||0));
-   if(row.transaction_type==='monthly_bonus')bonus+=available;
+   if(['campaign_bonus','monthly_bonus'].includes(row.transaction_type))bonus+=available;
    else purchased+=available;
   });
  const total=bonus+purchased;
@@ -1056,6 +1205,7 @@ async function startCreditCheckout(kind,referralId,button){
   location.assign(data.checkout_url);
  }catch(error){message.textContent=error.message||'Não foi possível iniciar a compra. A carteira permanece sem cobrança.';message.classList.remove('hidden');message.classList.add('error');button.disabled=false;button.textContent=old;}
 }
+document.getElementById('buySingleCreditButton').addEventListener('click',event=>startCreditCheckout('single_credit',null,event.currentTarget));
 document.getElementById('buyCreditPack15Button').addEventListener('click',event=>startCreditCheckout('credit_pack_15',null,event.currentTarget));
 document.getElementById('buyCreditPack20Button').addEventListener('click',event=>startCreditCheckout('credit_pack_20',null,event.currentTarget));
 
@@ -1063,9 +1213,10 @@ document.getElementById('searchDirectory').addEventListener('click',loadDirector
 document.getElementById('publishOpportunity').addEventListener('click',async()=>{const btn=document.getElementById('publishOpportunity');btn.disabled=true;try{const title=document.getElementById('oppTitle').value.trim(),description=document.getElementById('oppDescription').value.trim(),category=document.getElementById('oppCategory').value.trim(),city=document.getElementById('oppCity').value.trim();if(title.length<3||description.length<10||category.length<2||city.length<2)throw new Error('Preencha título, descrição, categoria e cidade.');if(!document.getElementById('oppConsent').checked)throw new Error('Autorize a publicação antes de continuar.');const type=document.getElementById('oppType').value;const publisher_type=signedInProfile==='company'?'empresa':'profissional';const {error}=await supabase.from('opportunities').insert({publisher_user_id:signedInUser.id,publisher_type,opportunity_type:type,title,description,category,city,neighborhood:document.getElementById('oppNeighborhood').value.trim()||null,contact_method:'platform',status:'published',consent_to_publish:true});if(error)throw error;showFeatureMessage('publishMessage','Oportunidade publicada com sucesso!');['oppTitle','oppDescription','oppCategory','oppCity','oppNeighborhood'].forEach(id=>document.getElementById(id).value='');document.getElementById('oppConsent').checked=false;await loadOpportunities();}catch(err){showFeatureMessage('publishMessage',err.message||'Não foi possível publicar.',true);}finally{btn.disabled=false;}});
 async function loadPublicDirectoryPreview(){
  const results=document.getElementById('publicDirectoryResults');results.innerHTML='';const messageBox=document.getElementById('publicDirectoryMessage');messageBox.classList.add('hidden');
- let query=supabase.from('wallue_public_professional_directory').select('user_id,display_name,profile_type,company_name,city,neighborhood,service_interest').order('display_name').limit(100);
+ let query=supabase.from('wallue_public_professional_directory').select('user_id,display_name,profile_type,company_name,city,neighborhood,service_interest,service_mode').order('display_name').limit(100);
  const name=document.getElementById('publicDirectoryName').value.trim(),city=document.getElementById('publicDirectoryCity').value.trim(),neighborhood=document.getElementById('publicDirectoryNeighborhood').value.trim(),service=document.getElementById('publicDirectoryService').value.trim();
  if(name)query=query.or('display_name.ilike.%'+name+'%,company_name.ilike.%'+name+'%');if(city)query=query.ilike('city','%'+city+'%');if(neighborhood)query=query.ilike('neighborhood','%'+neighborhood+'%');if(service)query=query.ilike('service_interest','%'+service+'%');
+ const serviceMode=document.getElementById('publicDirectoryServiceMode').value;if(serviceMode==='own_space'||serviceMode==='client_location')query=query.or('service_mode.eq.'+serviceMode+',service_mode.eq.both');else if(serviceMode)query=query.eq('service_mode',serviceMode);
  const {data,error}=await query;if(error){showFeatureMessage('publicDirectoryMessage','Não foi possível carregar a prévia agora. Tente novamente.',true);return;}
  if(!data?.length){results.textContent='Nenhum profissional encontrado com esses filtros.';return;}
  for(const p of data){
@@ -1074,6 +1225,7 @@ async function loadPublicDirectoryPreview(){
   const specialty=document.createElement('p');specialty.textContent=p.service_interest||(p.profile_type==='salon'?'Salão de beleza':'Profissional');card.append(specialty);
   const locality=document.createElement('p');locality.textContent=[p.city,p.neighborhood].filter(Boolean).join(' — ');card.append(locality);
   const kind=document.createElement('p');kind.className='fine';kind.textContent=p.profile_type==='salon'?'Salão':'Profissional autônomo';card.append(kind);
+  if(serviceModeLabel(p.service_mode)){const attendance=document.createElement('p');attendance.innerHTML='<strong>Forma de atendimento:</strong> ';attendance.append(document.createTextNode(serviceModeLabel(p.service_mode)));card.append(attendance);}
   // A prévia anônima mostra somente dados de identificação profissional e localidade.
   // Imagens e detalhes do perfil permanecem na área autenticada.
   const gate=document.createElement('button');gate.type='button';gate.textContent='Entre para abrir o perfil completo';gate.style.cssText='margin-top:12px;border:1px solid #e4c078;border-radius:24px;background:#f1e6d8;color:#32104f;padding:10px 14px;font-weight:700';gate.addEventListener('click',openPublicDirectoryLogin);card.append(gate);
@@ -1121,7 +1273,7 @@ document.addEventListener('click',async event=>{
 const mediaMessage=document.getElementById('mediaMessage');
 async function loadMyMedia(){
   const {data:{user}}=await supabase.auth.getUser();if(!user)return;
-  const {data,error}=await supabase.from('wallue_profile_media').select('id,media_kind,object_path,caption').eq('user_id',user.id).order('created_at',{ascending:false});
+  const {data,error}=await supabase.from('wallue_profile_media').select('id,media_kind,object_path,caption,moderation_status,moderation_reason').eq('user_id',user.id).order('created_at',{ascending:false});
   const list=document.getElementById('mediaList');list.innerHTML='';
   if(error){mediaMessage.textContent='Não foi possível carregar suas imagens: '+error.message;mediaMessage.className='message error';mediaMessage.style.display='block';return;}
   const serviceCount=(data||[]).filter(item=>item.media_kind==='service').length;
@@ -1130,11 +1282,12 @@ async function loadMyMedia(){
     const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(item.object_path);
     const card=document.createElement('div');card.className='media-item';
     const img=document.createElement('img');img.src=publicUrl;img.alt=item.caption||'Imagem do portfólio';img.loading='lazy';img.style.maxWidth='100px';img.style.maxHeight='100px';img.style.objectFit='cover';
-    const label=document.createElement('span');label.textContent=(item.media_kind==='profile'?'Foto de perfil':'Foto de serviço')+(item.caption?' — '+item.caption:'');
+    const label=document.createElement('span');label.textContent=(item.media_kind==='profile'?'Foto de perfil':'Foto de serviço')+(item.caption?' — '+item.caption:'')+' · '+(item.moderation_status==='approved'?'publicada':item.moderation_status==='rejected'?('reprovada'+(item.moderation_reason?': '+item.moderation_reason:'')):'em análise');
     const del=document.createElement('button');del.type='button';del.textContent=item.media_kind==='service'?'Excluir e liberar vaga':'Excluir foto';del.addEventListener('click',async()=>{if(!confirm(item.media_kind==='service'?'Excluir esta imagem de serviço? O arquivo também será removido do armazenamento e você poderá enviar outra imediatamente.':'Excluir esta foto de perfil? O arquivo também será removido do armazenamento.'))return;del.disabled=true;const {error:re}=await supabase.storage.from('wallue-public-media').remove([item.object_path]);if(re){del.disabled=false;mediaMessage.textContent='Não foi possível remover o arquivo: '+re.message;mediaMessage.className='message error';mediaMessage.style.display='block';return;}const {error:de}=await supabase.from('wallue_profile_media').delete().eq('id',item.id);if(de){mediaMessage.textContent='O arquivo foi removido do armazenamento, mas o registro não foi atualizado. Contate o suporte.';mediaMessage.className='message error';mediaMessage.style.display='block';return;}mediaMessage.textContent='Imagem excluída do perfil e do armazenamento.';mediaMessage.className='message';mediaMessage.style.display='block';await loadMyMedia();});
     card.append(img,label,del);list.append(card);
   }
 }
+document.getElementById('mediaFile').addEventListener('change',e=>{const f=e.target.files[0],p=document.getElementById('mediaPreview');if(!f){p.classList.add('hidden');return;}p.src=URL.createObjectURL(f);p.classList.remove('hidden');});
 document.getElementById('uploadMediaButton').addEventListener('click',async()=>{
   const button=document.getElementById('uploadMediaButton');button.disabled=true;button.textContent='Enviando…';mediaMessage.style.display='none';
   try{
@@ -1144,6 +1297,11 @@ document.getElementById('uploadMediaButton').addEventListener('click',async()=>{
     if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Use JPEG, PNG ou WebP.');
     if(file.size>5*1024*1024)throw new Error('A imagem ultrapassa o limite de 5 MB.');
     const kind=document.getElementById('mediaKind').value;
+    if(kind==='profile'){
+      const {count,error:countError}=await supabase.from('wallue_profile_media').select('id',{count:'exact',head:true}).eq('user_id',user.id).eq('media_kind','profile');
+      if(countError)throw countError;
+      if(count>=1)throw new Error('Você já tem uma foto principal. Exclua a foto atual para enviar outra. As 3 imagens de serviços são separadas.');
+    }
     if(kind==='service'){
       const {count,error:countError}=await supabase.from('wallue_profile_media').select('id',{count:'exact',head:true}).eq('user_id',user.id).eq('media_kind','service');
       if(countError)throw countError;
@@ -1151,25 +1309,12 @@ document.getElementById('uploadMediaButton').addEventListener('click',async()=>{
     }
     await uploadWallueMedia(user,file,kind,document.getElementById('mediaCaption').value.trim());
     document.getElementById('mediaFile').value='';document.getElementById('mediaCaption').value='';document.getElementById('mediaRulesConsent').checked=false;
-    mediaMessage.textContent='Imagem enviada e registrada. A publicação continua sujeita às regras de divulgação e à revisão da Wallue.';mediaMessage.className='message';mediaMessage.style.display='block';await loadMyMedia();
+    mediaMessage.textContent='Imagem enviada e em análise. Ela aparece no perfil e no mural após análise da Wallue Conecta.';document.getElementById('mediaPreview').classList.add('hidden');mediaMessage.className='message';mediaMessage.style.display='block';await loadMyMedia();
   }catch(err){mediaMessage.textContent=err.message||'Não foi possível enviar a imagem.';mediaMessage.className='message error';mediaMessage.style.display='block';}
   finally{button.disabled=false;button.textContent='Enviar imagem';}
 });
 document.querySelectorAll('[data-merch-tab]').forEach(tab=>tab.addEventListener('click',()=>{const key=tab.dataset.merchTab;document.querySelectorAll('[data-merch-tab]').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',active?'true':'false');});document.querySelectorAll('.merch-panel').forEach(panel=>{const active=panel.id==='merch-panel-'+key;panel.hidden=!active;});}));
 document.getElementById('openSignupButton').addEventListener('click',openPlanSelection);
-document.querySelectorAll('[data-opening-action]').forEach(button=>button.addEventListener('click',()=>{
-  const action=button.dataset.openingAction;
-  if(action==='create'){openPlanSelection();return;}
-  if(action==='login'){document.getElementById('openLoginButton').click();return;}
-  const profiles={
-    professional:{profile:'professional',plan:'professional_monthly',label:'Profissional autônomo',price:'R$ 16,99/mês'},
-    client:{profile:'client',plan:'client_monthly',label:'Cliente',price:'R$ 4,99/mês'},
-    company:{profile:'company',plan:'company_monthly',label:'Empresa parceira',price:'R$ 16,99/mês'}
-  };
-  const choice=profiles[action];
-  if(choice)openSignup(choice.profile,choice.plan,'Perfil: '+choice.label+' — '+choice.price+'. Informe seu e-mail para seguir ao pagamento.');
-}));
-
 document.querySelectorAll('[data-story-tab]').forEach(tab=>tab.addEventListener('click',()=>{const key=tab.dataset.storyTab;document.querySelectorAll('[data-story-tab]').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',active?'true':'false');});document.querySelectorAll('.story-panel').forEach(panel=>{const active=panel.id==='story-panel-'+key;panel.hidden=!active;panel.classList.toggle('active',active);});}));
 document.querySelectorAll('[data-info-open]').forEach(button=>button.addEventListener('click',()=>{
  const targetId=button.dataset.infoOpen;
@@ -1183,5 +1328,10 @@ document.querySelectorAll('#regras-faq [data-info-close]').forEach(button=>butto
 }));
 </script>
 
+<script>
+(()=>{const load=async img=>{if(img.dataset.loaded)return;img.dataset.loaded='1';try{const r=await fetch(img.dataset.wallueB64);if(!r.ok)throw new Error(r.status);const b=(await r.text()).trim();const bin=atob(b);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);img.src=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));}catch(e){img.alt+=' (imagem indisponível no momento)';}};
+const imgs=document.querySelectorAll('img[data-wallue-b64]');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target);}}),{rootMargin:'240px'});imgs.forEach(img=>io.observe(img));}else imgs.forEach(load);})();
+</script>
 </body>
 </html>
