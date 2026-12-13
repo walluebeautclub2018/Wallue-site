@@ -89,18 +89,19 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 
 
 
-/* Abertura principal Wallue Conecta — arte responsiva com áreas clicáveis acessíveis. */
-.opening-card{max-width:474px;margin:24px auto 30px;padding:10px;border:2px solid var(--gold);border-radius:22px;background:#32104f;box-shadow:0 14px 34px #32104f25}
-.opening-stage{position:relative;width:100%;line-height:0;overflow:hidden;border-radius:14px}
-.opening-stage>img{display:block;width:100%;height:auto}
-.opening-hotspot{position:absolute;display:block;padding:0;margin:0;border:0;border-radius:22px;background:transparent;cursor:pointer;line-height:normal}
-.opening-hotspot:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #32104f}
-.opening-create{left:50.5%;top:44.2%;width:23%;height:6.5%}
-.opening-login{left:74%;top:44.2%;width:23%;height:6.5%}
-.opening-professional{left:3%;top:89%;width:30%;height:5.5%}
-.opening-client{left:34.5%;top:89%;width:30%;height:5.5%}
-.opening-company{left:66.3%;top:89%;width:30.5%;height:5.5%}
-@media(max-width:600px){.opening-card{margin:14px auto 22px;padding:6px;border-radius:16px}.opening-stage{border-radius:10px}}
+/* Abertura limpa Wallue Conecta — Ana, mensagem e ações reais em HTML. */
+.clean-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.72fr);gap:34px;align-items:center;max-width:1080px;margin:4px auto 28px;padding:34px;border:1px solid #e5d3ae;border-radius:28px;background:linear-gradient(135deg,#fffaf5 0%,#f7ebdd 58%,#f1e8f5 100%);box-shadow:0 16px 38px #32104f18;overflow:hidden}
+.clean-hero-copy{min-width:0}.clean-hero-kicker{margin:0 0 10px;color:#9a6b22;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.clean-hero h1{margin:0;color:var(--purple);font-family:Georgia,serif;font-size:clamp(36px,5vw,58px);line-height:1.05}
+.clean-hero-copy>p:not(.clean-hero-kicker){max-width:620px;margin:18px 0 0;color:#4c3b58;font-size:clamp(17px,2vw,20px);line-height:1.55}
+.clean-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.clean-hero-actions button{min-height:54px;border-radius:30px;padding:14px 24px;font:800 16px Arial,sans-serif;cursor:pointer}
+.clean-hero-actions .account-create{border:1px solid var(--purple);background:var(--purple);color:#fff}
+.clean-hero-actions .account-login{border:1px solid #b78a35;background:var(--gold);color:#2d0e35}
+.clean-hero-actions button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #32104f}
+.clean-hero-visual{margin:0;overflow:hidden;border:3px solid var(--gold);border-radius:24px;background:#32104f;box-shadow:0 14px 34px #32104f2b}
+.clean-hero-visual img{display:block;width:100%;height:min(520px,58vw);object-fit:cover;object-position:center 22%}
+@media(max-width:760px){main{padding-top:16px}.clean-hero{grid-template-columns:1fr;gap:22px;margin-bottom:22px;padding:24px 18px;border-radius:22px;text-align:center}.clean-hero-copy>p:not(.clean-hero-kicker){margin-left:auto;margin-right:auto}.clean-hero-actions{flex-direction:column}.clean-hero-actions button{width:100%}.clean-hero-visual{max-width:420px;width:100%;margin:auto}.clean-hero-visual img{height:300px;object-position:center 18%}}
 .social-media-strip{margin:34px 0 26px;padding:30px 22px;border:1px solid #eadfcf;border-radius:24px;background:linear-gradient(135deg,#fffaf5,#f1e8f5);text-align:center}.social-media-strip h2{margin:0 0 8px;color:var(--purple);font-family:Georgia,serif;font-size:clamp(25px,4vw,34px)}.social-media-strip>p{max-width:850px;margin:8px auto;color:var(--muted)}.social-media-strip .media-grid{max-width:920px;margin:20px auto}.social-media-strip .media-brand{min-height:100px}.social-media-strip .google-business-icon{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:contain}@media(max-width:600px){.social-media-strip{padding:24px 14px}.social-media-strip .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="wallue-info-cards-uniform">
@@ -130,20 +131,18 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <body>
 <header><strong>WALLUE CONECTA</strong><span>Conexões que transformam</span></header>
 <main>
-<section class="opening-card" id="wallueOpeningCard" aria-label="Abertura da Wallue Conecta">
-<div class="opening-stage">
-<img id="wallueOpeningImage" src="/IMG_9698.jpeg" alt="Wallue Conecta — Ana apresenta as opções para profissionais, clientes e empresas" width="680" height="865">
-<button class="opening-hotspot opening-create" type="button" data-opening-action="create" aria-label="Criar conta"></button>
-<button class="opening-hotspot opening-login" type="button" data-opening-action="login" aria-label="Entrar na conta"></button>
-<button class="opening-hotspot opening-professional" type="button" data-opening-action="professional" aria-label="Cadastrar como profissional"></button>
-<button class="opening-hotspot opening-client" type="button" data-opening-action="client" aria-label="Cadastrar como cliente"></button>
-<button class="opening-hotspot opening-company" type="button" data-opening-action="company" aria-label="Cadastrar como empresa"></button>
+<section class="clean-hero" id="inicio" aria-labelledby="cleanHeroTitle">
+<div class="clean-hero-copy">
+<p class="clean-hero-kicker">Beleza • Limpeza • Serviços • Oportunidades</p>
+<h1 id="cleanHeroTitle">Conectamos talentos a novas oportunidades.</h1>
+<p>Encontre profissionais e oportunidades em beleza, diaristas e limpeza, serviços gerais, clientes e empresas — tudo em um só lugar, com conexão direta e sem promessa de contratação.</p>
+<div class="clean-hero-actions">
+<button class="account-create" id="openSignupButton" type="button">Criar conta</button>
+<button class="account-login" id="openLoginButton" type="button">Já é associado? Entrar</button>
 </div>
+</div>
+<figure class="clean-hero-visual"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana, atendente virtual da Wallue Conecta, sorrindo em blazer roxo com detalhes dourados" width="640" height="795" loading="eager" fetchpriority="high" decoding="async"></figure>
 </section>
-<main>
-<!-- Bloco de explicações repetidas removido: os perfis e seus recursos já são apresentados nas abas acima. -->
-
-<section id="planSelection" class="account-entry" aria-label="Acesso à conta"><h2 style="color:var(--purple);margin:0 0 8px">Já faz parte da Wallue Conecta?</h2><p class="fine">Escolha se deseja criar seu cadastro ou entrar na sua conta.</p><div class="account-entry-actions"><button class="account-create" id="openSignupButton" type="button">Criar conta</button><button class="account-login" id="openLoginButton" type="button">Já é associado? Entrar</button></div></section>
 
 <section class="merch" id="apresentacao-wallue" aria-label="Apresentação da Wallue Conecta">
 <h2>Conheça a Wallue Conecta</h2>
@@ -1315,19 +1314,6 @@ document.getElementById('uploadMediaButton').addEventListener('click',async()=>{
 });
 document.querySelectorAll('[data-merch-tab]').forEach(tab=>tab.addEventListener('click',()=>{const key=tab.dataset.merchTab;document.querySelectorAll('[data-merch-tab]').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',active?'true':'false');});document.querySelectorAll('.merch-panel').forEach(panel=>{const active=panel.id==='merch-panel-'+key;panel.hidden=!active;});}));
 document.getElementById('openSignupButton').addEventListener('click',openPlanSelection);
-document.querySelectorAll('[data-opening-action]').forEach(button=>button.addEventListener('click',()=>{
-  const action=button.dataset.openingAction;
-  if(action==='create'){openPlanSelection();return;}
-  if(action==='login'){document.getElementById('openLoginButton').click();return;}
-  const profiles={
-    professional:{profile:'professional',plan:'professional_monthly',label:'Profissional autônomo',price:'R$ 16,99 por 30 dias'},
-    client:{profile:'client',plan:'client_monthly',label:'Cliente',price:'R$ 4,99 por 30 dias'},
-    company:{profile:'company',plan:'company_monthly',label:'Empresa parceira',price:'R$ 16,99 por 30 dias'}
-  };
-  const choice=profiles[action];
-  if(choice)openSignup(choice.profile,choice.plan,'Perfil: '+choice.label+' — '+choice.price+'. Informe seu e-mail para seguir ao pagamento.');
-}));
-
 document.querySelectorAll('[data-story-tab]').forEach(tab=>tab.addEventListener('click',()=>{const key=tab.dataset.storyTab;document.querySelectorAll('[data-story-tab]').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',active?'true':'false');});document.querySelectorAll('.story-panel').forEach(panel=>{const active=panel.id==='story-panel-'+key;panel.hidden=!active;panel.classList.toggle('active',active);});}));
 document.querySelectorAll('[data-info-open]').forEach(button=>button.addEventListener('click',()=>{
  const targetId=button.dataset.infoOpen;
