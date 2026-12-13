@@ -148,12 +148,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </div>
 <div class="merch-panel" id="merch-panel-funciona" role="tabpanel" hidden>
 <h3>Regras e funcionamento das conexões</h3>
-<p><strong>Mensalidade:</strong> a associação é ativada após a confirmação do pagamento. A renovação é feita por novo pagamento avulso; não há débito automático recorrente.</p>
-<p><strong>Indicações de bonificação:</strong> cada associado elegível recebe três indicações por mês, de acordo com seu perfil e a finalidade da conexão. O saldo gratuito não utilizado não acumula para o mês seguinte.</p>
-<p><strong>Pacotes pré-pagos:</strong> são opcionais e independentes da mensalidade. Os créditos comprados ficam separados da bonificação mensal e seguem as condições de validade e utilização informadas na carteira.</p>
+<p><strong>Mensalidade:</strong> Pagamento avulso, sem débito automático. Cada pagamento libera 30 dias. Para continuar, toque em “Renovar meu acesso”.</p>
+<p><strong>Créditos:</strong> 1 crédito desbloqueia 1 contato. Bônus de 3 indicações todo mês (não acumulam). Crédito comprado não expira enquanto não for usado.</p>
+<p><strong>Presente de Natal Wallue Conecta, com extensão para janeiro:</strong> na cartela de 20 créditos (R$ 25,90), você ganha mais 20 de bônus e fica com 40 créditos. Os 20 comprados não expiram; os 20 de bônus valem até o fim do mês seguinte à compra e são usados primeiro. No mês em que você aproveitar o dobro, o bônus mensal de 3 indicações não é creditado, porque o dobro já é a bonificação do mês. Quem não comprar a cartela continua recebendo os 3 bônus mensais normalmente. Campanha válida até 31/01/2027, somente na cartela de 20 créditos.</p>
+<p><strong>Contato:</strong> Seu WhatsApp não fica público. Ele só aparece para quem desbloquear seu contato com 1 crédito, com a sua autorização.</p>
+<p><strong>Fotos:</strong> Foto de perfil + até 3 imagens de serviços, após análise da Wallue Conecta. Sem telefone, WhatsApp, e-mail ou QR Code na imagem.</p>
 <p><strong>Para profissionais e salões:</strong> as indicações são de potenciais clientes interessados nos serviços. O profissional pode escolher atender no local do cliente ou receber em seu próprio espaço, combinando as condições diretamente.</p>
 <p><strong>Para empresas:</strong> as indicações são de pessoas que manifestaram interesse em oportunidades de trabalho. Não se confundem com clientes que procuram serviços de beleza ou estética.</p>
-<p><strong>Importante:</strong> a indicação aproxima as partes, mas não garante contratação, agendamento ou prestação de serviço. A disponibilidade e as condições são combinadas entre os envolvidos.</p>
+<p><strong>Garantia:</strong> A Wallue Conecta aproxima pessoas e oportunidades, mas não garante contratação nem resultado financeiro.</p>
 </div>
 </section>
 <section class="story" id="historia">
@@ -284,9 +286,10 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <section class="feature-panel hidden" id="creditWalletPanel">
 <div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
 <h3>Minha carteira de créditos</h3>
-<p class="fine">Você recebe a indicação sem visualizar WhatsApp, e-mail ou endereço do cliente. O WhatsApp só é liberado depois que o cliente autoriza o compartilhamento e você desbloqueia a indicação com 1 crédito. Esta carteira não exibe e-mail nem endereço.</p>
+<p class="fine">Seu WhatsApp não fica público. Ele só aparece para quem desbloquear seu contato com 1 crédito, com a sua autorização. Esta carteira não exibe e-mail nem endereço.</p>
+<div class="feature-item" style="border:1px solid #e4c078;background:#fff7e8"><strong>Presente de Natal Wallue Conecta, com extensão para janeiro</strong><p class="fine">Na cartela de 20 créditos (R$ 25,90), você ganha mais 20 de bônus e fica com 40 créditos. Os 20 comprados não expiram; os 20 de bônus valem até o fim do mês seguinte à compra e são usados primeiro. No mês em que você aproveitar o dobro, o bônus mensal de 3 indicações não é creditado, porque o dobro já é a bonificação do mês. Quem não comprar a cartela continua recebendo os 3 bônus mensais normalmente. Campanha válida até 31/01/2027, somente na cartela de 20 créditos.</p></div>
 <div class="feature-item"><strong>Saldo disponível</strong><div id="creditWalletBalance" style="font-size:30px;font-weight:800;color:var(--purple)">— créditos</div><p class="fine" id="creditWalletStatus">Consultando sua carteira…</p></div>
-<div class="feature-actions"><button type="button" id="buySingleCreditButton" class="primary">Comprar 1 crédito — R$ 2,29</button><button type="button" id="buyCreditPack15Button" class="primary">Comprar 15 créditos — R$ 16,99</button><button type="button" id="buyCreditPack20Button" class="primary">Comprar 20 créditos — R$ 25,90</button></div>
+<div class="feature-actions"><button type="button" id="buySingleCreditButton" class="primary">Comprar 1 crédito — R$ 2,29</button><button type="button" id="buyCreditPack15Button" class="primary">Comprar 15 créditos — R$ 16,99</button><button type="button" id="buyCreditPack20Button" class="primary">Comprar 20 + 20 de bônus — R$ 25,90</button></div>
 <h4 style="color:var(--purple)">Indicações disponíveis para desbloqueio</h4>
 <div id="chargeableReferrals" class="feature-list"></div>
 <div id="creditWalletMessage" class="feature-message hidden" role="status" aria-live="polite"></div>
@@ -295,7 +298,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <section class="feature-panel hidden" id="myProfilePanel"><h3>Meu perfil</h3><p class="fine">Confira as informações apresentadas no seu perfil Wallue.</p><div id="profilePreview" class="feature-item"></div><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div></section>
 <section class="feature-panel hidden" id="profileEditPanel"><h3>Atualizar cadastro</h3><p class="fine">Altere seus dados e salve as atualizações.</p><div class="feature-form"><div><label for="editFullName">Nome completo</label><input id="editFullName" maxlength="120"></div><div id="editCompanyWrap" class="hidden"><label for="editCompanyName">Nome da empresa</label><input id="editCompanyName" maxlength="150"></div><div><label for="editCity">Cidade</label><input id="editCity" maxlength="100"></div><div><label for="editNeighborhood">Bairro</label><input id="editNeighborhood" maxlength="100"></div><div><label for="editWhatsapp">WhatsApp</label><input id="editWhatsapp" type="tel" maxlength="20"></div><div><label for="editService">Profissão, serviço ou interesse</label><input id="editService" maxlength="150"></div><div class="wide" id="editInstagramWrap"><label for="editInstagram">Instagram (opcional)</label><input id="editInstagram" type="url" placeholder="https://www.instagram.com/seuperfil/"></div></div><div class="feature-actions"><button type="button" id="saveProfileButton">Salvar alterações</button><button type="button" data-member-view="menu">Voltar ao menu</button></div><div id="profileEditMessage" class="feature-message hidden"></div></section><section class="panel hidden" id="mediaPanel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
 <h2>Meu perfil e minhas fotos</h2>
-<p class="fine">A foto de perfil é separada do limite. Você pode manter até <strong>3 imagens de serviços</strong> no perfil e substituir qualquer uma a qualquer momento, sem esperar o mês seguinte. Para trocar uma foto, exclua a antiga e envie a nova; o arquivo excluído também será removido do armazenamento. As imagens aprovadas ficam visíveis ao público.</p>
+<p class="fine"><strong>Foto de perfil + até 3 imagens de serviços, após análise da Wallue Conecta.</strong> Sem telefone, WhatsApp, e-mail ou QR Code na imagem. A foto de perfil é separada do limite das imagens de serviços. Você pode substituir qualquer imagem a qualquer momento; para trocar, exclua a antiga e envie a nova. O arquivo excluído também será removido do armazenamento.</p>
 <div class="feature-message" style="background:#fff7e8;border:1px solid #e4c078;color:#32104f"><strong>Regras obrigatórias para imagens de divulgação</strong><ul><li>Não inclua telefone, WhatsApp, e-mail, QR Code, links ou qualquer dado de contato na imagem.</li><li>Não publique dados pessoais de clientes ou terceiros sem autorização.</li><li>Imagens com informações de contato não serão aceitas para divulgação e poderão ser reprovadas na análise.</li><li>O contato entre clientes e profissionais deve começar pelos recursos da Wallue Conecta. Dados privados não ficam expostos nos cards públicos.</li></ul><span class="fine">A verificação automática de texto em imagens ainda será implantada; até lá, a aplicação desta regra depende de revisão antes da aprovação.</span></div>
 <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="mediaRulesConsent" type="checkbox" style="width:auto;margin-top:4px"><span>Confirmo que esta imagem não contém telefone, WhatsApp, e-mail, QR Code, links ou dados de contato e que tenho autorização para divulgar a imagem.</span></label>
 <p class="fine" id="serviceMediaCount" aria-live="polite">Imagens de serviços: carregando…</p>
@@ -333,7 +336,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
  <div class="feature-cards info-card-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:18px 0">
   <article class="feature-card"><h3>Regras para utilização</h3><p>Conheça as condições de participação, divulgação e conexão.</p><button class="info-card-button" type="button" data-info-open="regras-utilizacao" aria-controls="regras-utilizacao" aria-expanded="false">Consultar regras</button></article>
   <article class="feature-card"><h3>Perguntas e Respostas (FAQ)</h3><p>Respostas sobre cadastro, contatos, créditos e oportunidades.</p><button class="info-card-button" type="button" data-info-open="perguntas-frequentes" aria-controls="perguntas-frequentes" aria-expanded="false">Ver perguntas</button></article>
-  <article class="feature-card"><h3>Segurança e Privacidade</h3><p>Entenda como protegemos os dados dos associados.</p><button class="info-card-button" type="button" data-info-open="seguranca-privacidade" aria-controls="seguranca-privacidade" aria-expanded="false">Ver orientações</button></article>
+  <article class="feature-card"><h3>Termos de Uso</h3><p>Planos, créditos, campanha, fotos e responsabilidades.</p><button class="info-card-button" type="button" data-info-open="termos-uso" aria-controls="termos-uso" aria-expanded="false">Ler os Termos</button></article>
+  <article class="feature-card"><h3>Privacidade</h3><p>Entenda quais dados coletamos e como protegemos você.</p><button class="info-card-button" type="button" data-info-open="seguranca-privacidade" aria-controls="seguranca-privacidade" aria-expanded="false">Ler a Privacidade</button></article>
  </div>
  <div id="regras-utilizacao" class="feature-panel info-panel" style="text-align:left" hidden><h3>Regras para utilização da plataforma</h3><ul>
   <li>Forneça informações verdadeiras e mantenha seu cadastro atualizado.</li><li>Respeite clientes, profissionais, empresas e demais associados.</li>
@@ -343,19 +347,34 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
  </ul><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
  <div id="perguntas-frequentes" class="feature-panel info-panel" style="text-align:left" hidden><h3>Perguntas e Respostas (FAQ)</h3>
   <details><summary>Quem pode se cadastrar?</summary><p>Clientes, profissionais autônomos, proprietários de salão e empresas, conforme as opções de cadastro e planos disponíveis.</p></details>
-  <details><summary>Meu telefone, WhatsApp e e-mail ficam públicos?</summary><p>Não. Dados privados não devem aparecer nos cards públicos nem nas imagens. O compartilhamento segue o fluxo autorizado da plataforma.</p></details>
-  <details><summary>Posso colocar meu WhatsApp ou e-mail nas fotos?</summary><p>Não. Imagens com telefone, WhatsApp, e-mail, QR Code ou links de contato são proibidas e podem ser reprovadas ou removidas.</p></details>
+  <details><summary>Meu WhatsApp fica público ou pode ir nas fotos?</summary><p>Não. Seu WhatsApp não fica público e só aparece para quem desbloquear seu contato com 1 crédito, com a sua autorização. Nas imagens, não coloque telefone, WhatsApp, e-mail ou QR Code.</p></details>
   <details><summary>O que posso publicar no meu perfil?</summary><p>Você pode incluir suas informações profissionais, fotos dos seus trabalhos e a descrição dos serviços que realiza, sempre respeitando as regras de conteúdo, privacidade e autorização de uso de imagem.</p></details>
-  <details><summary>O que o associado profissional autônomo, esteticista ou dono de salão pode fazer ao se associar?</summary><p>Ao se associar, você pode criar e manter seu perfil profissional na Wallue Conecta, apresentar suas informações de atuação, informar os serviços que oferece e publicar fotos dos seus trabalhos. A Wallue Conecta organiza e disponibiliza essas informações na própria plataforma para ampliar a visibilidade dos perfis e facilitar que clientes conheçam os serviços e encontrem profissionais e salões. A divulgação não garante quantidade de contatos, clientes ou contratações.</p></details>
+  <details><summary>O que o profissional ou salão pode fazer ao se associar?</summary><p>Criar o perfil, apresentar serviços e publicar foto de perfil + até 3 imagens de serviços, após análise da Wallue Conecta.</p></details>
   <details><summary>A busca de profissionais e a visualização dos perfis são gratuitas?</summary><p>Sim. A busca e a visualização dos perfis continuam gratuitas para os clientes.</p></details>
-  <details><summary>Os créditos têm validade?</summary><p>Os créditos são pré-pagos e não expiram enquanto não forem utilizados.</p></details>
-  <details><summary>A compra de créditos garante clientes ou contratações?</summary><p>Não. A compra não garante quantidade de clientes, contatos ou contratações.</p></details>
-  <details><summary>Quem pode comprar créditos e como funciona a mensalidade?</summary><p>A compra de créditos está disponível para profissionais e salões associados com assinatura ativa. A assinatura mensal da plataforma é cobrada separadamente e não está incluída nos créditos.</p></details>
-  <details><summary>O crédito garante que vou conseguir um cliente?</summary><p>Não. O crédito permite desbloquear um contato elegível, mas não garante resposta, contratação ou prestação do serviço.</p></details>
+  <details><summary>Os créditos têm validade?</summary><p>Crédito comprado não expira enquanto não for usado. O bônus mensal de 3 indicações não acumula. Na campanha de créditos em dobro, os 20 de bônus valem até o fim do mês seguinte à compra e são usados primeiro.</p></details>
+  <details><summary>Quem pode comprar créditos e como funciona a mensalidade?</summary><p>Profissionais e salões associados. Pagamento avulso, sem débito automático. Cada pagamento libera 30 dias. Para continuar, toque em “Renovar meu acesso”.</p></details>
+  <details><summary>A Wallue Conecta garante contratação ou resultado?</summary><p>A Wallue Conecta aproxima pessoas e oportunidades, mas não garante contratação nem resultado financeiro. Um crédito desbloqueia um contato elegível, sem garantir resposta.</p></details>
   <details><summary>Como funciona a relação depois da conexão?</summary><p>A Wallue Conecta facilita a aproximação. A negociação e a execução do serviço são tratadas diretamente entre as partes.</p></details>
   <button type="button" class="info-close-button" data-info-close>Fechar</button>
  </div>
- <div id="seguranca-privacidade" class="feature-panel info-panel" style="text-align:left" hidden><h3>Segurança e privacidade</h3><p>Não compartilhe senhas ou códigos de acesso. Não publique dados pessoais em imagens. Denuncie conteúdos que exponham informações privadas.</p><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
+ <div id="termos-uso" class="feature-panel info-panel" style="text-align:left" hidden><h3>Termos de Uso — Wallue Conecta</h3><ol>
+  <li>A Wallue Conecta é uma plataforma que aproxima profissionais autônomos, clientes, salões e empresas parceiras. Não somos empregadores nem garantimos contratação, quantidade de contatos ou resultado financeiro.</li>
+  <li>Planos: profissional autônomo, proprietário de salão e empresa parceira, R$ 16,99 por 30 dias; cliente e cliente em busca de oportunidades, R$ 4,99 por 30 dias. Pagamento avulso, sem débito automático; a renovação é manual pelo botão “Renovar meu acesso”.</li>
+  <li>Créditos: profissional e salão recebem 3 indicações de bonificação por mês, sem acúmulo. Carteira pré-paga: 1 crédito por R$ 2,29, 15 por R$ 16,99 e 20 por R$ 25,90. Crédito comprado não expira enquanto não for usado. Um crédito desbloqueia um contato elegível e não garante resposta ou contratação.</li>
+  <li>Campanha de créditos em dobro: Presente de Natal Wallue Conecta, com extensão para janeiro. Na cartela de 20 créditos (R$ 25,90), você ganha mais 20 de bônus e fica com 40 créditos. Os 20 comprados não expiram; os 20 de bônus valem até o fim do mês seguinte à compra e são usados primeiro. No mês em que você aproveitar o dobro, o bônus mensal de 3 indicações não é creditado, porque o dobro já é a bonificação do mês. Quem não comprar a cartela continua recebendo os 3 bônus mensais normalmente. Campanha válida até 31/01/2027, somente na cartela de 20 créditos.</li>
+  <li>Contato: telefone, WhatsApp e e-mail não ficam públicos. O WhatsApp só é liberado para quem desbloquear o contato com 1 crédito, com autorização de quem compartilhou.</li>
+  <li>Fotos: foto de perfil e até 3 imagens de serviços, publicadas após análise da Wallue Conecta. É proibido incluir telefone, WhatsApp, e-mail, QR Code ou links nas imagens, e expor dados de terceiros sem autorização. Conteúdo irregular pode ser reprovado ou removido.</li>
+  <li>O associado é responsável pelas informações do cadastro, pelos serviços oferecidos e pela negociação e execução combinadas diretamente com a outra parte.</li>
+  <li>Campanhas e bonificações têm regras e prazos próprios, divulgados na plataforma. Na campanha de créditos em dobro, no mês do aproveitamento não há o bônus mensal de 3 indicações.</li>
+  <li>Podemos suspender contas que violem estes termos, pratiquem fraude ou exponham dados de terceiros.</li>
+ </ol><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
+ <div id="seguranca-privacidade" class="feature-panel info-panel" style="text-align:left" hidden><h3>Privacidade — Wallue Conecta</h3><ol>
+  <li>Coletamos nome, e-mail, WhatsApp, cidade/bairro, tipo de perfil e informações de atuação para operar a plataforma e viabilizar conexões.</li>
+  <li>Dados de contato só são compartilhados no fluxo de desbloqueio autorizado. Não vendemos dados pessoais.</li>
+  <li>Pagamentos são processados pelo Mercado Pago; não guardamos dados de cartão.</li>
+  <li>E-mails automáticos saem de noreply@wallue.com.br. Suporte: wallueconecta@wallue.com.br e WhatsApp oficial.</li>
+  <li>Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail de suporte.</li>
+ </ol><p>Não compartilhe senhas ou códigos de acesso. Não publique dados pessoais em imagens. Denuncie conteúdos que exponham informações privadas.</p><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
 </section>
 <section class="social-media-strip" id="redes-sociais" aria-label="Canais oficiais de divulgação da Wallue Conecta">
 <h2>Encontre a Wallue Conecta nas mídias sociais</h2>
@@ -383,7 +402,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </section>
 
 </main>
-<footer><strong>WALLUE CONECTA</strong><div>Conexões que transformam.</div><p style="margin:14px auto 0;font-size:14px;line-height:1.6">Entre em contato com a Wallue Conecta:<br><a href="mailto:wallueconecta@wallue.com.br" style="color:inherit;font-weight:700;text-decoration:underline">wallueconecta@wallue.com.br</a></p></footer>
+<footer><strong>WALLUE CONECTA</strong><div>Conexões que transformam.</div><p style="margin:14px auto 0;font-size:14px;line-height:1.6"><a href="#termos-uso" data-info-open="termos-uso" style="color:inherit;font-weight:700;text-decoration:underline">Termos de Uso</a> · <a href="#seguranca-privacidade" data-info-open="seguranca-privacidade" style="color:inherit;font-weight:700;text-decoration:underline">Privacidade</a><br>Entre em contato com a Wallue Conecta:<br><a href="mailto:wallueconecta@wallue.com.br" style="color:inherit;font-weight:700;text-decoration:underline">wallueconecta@wallue.com.br</a></p></footer>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 document.querySelectorAll('#regras-faq [data-info-panel]').forEach(button=>{
@@ -1084,11 +1103,11 @@ async function refreshCreditBalance(){
  rows.filter(row=>Number(row.credits_delta)<0&&row.source_credit_id)
   .forEach(row=>debits.set(row.source_credit_id,(debits.get(row.source_credit_id)||0)+Math.abs(Number(row.credits_delta))));
  let bonus=0,purchased=0;
- rows.filter(row=>Number(row.credits_delta)>0&&['monthly_bonus','purchase_credit'].includes(row.transaction_type))
+ rows.filter(row=>Number(row.credits_delta)>0&&['campaign_bonus','monthly_bonus','purchase_credit'].includes(row.transaction_type))
   .forEach(row=>{
    if(row.expires_at&&new Date(row.expires_at).getTime()<=now)return;
    const available=Math.max(0,Number(row.credits_delta)-Number(debits.get(row.id)||0));
-   if(row.transaction_type==='monthly_bonus')bonus+=available;
+   if(['campaign_bonus','monthly_bonus'].includes(row.transaction_type))bonus+=available;
    else purchased+=available;
   });
  const total=bonus+purchased;
@@ -1228,6 +1247,11 @@ document.getElementById('uploadMediaButton').addEventListener('click',async()=>{
     if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Use JPEG, PNG ou WebP.');
     if(file.size>5*1024*1024)throw new Error('A imagem ultrapassa o limite de 5 MB.');
     const kind=document.getElementById('mediaKind').value;
+    if(kind==='profile'){
+      const {count,error:countError}=await supabase.from('wallue_profile_media').select('id',{count:'exact',head:true}).eq('user_id',user.id).eq('media_kind','profile');
+      if(countError)throw countError;
+      if(count>=1)throw new Error('Você já tem uma foto principal. Exclua a foto atual para enviar outra. As 3 imagens de serviços são separadas.');
+    }
     if(kind==='service'){
       const {count,error:countError}=await supabase.from('wallue_profile_media').select('id',{count:'exact',head:true}).eq('user_id',user.id).eq('media_kind','service');
       if(countError)throw countError;
