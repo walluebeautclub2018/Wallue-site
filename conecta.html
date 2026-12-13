@@ -111,7 +111,22 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 #regras-faq .info-panel details{padding:12px 0;border-bottom:1px solid #eadfcf}
 #regras-faq .info-panel summary{color:var(--purple);font-weight:700;cursor:pointer}
 #regras-faq .info-panel details p{margin:8px 0 0}
-</style></head>
+</style><style id="wallue-gallery">
+.wallue-gallery{margin:8px 0 28px;padding:30px 22px;border:1px solid #eadfcf;border-radius:24px;background:linear-gradient(145deg,#fff,#fffaf5);box-shadow:0 8px 24px #32104f0d;overflow:hidden}
+.wallue-gallery h2{margin:0 0 8px;color:var(--purple);font-family:Georgia,serif;font-size:clamp(26px,4vw,36px);text-align:center}
+.wallue-gallery-intro{max-width:820px;margin:0 auto 20px;color:var(--muted);text-align:center}
+.wallue-gallery-track{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;scrollbar-color:#c99a45 #f1e8f5}
+.wallue-gallery-card{flex:0 0 min(340px,82vw);margin:0;scroll-snap-align:start;border:1px solid #e5d3ae;border-radius:20px;background:#2d0e35;overflow:hidden;box-shadow:0 10px 24px #32104f1c}
+.wallue-gallery-card img{display:block;width:100%;height:min(68vw,460px);object-fit:contain;background:#2d0e35}
+.wallue-gallery-card figcaption{padding:13px 16px;background:#fff;color:var(--purple);font-weight:700;text-align:center}
+.wallue-gallery-hint{margin:2px 0 0;color:var(--muted);font-size:14px;text-align:center}
+.wallue-support{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:26px;align-items:center;margin:34px 0 26px;padding:28px;border:1px solid #e5d3ae;border-radius:24px;background:linear-gradient(135deg,#2d0e35,#4a1b50);color:#fff;overflow:hidden}
+.wallue-support figure{margin:0}.wallue-support img{display:block;width:100%;height:min(70vw,460px);object-fit:contain;border-radius:18px;background:#2d0e35}
+.wallue-support h2{margin:0 0 12px;color:#f6e2a6;font-family:Georgia,serif;font-size:clamp(26px,4vw,36px)}
+.wallue-support p{max-width:620px;margin:10px 0;color:#fff7e8}.wallue-support a{color:#f6e2a6;font-weight:700}
+@media(max-width:700px){.wallue-gallery{padding:26px 14px}.wallue-gallery-card{flex-basis:82vw}.wallue-support{grid-template-columns:1fr;padding:22px 16px;text-align:center}.wallue-support figure{max-width:340px;width:100%;margin:auto}.wallue-support p{margin-left:auto;margin-right:auto}}
+</style>
+</head>
 <body>
 <header><strong>WALLUE CONECTA</strong><span>Conexões que transformam</span></header>
 <main>
@@ -157,6 +172,22 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p><strong>Para empresas:</strong> as indicações são de pessoas que manifestaram interesse em oportunidades de trabalho. Não se confundem com clientes que procuram serviços de beleza ou estética.</p>
 <p><strong>Garantia:</strong> A Wallue Conecta aproxima pessoas e oportunidades, mas não garante contratação nem resultado financeiro.</p>
 </div>
+</section>
+<section class="wallue-gallery" id="areas-talentos" aria-label="Áreas e talentos da Wallue Conecta">
+<h2>Áreas e talentos que se conectam</h2>
+<p class="wallue-gallery-intro">Beleza, estética, limpeza, diaristas, serviços gerais, recepção e empresas: pessoas e oportunidades em um só lugar.</p>
+<div class="wallue-gallery-track" aria-label="Galeria de áreas da Wallue Conecta">
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/talento.webp.b64" alt="Arte Wallue Conecta com a Ana e a frase Seu talento merece ser visto" width="720" height="950" loading="lazy" decoding="async"><figcaption>Seu talento merece ser visto</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/esteticista.webp.b64" alt="Arte Wallue Conecta sobre esteticistas e novos clientes e oportunidades" width="720" height="720" loading="lazy" decoding="async"><figcaption>Beleza e estética</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/diarista.webp.b64" alt="Arte Wallue Conecta sobre diaristas de confiança para cuidar, limpar e organizar o lar" width="580" height="545" loading="lazy" decoding="async"><figcaption>Diaristas e limpeza</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/empresarios.webp.b64" alt="Arte Wallue Conecta para empresários conectarem suas empresas a profissionais, clientes e oportunidades" width="720" height="720" loading="lazy" decoding="async"><figcaption>Empresas e oportunidades</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/beleza-libertacao.webp.b64" alt="Arte Wallue Conecta com a frase Beleza também é libertação" width="640" height="950" loading="lazy" decoding="async"><figcaption>Beleza, saúde e autoestima</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/servicos-gerais.webp.b64" alt="Arte Wallue Conecta sobre profissionais de serviços gerais" width="580" height="514" loading="lazy" decoding="async"><figcaption>Serviços gerais</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/recepcionista.webp.b64" alt="Arte Wallue Conecta sobre recepcionistas e atendimento de excelência" width="580" height="545" loading="lazy" decoding="async"><figcaption>Recepção e atendimento</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/ana-diarista.webp.b64" alt="Ana, da Wallue Conecta, em uniforme de diarista e limpeza" width="640" height="952" loading="lazy" decoding="async"><figcaption>Limpeza com confiança</figcaption></figure>
+<figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/capacidade.webp.b64" alt="Arte Wallue Conecta com a frase Nunca diminua sua capacidade para caber nas expectativas dos outros" width="640" height="966" loading="lazy" decoding="async"><figcaption>Valorize sua capacidade</figcaption></figure>
+</div>
+<p class="wallue-gallery-hint">Deslize para o lado para ver as áreas.</p>
 </section>
 <section class="story" id="historia">
 <h2>Uma plataforma. Diversas redes. Infinitas possibilidades.</h2>
@@ -379,6 +410,10 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
   <li>E-mails automáticos saem de noreply@wallue.com.br. Suporte: wallueconecta@wallue.com.br e WhatsApp oficial.</li>
   <li>Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail de suporte.</li>
  </ol><p>Não compartilhe senhas ou códigos de acesso. Não publique dados pessoais em imagens. Denuncie conteúdos que exponham informações privadas.</p><button type="button" class="info-close-button" data-info-close>Fechar</button></div>
+</section>
+<section class="wallue-support" id="atendimento-wallue" aria-label="Atendimento Wallue Conecta">
+<figure><img data-wallue-b64="/assets-wallue/atendimento.webp.b64" alt="Atendimento Wallue Conecta: suporte, vagas e oportunidades para profissionais, empresas e clientes" width="560" height="1201" loading="lazy" decoding="async"></figure>
+<div><h2>Atendimento Wallue Conecta</h2><p>Suporte para profissionais, empresas e clientes, com orientação sobre cadastro, oportunidades e uso da plataforma.</p><p>Escreva para <a href="mailto:wallueconecta@wallue.com.br">wallueconecta@wallue.com.br</a>.</p></div>
 </section>
 <section class="social-media-strip" id="redes-sociais" aria-label="Canais oficiais de divulgação da Wallue Conecta">
 <h2>Encontre a Wallue Conecta nas mídias sociais</h2>
@@ -1306,5 +1341,10 @@ document.querySelectorAll('#regras-faq [data-info-close]').forEach(button=>butto
 }));
 </script>
 
+<script>
+(()=>{const load=async img=>{if(img.dataset.loaded)return;img.dataset.loaded='1';try{const r=await fetch(img.dataset.wallueB64);if(!r.ok)throw new Error(r.status);const b=(await r.text()).trim();const bin=atob(b);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);img.src=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));}catch(e){img.alt+=' (imagem indisponível no momento)';}};
+const imgs=document.querySelectorAll('img[data-wallue-b64]');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target);}}),{rootMargin:'240px'});imgs.forEach(img=>io.observe(img));}else imgs.forEach(load);})();
+</script>
 </body>
 </html>
