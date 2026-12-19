@@ -331,6 +331,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button type="button" data-member-view="opportunities" id="opportunitiesButton">Oportunidades</button>
 <button type="button" id="memberRenewButton">Renovar meu acesso</button>
 <button type="button" data-member-view="moderation" id="memberModerationButton" class="hidden">Aprovação de fotos <span id="moderationCount"></span></button>
+<button type="button" data-member-view="sales" id="memberSalesButton" class="hidden">Vendas e vendedores</button>
 </nav>
 <section class="feature-panel hidden" id="memberCoursesPanel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Meus cursos</h3><p class="fine">Área do aluno em preparação no preview. Nenhum vídeo ou PDF pago fica público: a liberação depende da compra confirmada e do acesso individual.</p><div class="feature-list"><div class="feature-item"><strong>Captação de clientes para profissionais</strong><p>5 videoaulas + apostila completa de 42 páginas</p><p class="fine">Acesso liberado após a confirmação do pagamento. Videoaulas por 12 meses, sem download. PDF baixável. Certificado somente após concluir todas as aulas.</p><button type="button" disabled aria-disabled="true">Aguardando liberação do acesso</button></div><div class="feature-item"><strong>Diarista profissional</strong><p>5 aulas; PDFs das Aulas 1, 3 e 5 conferidos e Aula 4 corrigida</p><p class="fine">Acesso liberado após a confirmação do pagamento. Videoaulas por 12 meses, sem download. PDF baixável. Certificado somente após concluir todas as aulas.</p><button type="button" disabled aria-disabled="true">Aguardando liberação do acesso</button></div><div class="feature-item"><strong>Cuidador de idosos</strong><p>5 aulas + ampliação do curso completo</p><p class="fine">Acesso liberado após a confirmação do pagamento. Videoaulas por 12 meses, sem download. PDF baixável. Certificado somente após concluir todas as aulas.</p><button type="button" disabled aria-disabled="true">Aguardando liberação do acesso</button></div><div class="feature-item"><strong>Home Care introdutório</strong><p>5 videoaulas + apostila completa de 18 páginas</p><p class="fine">Acesso liberado após a confirmação do pagamento. Videoaulas por 12 meses, sem download. PDF baixável. Certificado somente após concluir todas as aulas.</p><button type="button" disabled aria-disabled="true">Aguardando liberação do acesso</button></div><div class="feature-item"><strong>Serviços gerais</strong><p>5 videoaulas em amostra para aprovação</p><p class="fine">Acesso liberado após a confirmação do pagamento. Videoaulas por 12 meses, sem download. PDF baixável. Certificado somente após concluir todas as aulas.</p><button type="button" disabled aria-disabled="true">Aguardando liberação do acesso</button></div></div></section>
 <section class="feature-panel hidden" id="creditWalletPanel">
@@ -368,6 +369,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button id="searchDirectory" type="button" class="primary">Buscar profissionais</button></div><div id="directoryResults" class="feature-list" style="margin-top:14px"></div><div id="directoryMessage" class="feature-message hidden"></div></div>
 <div id="memberOpportunities" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Mural de oportunidades</h3><p class="fine">Consulte vagas, serviços procurados, serviços oferecidos e parcerias.</p><div id="opportunityComposer" class="hidden"><h4 style="color:var(--purple)">Publicar oportunidade</h4><div class="feature-form"><div><label for="oppTitle">Título</label><input id="oppTitle" maxlength="120" placeholder="Ex.: Motorista para empresa"></div><div><label for="oppType">Tipo</label><select id="oppType"><option value="vaga">Vaga / oportunidade de trabalho</option><option value="servico_procurado">Serviço procurado</option><option value="servico_oferecido">Serviço oferecido</option><option value="parceria">Parceria</option></select></div><div><label for="oppCategory">Categoria</label><input id="oppCategory" maxlength="100" placeholder="Ex.: Serviços gerais"></div><div><label for="oppCity">Cidade</label><input id="oppCity" maxlength="100" placeholder="Cidade"></div><div><label for="oppNeighborhood">Bairro (opcional)</label><input id="oppNeighborhood" maxlength="100" placeholder="Bairro"></div><div class="wide"><label for="oppDescription">Descrição</label><textarea id="oppDescription" maxlength="2000" placeholder="Descreva a atividade, requisitos e condições. Não inclua dados pessoais sensíveis."></textarea></div></div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="oppConsent" type="checkbox" style="width:auto;margin-top:4px"><span>Autorizo a publicação destas informações na Wallue Conecta.</span></label><div class="feature-actions"><button type="button" id="publishOpportunity">Publicar oportunidade</button></div><div id="publishMessage" class="feature-message hidden"></div><hr style="border:0;border-top:1px solid #eadfcf;margin:20px 0"></div><div id="opportunityResults" class="feature-list"></div><div id="opportunityMessage" class="feature-message hidden"></div></div>
 <div id="memberInterests" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Minhas manifestações de interesse</h3><div id="interestResults" class="feature-list"></div></div><div id="photoModerationPanel" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Aprovação de fotos</h3><p class="fine">Confira se a imagem não contém telefone, WhatsApp, e-mail, QR Code, links ou dados de contato. Aprovada, ela aparece no perfil e no mural. Reprovada, continua fora do ar e o profissional deve enviar outra.</p><div id="moderationResults" class="feature-list"></div><div id="moderationMessage" class="feature-message hidden"></div></div>
+<div id="sellerAdminPanel" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Vendas e vendedores</h3><p class="fine">Área administrativa. Cada código identifica quem fez a venda. O código inicial da pessoa vendedora da família é <strong>VEN01</strong>. Ela pode divulgar o link com o código ou pedir para a pessoa digitar VEN01 antes de pagar.</p><div class="feature-item"><h4 style="color:var(--purple);margin-top:0">Criar novo código de vendedor</h4><label for="newSellerName">Nome da pessoa vendedora</label><input id="newSellerName" maxlength="120" placeholder="Ex.: Maria Silva"><label for="newSellerCode">Código curto (opcional)</label><input id="newSellerCode" maxlength="10" placeholder="Ex.: VEN02" style="text-transform:uppercase"><p class="fine">Use de 4 a 10 letras e números, sem espaço. Se deixar vazio, a plataforma gera um código curto.</p><div class="feature-actions"><button type="button" id="createSellerCodeButton" class="primary">Criar código de vendedor</button><button type="button" id="refreshSellerSalesButton">Atualizar vendas</button></div><div id="sellerAdminMessage" class="feature-message hidden" role="status"></div></div><h4 style="color:var(--purple)">Códigos cadastrados</h4><div id="sellerCodesList" class="feature-list"></div><h4 style="color:var(--purple)">Resumo das vendas identificadas</h4><div id="sellerSalesSummary" class="feature-list"></div><h4 style="color:var(--purple)">Vendas recentes</h4><div id="sellerSalesList" class="feature-list"></div></div>
 <div id="memberReceived" class="hidden feature-panel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Interesses recebidos nas minhas publicações</h3><div id="receivedResults" class="feature-list"></div></div>
 </section>
 <section class="feature-hub" id="connectionHub" aria-label="Áreas de conexão Wallue Conecta">
@@ -482,6 +484,57 @@ const SUPABASE_URL='https://jfpjokqdaobgxfplupqr.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ZgS9uChB0Kxc3ssWlbb0lQ_q-G97h9c';
 let wallueRecoveryPending=location.hash.includes('type=recovery');
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);window.wallueSupabase=supabase;
+const normalizeSellerCode=value=>String(value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
+let wallueSellerCode=normalizeSellerCode(new URLSearchParams(location.search).get('vendedor')||new URLSearchParams(location.search).get('seller_code')||new URLSearchParams(location.search).get('codigo_vendedor')||localStorage.getItem('wallue_seller_code')||'');
+if(wallueSellerCode)localStorage.setItem('wallue_seller_code',wallueSellerCode);
+function syncSellerCodeInputs(message=''){
+  document.querySelectorAll('.seller-code-input').forEach(input=>{if(input.value!==wallueSellerCode)input.value=wallueSellerCode;});
+  if(message)document.querySelectorAll('.seller-code-message').forEach(el=>{el.textContent=message;el.classList.remove('hidden');});
+}
+async function validateSellerCode(code){
+  code=normalizeSellerCode(code);
+  if(!code)return null;
+  if(!/^[A-Z0-9]{4,10}$/.test(code))throw new Error('Código de vendedor inválido. Confira as letras e os números.');
+  const {data,error}=await supabase.rpc('wallue_validate_seller_code',{p_code:code});
+  const row=Array.isArray(data)?data[0]:data;
+  if(error||!row?.valid)throw new Error('Código de vendedor não encontrado ou desativado. Confira e tente de novo.');
+  return row.code;
+}
+async function sellerCodeForCheckout(){
+  const typed=[...document.querySelectorAll('.seller-code-input')].map(input=>normalizeSellerCode(input.value)).find(Boolean);
+  const code=typed||wallueSellerCode;
+  if(!code)return null;
+  const valid=await validateSellerCode(code);
+  wallueSellerCode=valid;localStorage.setItem('wallue_seller_code',valid);syncSellerCodeInputs('Código '+valid+' aplicado. Esta venda ficará identificada.');
+  return valid;
+}
+window.wallueSellerCodeForCheckout=sellerCodeForCheckout;
+function mountSellerCodeBoxes(){
+  const makeBox=()=>{
+    const box=document.createElement('div');box.className='seller-code-box feature-item';
+    box.style.cssText='margin:14px 0;border:1px solid #e4c078;background:#fff7e8';
+    box.innerHTML='<label style="font-weight:800;color:var(--purple)">Código do vendedor (se tiver)</label><p class="fine">Se alguém da Wallue Conecta indicou você, digite o código curto dessa pessoa. Ele não muda o preço; serve para identificar a venda.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="seller-code-input" maxlength="10" placeholder="Ex.: VEN01" autocomplete="off" style="text-transform:uppercase;flex:1;min-width:150px"><button type="button" class="seller-code-apply">Aplicar código</button></div><p class="fine seller-code-message hidden" role="status"></p>';
+    const input=box.querySelector('.seller-code-input');input.value=wallueSellerCode;
+    input.addEventListener('input',()=>{wallueSellerCode=normalizeSellerCode(input.value);input.value=wallueSellerCode;syncSellerCodeInputs();});
+    box.querySelector('.seller-code-apply').addEventListener('click',async event=>{
+      const btn=event.currentTarget;btn.disabled=true;
+      try{const valid=await sellerCodeForCheckout();syncSellerCodeInputs(valid?'Código '+valid+' aplicado. Esta venda ficará identificada.':'Nenhum código aplicado.');}
+      catch(e){syncSellerCodeInputs(e.message);}
+      finally{btn.disabled=false;}
+    });
+    return box;
+  };
+  const pre=document.getElementById('preCheckoutPanel');const start=document.getElementById('startCheckoutButton');
+  if(pre&&start&&!pre.querySelector('.seller-code-box'))pre.insertBefore(makeBox(),start);
+  const wallet=document.getElementById('creditWalletPanel');const walletActions=wallet?.querySelector('.feature-actions:not(.member-back)');
+  if(wallet&&walletActions&&!wallet.querySelector('.seller-code-box'))wallet.insertBefore(makeBox(),walletActions);
+  document.querySelectorAll('.course-detail').forEach(detail=>{
+    const actions=detail.querySelector('.course-buy-actions');
+    if(actions&&!detail.querySelector('.seller-code-box'))detail.insertBefore(makeBox(),actions);
+  });
+  if(wallueSellerCode)validateSellerCode(wallueSellerCode).then(valid=>syncSellerCodeInputs('Código '+valid+' aplicado. Esta venda ficará identificada.')).catch(()=>syncSellerCodeInputs('Confira o código do vendedor antes de pagar.'));
+}
+mountSellerCodeBoxes();
 const form=document.getElementById('authForm'), signupFields=document.getElementById('signupFields');
 const submitButton=document.getElementById('submitButton'),message=document.getElementById('message');
 let approvedCheckoutToken='';
@@ -496,7 +549,7 @@ document.getElementById('startCheckoutButton').addEventListener('click',async()=
  if(!selectedPlanCode){showPreCheckoutMessage('Escolha primeiro uma modalidade e um plano.',true);return;}
  const btn=document.getElementById('startCheckoutButton');btn.disabled=true;btn.textContent='Preparando pagamento…';
  try{
-  const {data,error}=await supabase.functions.invoke('create-pending-checkout',{body:{plan_code:selectedPlanCode,email}});
+  let sellerCode=null;try{sellerCode=await sellerCodeForCheckout();}catch(e){showPreCheckoutMessage(e.message,true);btn.disabled=false;btn.textContent='Ir para pagamento seguro';return;} const {data,error}=await supabase.functions.invoke('create-pending-checkout',{body:{plan_code:selectedPlanCode,email,seller_code:sellerCode}});
   if(error)throw error;
   if(!data?.checkout_url)throw new Error(data?.error||'Não foi possível iniciar o pagamento.');
   location.href=data.checkout_url;
@@ -1001,7 +1054,7 @@ async function renderProfilePreview(p){const box=document.getElementById('profil
 document.getElementById('saveProfileButton').addEventListener('click',async()=>{const b=document.getElementById('saveProfileButton'),m=document.getElementById('profileEditMessage');b.disabled=true;try{const full_name=document.getElementById('editFullName').value.trim(),city=document.getElementById('editCity').value.trim(),whatsapp=document.getElementById('editWhatsapp').value.trim(),instagram_url=document.getElementById('editInstagram').value.trim();if(full_name.length<2||city.length<2)throw new Error('Informe nome completo e cidade.');const digits=whatsapp.replace(/\\D/g,'');if(digits.length<10||digits.length>15)throw new Error('Informe um WhatsApp válido com DDD.');if(instagram_url){const u=new URL(instagram_url);if(!['instagram.com','www.instagram.com'].includes(u.hostname.toLowerCase()))throw new Error('Informe um link válido do Instagram.');}const serviceModeApplicable=['professional','salon'].includes(signedInProfile)||(signedInProfile==='client'&&signedInClientIntent==='job_opportunities');const service_mode=document.getElementById('editServiceMode').value||null;if(serviceModeApplicable&&!service_mode)throw new Error('Informe como você atende.');const patch={full_name,city,neighborhood:document.getElementById('editNeighborhood').value.trim()||null,whatsapp,service_interest:document.getElementById('editService').value.trim()||null,service_mode:serviceModeApplicable?service_mode:null,instagram_url:instagram_url||null,updated_at:new Date().toISOString()};if(signedInProfile==='company')patch.company_name=document.getElementById('editCompanyName').value.trim();const {error}=await supabase.from('wallue_profiles').update(patch).eq('user_id',signedInUser.id);if(error)throw error;const {data:p,error:re}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',signedInUser.id).single();if(re)throw re;await renderProfilePreview(p);m.textContent='Perfil atualizado com sucesso.';m.classList.remove('hidden','error');}catch(e){m.textContent=e.message||'Não foi possível salvar.';m.classList.remove('hidden');m.classList.add('error');}finally{b.disabled=false;}});
 
 function showMemberView(view,scroll=true){
-  const panels=['myProfilePanel','profileEditPanel','mediaPanel','memberDirectory','memberOpportunities','memberInterests','memberReceived','creditWalletPanel','photoModerationPanel','memberCoursesPanel'];
+  const panels=['myProfilePanel','profileEditPanel','mediaPanel','memberDirectory','memberOpportunities','memberInterests','memberReceived','creditWalletPanel','photoModerationPanel','memberCoursesPanel','sellerAdminPanel'];
   panels.forEach(id=>document.getElementById(id)?.classList.add('hidden'));
   // Fecha fluxos públicos e de cadastro ao navegar dentro da área autenticada.
   document.getElementById('registrationPanel')?.classList.add('hidden');
@@ -1030,6 +1083,7 @@ function showMemberView(view,scroll=true){
     return;
   }
   if(view==='moderation'){document.getElementById('photoModerationPanel').classList.remove('hidden');loadPhotoModeration();scrollToMemberTarget('photoModerationPanel');return;}
+  if(view==='sales'){document.getElementById('sellerAdminPanel').classList.remove('hidden');loadSellerAdmin();scrollToMemberTarget('sellerAdminPanel');return;}
   if(view==='photos'){const canShowPhotos=['professional','salon'].includes(signedInProfile);document.getElementById('mediaPanel').classList.toggle('hidden',!canShowPhotos);scrollToMemberTarget(canShowPhotos?'mediaPanel':'memberMenu');return;}
   if(view==='area'){
     const role=signedInProfile;
@@ -1050,17 +1104,62 @@ function showMemberView(view,scroll=true){
 }
 
 async function refreshModerationButton(user){
-  const btn=document.getElementById('memberModerationButton');if(!btn)return;
+  const btn=document.getElementById('memberModerationButton');const salesBtn=document.getElementById('memberSalesButton');if(!btn)return;
   try{
     const {data:admin}=await supabase.from('wallue_admins').select('user_id').eq('user_id',user.id).maybeSingle();
-    btn.classList.toggle('hidden',!admin);
+    btn.classList.toggle('hidden',!admin);salesBtn?.classList.toggle('hidden',!admin);
     if(admin){
       const {count}=await supabase.from('wallue_profile_media').select('id',{count:'exact',head:true}).eq('moderation_status','pending');
       document.getElementById('moderationCount').textContent=count?('('+count+' aguardando)'):'';
     }
-  }catch(e){btn.classList.add('hidden');}
+  }catch(e){btn.classList.add('hidden');salesBtn?.classList.add('hidden');}
 }
 async function refreshOpportunityBadge(){const b=document.getElementById('opportunitiesButton');if(!b||!signedInUser)return;const {data}=await supabase.from('opportunity_interests').select('id,interested_user_id');const n=(data||[]).filter(i=>i.interested_user_id!==signedInUser.id).length;b.textContent=n?('Oportunidades ('+n+' interessado'+(n>1?'s':'')+')'):'Oportunidades';}
+
+function sellerAdminMessage(text,isError=false){const el=document.getElementById('sellerAdminMessage');if(!el)return;el.textContent=text;el.classList.remove('hidden');el.classList.toggle('error',isError);}
+function formatSellerMoney(cents){return (Number(cents||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+async function loadSellerAdmin(){
+  const codesBox=document.getElementById('sellerCodesList'),summaryBox=document.getElementById('sellerSalesSummary'),salesBox=document.getElementById('sellerSalesList');
+  if(!codesBox||!summaryBox||!salesBox)return;
+  codesBox.innerHTML='<div class="feature-item">Carregando códigos…</div>';summaryBox.innerHTML='';salesBox.innerHTML='';
+  const [{data:codes,error:codesError},{data:sales,error:salesError}]=await Promise.all([
+    supabase.from('wallue_seller_codes').select('code,seller_name,is_active,created_at').order('created_at',{ascending:true}),
+    supabase.rpc('wallue_admin_seller_sales',{p_limit:200})
+  ]);
+  if(codesError||salesError){sellerAdminMessage('Não foi possível carregar a área de vendas. Confirme se esta conta é administradora.',true);codesBox.innerHTML='';return;}
+  codesBox.innerHTML='';
+  (codes||[]).forEach(item=>{
+    const card=document.createElement('div');card.className='feature-item';
+    const link=location.origin+location.pathname+'?vendedor='+encodeURIComponent(item.code);
+    card.innerHTML='<strong>'+esc(item.code)+' — '+esc(item.seller_name)+'</strong><p class="fine">'+(item.is_active?'Ativo':'Desativado')+' · Link para divulgar: '+esc(link)+'</p>';
+    const actions=document.createElement('div');actions.className='feature-actions';
+    const copy=document.createElement('button');copy.type='button';copy.textContent='Copiar link do vendedor';
+    copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(link);sellerAdminMessage('Link do código '+item.code+' copiado.');}catch(e){sellerAdminMessage(link);}});
+    const toggle=document.createElement('button');toggle.type='button';toggle.textContent=item.is_active?'Desativar código':'Ativar código';
+    toggle.addEventListener('click',async()=>{toggle.disabled=true;const {error}=await supabase.from('wallue_seller_codes').update({is_active:!item.is_active,updated_at:new Date().toISOString()}).eq('code',item.code);if(error)sellerAdminMessage('Não foi possível alterar o código.',true);else loadSellerAdmin();});
+    actions.append(copy,toggle);card.append(actions);codesBox.append(card);
+  });
+  if(!codes?.length)codesBox.innerHTML='<div class="feature-item">Nenhum código cadastrado.</div>';
+  const rows=sales||[];const byCode={};
+  rows.forEach(row=>{const key=row.seller_code;byCode[key]=byCode[key]||{name:row.seller_name,total:0,paid:0,amount:0};byCode[key].total++;if(/approved|paid|authorized|pago|aprovado/i.test(String(row.sale_status||''))){byCode[key].paid++;byCode[key].amount+=Number(row.amount_cents||0);}});
+  summaryBox.innerHTML=Object.entries(byCode).map(([code,v])=>'<div class="feature-item"><strong>'+esc(code)+' — '+esc(v.name)+'</strong><p>'+v.total+' venda(s) identificada(s) · '+v.paid+' paga(s)/aprovada(s) · '+formatSellerMoney(v.amount)+'</p></div>').join('')||'<div class="feature-item">Ainda não há vendas com código de vendedor.</div>';
+  salesBox.innerHTML=rows.map(row=>'<div class="feature-item"><strong>'+esc(row.seller_code)+' · '+esc(row.sale_type)+' · '+formatSellerMoney(row.amount_cents)+'</strong><p>'+esc(row.item_name||'')+'</p><p class="fine">'+esc(row.buyer_email||'E-mail não informado')+' · Status: '+esc(row.sale_status||'pendente')+' · '+new Date(row.created_at).toLocaleString('pt-BR')+'</p></div>').join('')||'<div class="feature-item">Nenhuma venda identificada ainda.</div>';
+}
+document.getElementById('refreshSellerSalesButton')?.addEventListener('click',loadSellerAdmin);
+document.getElementById('createSellerCodeButton')?.addEventListener('click',async event=>{
+  const btn=event.currentTarget;const name=document.getElementById('newSellerName').value.trim();
+  let code=normalizeSellerCode(document.getElementById('newSellerCode').value);
+  if(name.length<2){sellerAdminMessage('Informe o nome da pessoa vendedora.',true);return;}
+  if(code&&!/^[A-Z0-9]{4,10}$/.test(code)){sellerAdminMessage('O código precisa ter de 4 a 10 letras e números.',true);return;}
+  if(!code){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';code='VEN'+chars[Math.floor(Math.random()*chars.length)]+chars[Math.floor(Math.random()*chars.length)];}
+  btn.disabled=true;
+  const {error}=await supabase.from('wallue_seller_codes').insert({code,seller_name:name,is_active:true,created_by:signedInUser?.id||null});
+  btn.disabled=false;
+  if(error){sellerAdminMessage(error.message?.includes('duplicate')?'Esse código já existe. Escolha outro.':'Não foi possível criar o código.',true);return;}
+  document.getElementById('newSellerName').value='';document.getElementById('newSellerCode').value='';
+  sellerAdminMessage('Código '+code+' criado para '+name+'.');
+  loadSellerAdmin();
+});
 async function loadPhotoModeration(){
   const box=document.getElementById('moderationResults');box.innerHTML='Carregando…';
   const {data:items,error}=await supabase.from('wallue_profile_media').select('id,user_id,media_kind,object_path,caption,created_at').eq('moderation_status','pending').order('created_at',{ascending:true}).limit(50);
@@ -1103,7 +1202,7 @@ document.getElementById('memberRenewButton')?.addEventListener('click',async()=>
   if(!confirm('Renovar seu acesso por mais 30 dias com pagamento avulso de '+preco+'? Não há débito automático.'))return;
   b.disabled=true;b.textContent='Preparando pagamento…';
   try{
-    const {data,error}=await supabase.functions.invoke('create-manual-renewal-checkout',{body:{}});
+    const sellerCode=await sellerCodeForCheckout(); const {data,error}=await supabase.functions.invoke('create-manual-renewal-checkout',{body:{seller_code:sellerCode}});
     if(error||!data?.checkout_url)throw new Error(data?.error||'Não foi possível iniciar a renovação. Tente novamente.');
     location.href=data.checkout_url;
   }catch(e){alert(e.message||'Não foi possível iniciar a renovação.');b.disabled=false;b.textContent='Renovar meu acesso';}
@@ -1224,7 +1323,7 @@ async function startCreditCheckout(kind,referralId,button){
  const message=document.getElementById('creditWalletMessage');
  button.disabled=true;const old=button.textContent;button.textContent='Preparando pagamento…';
  try{
-  const {data,error}=await supabase.functions.invoke('create-referral-credit-checkout',{body:{purchase_kind:kind,...(referralId?{referral_event_id:referralId}:{})}});
+  const sellerCode=await sellerCodeForCheckout(); const {data,error}=await supabase.functions.invoke('create-referral-credit-checkout',{body:{purchase_kind:kind,seller_code:sellerCode,...(referralId?{referral_event_id:referralId}:{})}});
   if(error)throw error;
   if(!data?.checkout_url)throw new Error(data?.error||'O Mercado Pago não retornou o link de pagamento.');
   location.assign(data.checkout_url);
@@ -1377,10 +1476,11 @@ const kind=button.dataset.priceKind||'fixo';
 const checkout=async(extra={})=>{
  button.disabled=true;const old=button.textContent;button.textContent='Preparando pagamento seguro…';
  try{
-  const {data,error}=await window.wallueSupabase.functions.invoke('create-course-checkout',{body:{course_code:button.dataset.courseCode,price_kind:kind,...extra}});
+  let sellerCode=null;try{sellerCode=await window.wallueSellerCodeForCheckout();}catch(e){show(e.message);return;} const {data,error}=await window.wallueSupabase.functions.invoke('create-course-checkout',{body:{course_code:button.dataset.courseCode,price_kind:kind,seller_code:sellerCode,...extra}});
   if(error||!data?.checkout_url){
     let detailMsg='';try{detailMsg=(await error?.context?.json())?.error||'';}catch(_){}
     if(detailMsg==='membership_required'||data?.error==='membership_required')show('Este valor é só para associado com associação ativa. Você pode comprar só o curso, sem associação, pelo botão “Não associados”.');
+    else if(detailMsg==='seller_code_invalid'||data?.error==='seller_code_invalid')show('Código de vendedor não encontrado ou desativado. Confira e tente de novo. Nenhum pagamento foi iniciado.');
     else if(detailMsg==='already_has_access'||data?.error==='already_has_access')show('Você já tem acesso a este curso. Entre e abra “Meus cursos”.');
     else show('Não foi possível iniciar a compra agora. Nenhum pagamento foi iniciado. Tente de novo em alguns minutos.');
     return;
