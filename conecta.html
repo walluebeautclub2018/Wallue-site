@@ -1372,11 +1372,19 @@ const initial=cards.find(card=>card.getAttribute('aria-controls')===location.has
 (()=>{document.querySelectorAll('.course-detail details, #perguntas-frequentes details').forEach(item=>{item.addEventListener('toggle',()=>{if(!item.open)return;const box=item.closest('.course-detail, #perguntas-frequentes');box.querySelectorAll('details').forEach(other=>{if(other!==item)other.open=false;});});});})();
 </script>
 <script>
-(()=>{document.querySelectorAll('.course-buy-button').forEach(button=>button.addEventListener('click',()=>{
+(()=>{document.querySelectorAll('.course-buy-button').forEach(button=>button.addEventListener('click',async()=>{
 const detail=button.closest('.course-detail');const message=detail?detail.querySelector('.course-buy-message'):null;
-window.WALLUE_CURSO_SELECIONADO={codigo:button.dataset.courseCode,titulo:button.dataset.courseTitle,valor:button.dataset.priceLabel};
-try{sessionStorage.setItem('wallue_curso_selecionado',JSON.stringify(window.WALLUE_CURSO_SELECIONADO));}catch(e){}
-if(message){message.hidden=false;message.textContent='Você escolheu '+button.dataset.courseTitle+' ('+button.dataset.priceLabel+'). Botão de compra preparado para o teste controlado: a cobrança do curso ainda não foi liberada, porque falta ligar o checkout do curso, a confirmação do pagamento e a liberação na área do aluno. Nenhum pagamento foi iniciado.';message.scrollIntoView({behavior:'smooth',block:'nearest'});}
+const show=(t)=>{if(message){message.hidden=false;message.textContent=t;message.scrollIntoView({behavior:'smooth',block:'nearest'});}};
+try{
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session){show('Entre na sua conta para comprar o curso. Se ainda não tem conta, crie a sua primeiro e depois volte aqui.');return;}
+ button.disabled=true;const old=button.textContent;button.textContent='Preparando pagamento seguro…';
+ const {data,error}=await supabase.functions.invoke('create-course-checkout',{body:{course_code:button.dataset.courseCode}});
+ button.disabled=false;button.textContent=old;
+ if(error||!data?.checkout_url){show('Não foi possível iniciar a compra agora. Nenhum pagamento foi iniciado. Tente de novo em alguns minutos.');return;}
+ show('Redirecionando para o pagamento seguro do Mercado Pago…');
+ window.location.href=data.checkout_url;
+}catch(e){button.disabled=false;show('Não foi possível iniciar a compra agora. Nenhum pagamento foi iniciado.');}
 }));})();
 </script>
 </body>
