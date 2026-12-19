@@ -487,17 +487,22 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);window.wallue
 const normalizeSellerCode=value=>String(value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
 let wallueSellerCode=normalizeSellerCode(new URLSearchParams(location.search).get('vendedor')||new URLSearchParams(location.search).get('seller_code')||new URLSearchParams(location.search).get('codigo_vendedor')||localStorage.getItem('wallue_seller_code')||'');
 if(wallueSellerCode)localStorage.setItem('wallue_seller_code',wallueSellerCode);
+function sellerBonusMessage(context){
+  if(context==='course')return 'Parabéns 🎉, você ganhou um checklist bônus de indicação do seu curso. Ele será liberado após a confirmação do pagamento.';
+  if(context==='association')return 'Parabéns 🎉, você ganhou 1 crédito extra para indicação do seu trabalho. Ele será liberado após a confirmação do pagamento.';
+  return 'Parabéns 🎉, seu cupom de indicação foi aplicado.';
+}
 function syncSellerCodeInputs(message=''){
   document.querySelectorAll('.seller-code-input').forEach(input=>{if(input.value!==wallueSellerCode)input.value=wallueSellerCode;});
-  if(message)document.querySelectorAll('.seller-code-message').forEach(el=>{el.textContent=message;el.classList.remove('hidden');});
+  if(message)document.querySelectorAll('.seller-code-message').forEach(el=>{el.textContent=message==='__BONUS__'?sellerBonusMessage(el.dataset.sellerContext):message;el.classList.remove('hidden');});
 }
 async function validateSellerCode(code){
   code=normalizeSellerCode(code);
   if(!code)return null;
-  if(!/^[A-Z0-9]{4,10}$/.test(code))throw new Error('Código de vendedor inválido. Confira as letras e os números.');
+  if(!/^[A-Z0-9]{4,10}$/.test(code))throw new Error('Cupom de indicação inválido. Confira as letras e os números.');
   const {data,error}=await supabase.rpc('wallue_validate_seller_code',{p_code:code});
   const row=Array.isArray(data)?data[0]:data;
-  if(error||!row?.valid)throw new Error('Código de vendedor não encontrado ou desativado. Confira e tente de novo.');
+  if(error||!row?.valid)throw new Error('Cupom de indicação não encontrado ou desativado. Confira e tente de novo.');
   return row.code;
 }
 async function sellerCodeForCheckout(){
@@ -505,34 +510,34 @@ async function sellerCodeForCheckout(){
   const code=typed||wallueSellerCode;
   if(!code)return null;
   const valid=await validateSellerCode(code);
-  wallueSellerCode=valid;localStorage.setItem('wallue_seller_code',valid);syncSellerCodeInputs('Código '+valid+' aplicado. Esta venda ficará identificada.');
+  wallueSellerCode=valid;localStorage.setItem('wallue_seller_code',valid);syncSellerCodeInputs('__BONUS__');
   return valid;
 }
 window.wallueSellerCodeForCheckout=sellerCodeForCheckout;
 function mountSellerCodeBoxes(){
-  const makeBox=()=>{
+  const makeBox=(context='association')=>{
     const box=document.createElement('div');box.className='seller-code-box feature-item';
     box.style.cssText='margin:14px 0;border:1px solid #e4c078;background:#fff7e8';
-    box.innerHTML='<label style="font-weight:800;color:var(--purple)">Código do vendedor (se tiver)</label><p class="fine">Se alguém da Wallue Conecta indicou você, digite o código curto dessa pessoa. Ele não muda o preço; identifica a venda e libera bônus: 1 crédito extra na associação ou checklist bônus na compra de curso.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="seller-code-input" maxlength="10" placeholder="Ex.: VEN01" autocomplete="off" style="text-transform:uppercase;flex:1;min-width:150px"><button type="button" class="seller-code-apply">Aplicar código</button></div><p class="fine seller-code-message hidden" role="status"></p>';
+    box.innerHTML='<label style="font-weight:800;color:var(--purple)">Cupom de indicação</label><p class="fine">Se você tiver um cupom Wallue Conecta, digite o código e ganhe o bônus correspondente à oferta.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="seller-code-input" maxlength="10" placeholder="Ex.: VEN01" autocomplete="off" style="text-transform:uppercase;flex:1;min-width:150px"><button type="button" class="seller-code-apply">Aplicar código</button></div><p class="fine seller-code-message hidden" data-seller-context="'+context+'" role="status"></p>';
     const input=box.querySelector('.seller-code-input');input.value=wallueSellerCode;
     input.addEventListener('input',()=>{wallueSellerCode=normalizeSellerCode(input.value);input.value=wallueSellerCode;syncSellerCodeInputs();});
     box.querySelector('.seller-code-apply').addEventListener('click',async event=>{
       const btn=event.currentTarget;btn.disabled=true;
-      try{const valid=await sellerCodeForCheckout();syncSellerCodeInputs(valid?'Código '+valid+' aplicado. Esta venda ficará identificada.':'Nenhum código aplicado.');}
+      try{const valid=await sellerCodeForCheckout();syncSellerCodeInputs(valid?'__BONUS__':'Nenhum cupom aplicado.');}
       catch(e){syncSellerCodeInputs(e.message);}
       finally{btn.disabled=false;}
     });
     return box;
   };
   const pre=document.getElementById('preCheckoutPanel');const start=document.getElementById('startCheckoutButton');
-  if(pre&&start&&!pre.querySelector('.seller-code-box'))pre.insertBefore(makeBox(),start);
+  if(pre&&start&&!pre.querySelector('.seller-code-box'))pre.insertBefore(makeBox('association'),start);
   const wallet=document.getElementById('creditWalletPanel');const walletActions=wallet?.querySelector('.feature-actions:not(.member-back)');
-  if(wallet&&walletActions&&!wallet.querySelector('.seller-code-box'))wallet.insertBefore(makeBox(),walletActions);
+  if(wallet&&walletActions&&!wallet.querySelector('.seller-code-box'))wallet.insertBefore(makeBox('wallet'),walletActions);
   document.querySelectorAll('.course-detail').forEach(detail=>{
     const actions=detail.querySelector('.course-buy-actions');
-    if(actions&&!detail.querySelector('.seller-code-box'))detail.insertBefore(makeBox(),actions);
+    if(actions&&!detail.querySelector('.seller-code-box'))detail.insertBefore(makeBox('course'),actions);
   });
-  if(wallueSellerCode)validateSellerCode(wallueSellerCode).then(valid=>syncSellerCodeInputs('Código '+valid+' aplicado. Esta venda ficará identificada.')).catch(()=>syncSellerCodeInputs('Confira o código do vendedor antes de pagar.'));
+  if(wallueSellerCode)validateSellerCode(wallueSellerCode).then(()=>syncSellerCodeInputs('__BONUS__')).catch(()=>syncSellerCodeInputs('Confira o cupom de indicação antes de pagar.'));
 }
 mountSellerCodeBoxes();
 const form=document.getElementById('authForm'), signupFields=document.getElementById('signupFields');
@@ -1486,7 +1491,7 @@ const checkout=async(extra={})=>{
   if(error||!data?.checkout_url){
     let detailMsg='';try{detailMsg=(await error?.context?.json())?.error||'';}catch(_){}
     if(detailMsg==='membership_required'||data?.error==='membership_required')show('Este valor é só para associado com associação ativa. Você pode comprar só o curso, sem associação, pelo botão “Não associados”.');
-    else if(detailMsg==='seller_code_invalid'||data?.error==='seller_code_invalid')show('Código de vendedor não encontrado ou desativado. Confira e tente de novo. Nenhum pagamento foi iniciado.');
+    else if(detailMsg==='seller_code_invalid'||data?.error==='seller_code_invalid')show('Cupom de indicação não encontrado ou desativado. Confira e tente de novo. Nenhum pagamento foi iniciado.');
     else if(detailMsg==='already_has_access'||data?.error==='already_has_access')show('Você já tem acesso a este curso. Entre e abra “Meus cursos”.');
     else show('Não foi possível iniciar a compra agora. Nenhum pagamento foi iniciado. Tente de novo em alguns minutos.');
     return;
