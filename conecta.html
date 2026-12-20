@@ -213,6 +213,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .kit-builder input{width:24px;height:24px;flex:0 0 auto;accent-color:#4a1b50}
 .kit-monte-summary{margin:14px auto 0;padding:14px 16px;border:1px solid #c99a45;border-radius:14px;background:#fff7e8;color:#32104f;line-height:1.55;font-weight:800}
 .kit-video-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:#2d0e35cc}.kit-video-modal[hidden]{display:none!important}.kit-video-box{max-width:560px;width:100%;max-height:90vh;overflow:auto;background:#fff9f1;color:#2d0e35;border:2px solid #c99a45;border-radius:22px;padding:26px;box-shadow:0 20px 50px #0008}.kit-video-box h3{margin:0 0 12px;font-family:Georgia,serif;font-size:28px}.kit-video-box p{line-height:1.55}.kit-video-close{width:100%;margin-top:14px;padding:14px;border:0;border-radius:28px;background:linear-gradient(135deg,#4a1b50,#2d0e35);color:#fff;font-weight:900;cursor:pointer}
+.kit-mimos{max-width:980px;margin:24px auto 4px;padding:22px;border:2px solid #c99a45;border-radius:22px;background:linear-gradient(160deg,#fff9f1,#f2f7e8);color:#2d0e35;text-align:center}.kit-mimos h3{margin:0 0 8px;color:#4a1b50;font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px)}.kit-mimos>p{margin:8px auto;max-width:800px;line-height:1.55;color:#5b435f}.kit-mimos-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:18px auto}.kit-mimo-card{min-height:190px;padding:22px;border-radius:20px;color:#fff;text-align:left;box-shadow:0 10px 24px #2d0e3522}.kit-mimo-card.sun{background:linear-gradient(160deg,#7fb069,#2d6a4f 58%,#1b4332)}.kit-mimo-card.flower{background:linear-gradient(160deg,#f6e2a6,#e5989b 55%,#6d597a)}.kit-mimo-card small{display:block;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.kit-mimo-card strong{display:block;margin:16px 0 10px;font-family:Georgia,serif;font-size:clamp(22px,3vw,30px);line-height:1.25}.kit-mimo-card span{font-weight:800}.kit-mimos-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;text-align:left}.kit-mimos-price{padding:16px;border:1.5px solid #d9c7a3;border-radius:16px;background:#fff;line-height:1.5}.kit-mimos-price strong{color:#4a1b50}.kit-mimos button{border:0;border-radius:26px;padding:14px 24px;background:linear-gradient(135deg,#4a1b50,#2d0e35);color:#fff;font:800 15px Arial,sans-serif;cursor:pointer}@media(max-width:700px){.kit-mimos{padding:20px 12px}.kit-mimos-cards,.kit-mimos-prices{grid-template-columns:1fr}}
 @media(max-width:700px){.kit-section{padding:28px 10px}.kit-steps,.kit-prices,.kit-form,.kit-actions,.kit-tiers,.kit-builder{grid-template-columns:1fr}.kit-monte{padding:20px 12px}.kit-generator{padding:22px 10px}.kit-models{grid-template-columns:1fr 1fr}.kit-preview{width:calc(100% + 20px);max-width:none;margin:20px -10px 0;border-radius:14px}}
 </style>
 </head>
@@ -321,6 +322,22 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <label for="kitMonteNovidades"><input type="checkbox" id="kitMonteNovidades"><span>Modelos novos e novidades<br>Benefício Premium para voltar todo mês.</span></label>
 </div>
 <p class="kit-monte-summary" id="kitMonteResumo" role="status">Você montou: Kit Essencial. Associados pagam menos; não associados ficam no Essencial por R$ 25,99/mês. Nesta prévia, é demonstrativo e nenhum pagamento é cobrado.</p>
+</div>
+<div class="kit-mimos" aria-label="Kit Mimos Automáticos do Agenda Cheia">
+<h3>Kit Mimos Automáticos do Agenda Cheia</h3>
+<p><strong>Um carinho de manhã, todos os dias.</strong> Card pequeno com natureza e frase diária para a cliente começar o dia lembrando de você.</p>
+<div class="kit-mimos-cards" aria-label="Duas opções de card do dia">
+<div class="kit-mimo-card sun"><small>Opção 1 · Natureza</small><strong>Você é linda simplesmente porque assim o Criador te fez.</strong><span>Com carinho, [sua credencial]</span></div>
+<div class="kit-mimo-card flower"><small>Opção 2 · Natureza</small><strong>Que seu dia floresça com paz, beleza e motivos para sorrir.</strong><span>Com carinho, [sua credencial]</span></div>
+</div>
+<p>Todo dia, <strong>duas opções de card</strong> para escolher: frase pronta da Wallue Conecta com a sua credencial ou frase digitada por você.</p>
+<div class="kit-mimos-prices">
+<div class="kit-mimos-price"><strong>Associados Kit Essencial</strong><br>+R$ 4,99/mês<br>30 mimos/mês</div>
+<div class="kit-mimos-price"><strong>Associados Kit Premium</strong><br>+R$ 2,99/mês<br>30 mimos/mês</div>
+<div class="kit-mimos-price"><strong>Não associados</strong><br>R$ 9,99/mês<br>30 mimos/mês, só baixar e enviar manualmente</div>
+</div>
+<p><strong>Sem spam:</strong> disparo automático só para quem aceitou receber, com opção de cancelar, e somente por caminho permitido e testado. Nesta prévia é demonstrativo: sem disparo real, sem cobrança e sem controle no servidor ainda.</p>
+<button type="button" data-kit-plan="Kit Mimos Automáticos do Agenda Cheia — associados Essencial +R$ 4,99/mês, associados Premium +R$ 2,99/mês, não associados R$ 9,99/mês manual; 30 mimos/mês">Quero os Mimos Automáticos</button>
 </div>
 <div class="kit-prices" aria-label="Valores do Kit Agenda Cheia Automática no Celular">
 <div class="kit-price featured"><h3>Bônus de entrada para associados</h3><p class="kit-value">48 horas</p><p><strong>5 divulgações</strong> para você testar e decidir se gostou.</p><button type="button" data-kit-plan="Bônus de entrada para associados — 48 horas com 5 divulgações">Quero minha divulgação automática</button></div>
