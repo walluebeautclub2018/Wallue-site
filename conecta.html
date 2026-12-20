@@ -263,7 +263,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p><strong>2. Se você autorizar,</strong> o card baixado/compartilhado sai completo com as referências preenchidas, para divulgar na sua rede. Se não autorizar, ele sai só com nome, foto, serviço, dia/hora e bairro ou cidade.</p>
 <p><strong>3. Não associados</strong> podem comprar o Kit e usar o card completo na própria rede, mas não são encontrados na busca da plataforma e não têm o botão de contato direto interno.</p>
 <p><strong>4. Associados ativos</strong> têm a vantagem completa: podem ser encontrados por clientes novos dentro da Wallue Conecta, têm botão de contato direto interno, oportunidades e cotas melhores do Kit.</p>
-<p><strong>5. Confira antes de baixar ou enviar.</strong> Depois de enviado, quem receber pode encaminhar ou tirar print. A imagem baixada é uma foto pronta para postar e enviar — o “Quero agendar” desenhado nela não é clicável. O botão de contato direto interno é outro recurso, reservado ao associado ativo; nesta prévia ele ainda não está ativo.</p>
+<p><strong>5. Confira antes de baixar ou enviar.</strong> Depois de enviado, quem receber pode encaminhar ou tirar print. O botão de contato direto dentro da Wallue Conecta é só para associado ativo; nesta prévia ele ainda não está ativo.</p>
 <p><strong>6. Como conta a cota:</strong> cada card final baixado ou compartilhado conta 1 divulgação do mês. Para não associados, são 30 cards prontos por mês. Só olhar a prévia e editar antes de baixar não conta. Nesta prévia, a contagem é demonstrativa; o controle no servidor entra com a venda/liberação.</p>
 </div>
 <p class="kit-note">Pagamento avulso, sem débito automático e com renovação manual. A liberação acontece após a confirmação do pagamento. Confira suas referências antes de baixar ou enviar: depois de enviado, o card pode ser encaminhado ou printado.</p>
@@ -1819,12 +1819,9 @@ function kitDesenhar(){
   ctx.fillStyle='#FFF9F1'; ctx.font=(temCred?'46':'52')+'px system-ui, sans-serif';
   var linha=detalhe || (temCred ? ('com '+(nomes.nome||'minha profissional')+(b?' · '+b:'')) : b);
   if(linha) y=kitWrap(ctx,linha,540,y+(temCred?62:74),920,temCred?56:64); else y=y+10;
-  ctx.fillStyle='#C99A45';
-  ctx.beginPath();
-  if(ctx.roundRect) ctx.roundRect(290,y+(temCred?34:46),500,92,46); else ctx.rect(290,y+(temCred?34:46),500,92);
-  ctx.fill();
-  ctx.fillStyle='#2D0E35'; ctx.font='900 48px system-ui, sans-serif';
-  ctx.fillText('Quero agendar',540,y+(temCred?96:108));
+  var chamada=nomes.refs.whatsapp ? 'Chame no WhatsApp' : (nomes.refs.instagram ? 'Chame no Instagram' : (kitModelo==='antes' ? 'Quer o seu assim também?' : (kitModelo==='depoimento' ? 'Quer viver essa experiência?' : (kitModelo==='cuidado' ? 'Cuide do seu retorno' : (kitModelo==='novo' ? 'Venha conhecer' : 'Garanta seu horário')))));
+  ctx.fillStyle='#F6E2A6'; ctx.font='900 46px system-ui, sans-serif';
+  ctx.fillText(chamada,540,y+(temCred?92:104));
   if(temCred){
     var credLinhas=[];
     if(nomes.refs.instagram) credLinhas.push('Instagram: '+nomes.refs.instagram);
