@@ -247,7 +247,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="kit-steps">
 <div class="kit-step"><strong>1. Preencha suas referências</strong>Nome, empresa ou salão, Instagram, WhatsApp, serviço, dia, hora e bairro ou cidade. Elas ficam ocultas na plataforma.</div>
 <div class="kit-step"><strong>2. Coloque a foto</strong>A foto do seu trabalho, direto do seu celular.</div>
-<div class="kit-step"><strong>3. Baixe ou leve direto</strong>Sem o adicional, baixe e poste manualmente. Associado com Instagram direto compartilha em segundos e confirma a postagem no próprio Instagram.</div>
+<div class="kit-step"><strong>3. Baixe ou leve direto</strong>Sem o adicional, baixe e poste manualmente. Com Instagram direto, o card é salvo, a legenda é copiada e o aplicativo do Instagram abre para você escolher a imagem salva e confirmar a postagem.</div>
 </div>
 <p class="kit-merchan"><strong>Modelos prontos criados pela Wallue Conecta:</strong> Antes e depois, Horário vago, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa. <strong>Chamar cliente de volta:</strong> card carinhoso pronto para postar ou enviar.</p>
 <p class="kit-merchan"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. <strong>Botão de contato direto dentro da Wallue Conecta é benefício somente de associados ativos</strong>, que também podem ser encontrados por clientes novos na plataforma, receber oportunidades e usar cotas melhores do Kit. Quem ainda não é associado pode comprar o Kit e divulgar o card completo na própria rede, sem aparecer na busca da plataforma e sem o botão direto interno. Nesta prévia o botão interno ainda não está ativo; ele entra como benefício do associado ativo.</p>
@@ -266,13 +266,13 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p><strong>4. Associados ativos</strong> têm a vantagem completa: podem ser encontrados por clientes novos dentro da Wallue Conecta, têm botão de contato direto interno, oportunidades e cotas melhores do Kit.</p>
 <p><strong>5. Confira antes de baixar ou enviar.</strong> Depois de enviado, quem receber pode encaminhar ou tirar print. O botão de contato direto dentro da Wallue Conecta é só para associado ativo; nesta prévia ele ainda não está ativo.</p>
 <p><strong>6. Como conta a cota:</strong> cada card final baixado ou compartilhado conta 1 divulgação do mês. Para não associados, são 30 cards prontos por mês. Só olhar a prévia e editar antes de baixar não conta. Nesta prévia, a contagem é demonstrativa; o controle no servidor entra com a venda/liberação.</p>
-<p><strong>7. Instagram direto:</strong> associado ativo com Kit pode adicionar por +R$ 5,99/mês, ganhar +5 cards bônus naquele mês e compartilhar a divulgação pronta em segundos, confirmando a postagem no próprio Instagram. Não associado não compra esse adicional. Sem ele, baixe a imagem e poste manualmente. Não pedimos senha do Instagram.</p>
+<p><strong>7. Instagram direto:</strong> associado ativo com Kit pode adicionar por +R$ 5,99/mês e ganhar +5 cards bônus naquele mês. O botão salva o card, copia a legenda e abre o aplicativo do Instagram; lá, você toca em +, escolhe a imagem salva, cola a legenda e confirma a postagem. Não associado não compra esse adicional. Sem ele, baixe a imagem e poste manualmente. Não pedimos senha do Instagram.</p>
 </div>
 <p class="kit-note">Pagamento avulso, sem débito automático e com renovação manual. A liberação acontece após a confirmação do pagamento. Confira suas referências antes de baixar ou enviar: depois de enviado, o card pode ser encaminhado ou printado.</p>
 <p class="kit-message" id="kitPlanMessage" hidden role="status"></p>
 <div class="kit-generator" id="kit-generator">
 <h3>Teste agora como fica a sua divulgação</h3>
-<p class="kit-gen-intro">Escolha o modelo, preencha suas referências privadas, coloque a foto e baixe a imagem pronta. Associado com Instagram direto também leva para o Instagram em segundos. Referências ocultas na plataforma; nesta prévia, foto e referências ficam só no seu aparelho/navegador.</p>
+<p class="kit-gen-intro">Escolha o modelo, preencha suas referências privadas, coloque a foto e baixe a imagem pronta. Com Instagram direto, o card é salvo, a legenda é copiada e o aplicativo do Instagram abre. Referências ocultas na plataforma; nesta prévia, foto e referências ficam só no seu aparelho/navegador.</p>
 <div class="kit-models" id="kitModels" role="group" aria-label="Escolha o modelo da divulgação">
 <button type="button" data-kit-model="antes">Antes e depois</button>
 <button type="button" data-kit-model="vago" class="on">Horário vago</button>
@@ -1891,7 +1891,7 @@ function kitAtualizarInstagramDireto(){
   btn.textContent=liberado?'2) Levar para o Instagram':'2) Levar para o Instagram 🔒';
   if(box) box.classList.remove('attention');
   if(testar) testar.hidden=liberado;
-  st.textContent=liberado?'Pronto: agora toque em “2) Levar para o Instagram”. Vai abrir o compartilhamento do celular; escolha Instagram, feed ou story, e confirme a postagem lá.':'Na prévia, marque aqui para testar como associado que pagou o adicional. No produto real, quem pagou toca direto no botão, sem caixinha.';
+  st.textContent=liberado?'Pronto: agora toque em “2) Levar para o Instagram”. O card será salvo, a legenda copiada e o aplicativo do Instagram vai abrir. Lá, toque em +, escolha a imagem salva e cole a legenda.':'Na prévia, marque aqui para testar como associado que pagou o adicional. No produto real, quem pagou toca direto no botão, sem caixinha.';
 }
 function kitCopiarLegendaSilencioso(){
   var t=kitLegenda();
@@ -1920,37 +1920,26 @@ function kitBaixarImagem(){
   a.download='minha-divulgacao.png';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
-function kitFallbackInstagram(){
-  kitBaixarImagem();
-  kitAtualizarInstagramLink(true);
-  kitCopiarLegendaSilencioso().then(function(copiada){
-    kitMsg('Imagem salva'+(copiada?' e legenda copiada':'')+'. Abra o Instagram pelo botão abaixo, toque em +, escolha a imagem salva e '+(copiada?'cole a legenda.':'copie a legenda aqui e cole lá.'));
-    var link=document.getElementById('kitAbrirInstagram');
-    if(link && link.scrollIntoView) link.scrollIntoView({behavior:'smooth',block:'center'});
-  });
+function kitAbrirAppInstagram(){
+  var fallback='https://www.instagram.com/';
+  var intent='intent://camera#Intent;scheme=instagram;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent(fallback)+';end';
+  var ua=navigator.userAgent||'';
+  window.location.href=/Android/i.test(ua) ? intent : 'instagram://camera';
 }
-function kitCompartilharArquivo(paraInstagram){
-  var cv=document.getElementById('kitCanvas');
-  function fallback(){
-    if(paraInstagram) kitFallbackInstagram();
-    else { kitBaixarImagem(); kitMsg('Imagem salva. Se não baixar, toque e segure a imagem da prévia para salvar.'); }
+function kitLevarInstagramDireto(){
+  kitDesenhar();
+  kitAtualizarInstagramLink(true);
+  var copia=kitCopiarLegendaSilencioso();
+  kitBaixarImagem();
+  kitMsg('Card salvo e legenda copiada. Abrindo o Instagram: toque em +, escolha a imagem salva e cole a legenda.');
+  var abriu=false;
+  function abrir(){
+    if(abriu) return;
+    abriu=true;
+    setTimeout(kitAbrirAppInstagram,650);
   }
-  if(!cv.toBlob || !navigator.share){ fallback(); return; }
-  cv.toBlob(function(blob){
-    if(!blob){ fallback(); return; }
-    var file;
-    try{ file=new File([blob],'minha-divulgacao.png',{type:'image/png'}); }catch(e){ fallback(); return; }
-    var dados={files:[file],text:kitLegenda(),title:'Minha divulgação'};
-    if(navigator.canShare && !navigator.canShare(dados)){ fallback(); return; }
-    kitCopiarLegendaSilencioso();
-    kitMsg('Compartilhamento aberto: escolha Instagram, feed ou story, e confirme a postagem lá.');
-    navigator.share(dados).then(function(){
-      kitMsg('Compartilhamento concluído. Confira no Instagram se a postagem foi confirmada.');
-    }).catch(function(e){
-      if(e && e.name==='AbortError') kitMsg('Compartilhamento cancelado. Sua divulgação continua pronta aqui; toque de novo quando quiser.');
-      else fallback();
-    });
-  },'image/png');
+  if(copia && copia.then) copia.then(abrir).catch(abrir); else abrir();
+  setTimeout(abrir,900);
 }
 document.getElementById('kitInstagramDiretoTeste').addEventListener('change',function(){
   kitAtualizarInstagramDireto();
@@ -1972,7 +1961,7 @@ document.getElementById('kitLevarInstagram').addEventListener('click',function()
     if(check && check.focus) setTimeout(function(){check.focus({preventScroll:true});},350);
     return;
   }
-  kitCompartilharArquivo(true);
+  kitLevarInstagramDireto();
 });
 kitAtualizarInstagramDireto();
 kitDesenhar();
