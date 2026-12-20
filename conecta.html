@@ -249,7 +249,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="kit-step"><strong>2. Coloque a foto</strong>A foto do seu trabalho, direto do seu celular.</div>
 <div class="kit-step"><strong>3. Leve para o Instagram</strong>Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos. Com a sua autorização, o card sai completo para divulgar na sua rede, com legenda sugerida para copiar; você confirma a postagem no Instagram.</div>
 </div>
-<p class="kit-merchan"><strong>Os modelos já vêm prontos, criados pela Wallue Conecta:</strong> Antes e depois, Horário vago, Chamar cliente de volta, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa. Você só preenche suas referências privadas, coloca a foto do seu trabalho e a divulgação sai pronta — a ideia e o modelo são nossos, o conteúdo é do seu trabalho.</p>
+<p class="kit-merchan"><strong>Modelos prontos criados pela Wallue Conecta:</strong> Antes e depois, Horário vago, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa. <strong>Chamar cliente de volta:</strong> card carinhoso pronto para postar ou enviar.</p>
 <p class="kit-merchan"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. <strong>Botão de contato direto dentro da Wallue Conecta é benefício somente de associados ativos</strong>, que também podem ser encontrados por clientes novos na plataforma, receber oportunidades e usar cotas melhores do Kit. Quem ainda não é associado pode comprar o Kit e divulgar o card completo na própria rede, sem aparecer na busca da plataforma e sem o botão direto interno. Nesta prévia o botão interno ainda não está ativo; ele entra como benefício do associado ativo.</p>
 <div class="kit-prices" aria-label="Valores do Kit Agenda Cheia no Celular">
 <div class="kit-price featured"><h3>Bônus de entrada para associados</h3><p class="kit-value">48 horas</p><p><strong>5 divulgações</strong> para você testar e decidir se gostou.</p><button type="button" data-kit-plan="Bônus de entrada para associados — 48 horas com 5 divulgações">Quero minha divulgação automática</button></div>
@@ -270,7 +270,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p class="kit-message" id="kitPlanMessage" hidden role="status"></p>
 <div class="kit-generator" id="kit-generator">
 <h3>Teste agora como fica a sua divulgação</h3>
-<p class="kit-gen-intro">Escolha entre os modelos prontos — Antes e depois, Horário vago, Chamar cliente de volta, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa — preencha suas referências privadas, coloque a foto do seu trabalho e leve para o seu Instagram em segundos ou baixe a imagem pronta. Suas referências ficam ocultas na plataforma. Elas aparecem somente no card que você baixar, imprimir ou enviar. Nesta prévia, foto e referências ficam só no seu aparelho/navegador e não são gravadas em servidor ou banco.</p>
+<p class="kit-gen-intro">Escolha o modelo, preencha suas referências privadas, coloque a foto e leve para o Instagram em segundos ou baixe a imagem pronta. Referências ocultas na plataforma; nesta prévia, foto e referências ficam só no seu aparelho/navegador.</p>
 <div class="kit-models" id="kitModels" role="group" aria-label="Escolha o modelo da divulgação">
 <button type="button" data-kit-model="antes">Antes e depois</button>
 <button type="button" data-kit-model="vago" class="on">Horário vago</button>
@@ -1693,7 +1693,7 @@ function kitLegenda(){
   else if(kitModelo==='cuidado') texto='Cuidado e manutenção de '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(detalhe?detalhe+'. ':'')+'Me chama aqui para cuidar do seu retorno. 💜';
   else if(kitModelo==='novo') texto='Novidade: agora tem '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(detalhe?detalhe+'. ':'')+'Me chama aqui para conhecer e agendar. ✨';
   else if(kitModelo==='data') texto=(detalhe?detalhe+'! ':'Data comemorativa chegando! ')+'Garanta seu horário de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(q?q+'. ':'')+'Me chama aqui para reservar. 💜';
-  else texto='Seu brilho está fazendo falta ✨ Que tal voltar a se cuidar? 💜 Passando com carinho para lembrar de cuidar de você: '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(q?'Se quiser, tenho um horário '+q.toLowerCase()+' guardado com carinho para você. ':'')+'Me chama aqui quando quiser voltar — vai ser uma alegria te atender de novo. ✨';
+  else texto='Seu brilho está fazendo falta ✨ Que tal voltar a se cuidar? '+serv+' com '+n.assinatura+onde+'. Me chama aqui 💜';
   var cred=[];
   if(n.refs.empresa) cred.push(n.refs.empresa);
   if(n.refs.instagram) cred.push('Instagram: '+n.refs.instagram);
@@ -1715,6 +1715,69 @@ function kitDesenhar(){
   ctx.fillStyle='#C99A45'; ctx.fillRect(0,0,1080,14);
   ctx.textAlign='center';
   var nomes=kitNomes();
+  if(kitModelo==='voltar'){
+    var tituloVoltar='Seu brilho está fazendo falta', tituloVoltarPx=82;
+    ctx.fillStyle='#FFF9F1';
+    do{ ctx.font='900 '+tituloVoltarPx+'px system-ui, sans-serif'; tituloVoltarPx-=4; }while(ctx.measureText(tituloVoltar).width>960 && tituloVoltarPx>=48);
+    ctx.fillText(tituloVoltar,540,150);
+    ctx.fillStyle='#F6E2A6'; ctx.font='bold 46px system-ui, sans-serif';
+    ctx.fillText('Que tal voltar a se cuidar?',540,222);
+    var temCredVoltar=nomes.refs.tem;
+    var fxV=70,fyV=270,fwV=940,fhV=temCredVoltar?600:700;
+    ctx.save();
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(fxV,fyV,fwV,fhV,36); else ctx.rect(fxV,fyV,fwV,fhV);
+    ctx.clip();
+    if(kitFotoImg){
+      var sV=Math.max(fwV/kitFotoImg.width, fhV/kitFotoImg.height);
+      var wV=kitFotoImg.width*sV, hV=kitFotoImg.height*sV;
+      ctx.drawImage(kitFotoImg, fxV+(fwV-wV)/2, fyV+(fhV-hV)/2, wV, hV);
+    } else {
+      var gV=ctx.createLinearGradient(fxV,fyV,fxV+fwV,fyV+fhV);
+      gV.addColorStop(0,'#4A1B50'); gV.addColorStop(1,'#C99A45');
+      ctx.fillStyle=gV; ctx.fillRect(fxV,fyV,fwV,fhV);
+      ctx.fillStyle='#FFF9F1'; ctx.font='bold 52px system-ui, sans-serif';
+      ctx.fillText('Foto do seu trabalho',540,fyV+fhV/2);
+    }
+    ctx.restore();
+    ctx.strokeStyle='#C99A45'; ctx.lineWidth=6;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(fxV,fyV,fwV,fhV,36); else ctx.rect(fxV,fyV,fwV,fhV);
+    ctx.stroke();
+    var servV=kitV('kitServico'), bairroV=kitV('kitBairro');
+    var yV=fyV+fhV+82;
+    if(servV){
+      ctx.fillStyle='#F6E2A6';
+      var servPx=62;
+      do{ ctx.font='900 '+servPx+'px system-ui, sans-serif'; servPx-=2; }while(ctx.measureText(servV).width>940 && servPx>=34);
+      ctx.fillText(servV,540,yV); yV+=68;
+    }
+    var identidadeV=nomes.refs.empresa ? nomes.refs.empresa+(nomes.nome?' · '+nomes.nome:'') : nomes.nome;
+    if(bairroV) identidadeV=identidadeV ? identidadeV+' · '+bairroV : bairroV;
+    if(identidadeV){
+      ctx.fillStyle='#FFF9F1';
+      var idPx=50;
+      do{ ctx.font='bold '+idPx+'px system-ui, sans-serif'; idPx-=2; }while(ctx.measureText(identidadeV).width>940 && idPx>=28);
+      ctx.fillText(identidadeV,540,yV); yV+=62;
+    }
+    if(temCredVoltar){
+      var credVoltar=[];
+      if(nomes.refs.instagram) credVoltar.push('Instagram: '+nomes.refs.instagram);
+      if(nomes.refs.whatsapp) credVoltar.push('WhatsApp: '+nomes.refs.whatsapp);
+      ctx.fillStyle='#FFF9F1';
+      credVoltar.forEach(function(linhaCredV){
+        var credPxV=44;
+        do{ ctx.font='bold '+credPxV+'px system-ui, sans-serif'; credPxV-=2; }while(ctx.measureText(linhaCredV).width>940 && credPxV>=28);
+        ctx.fillText(linhaCredV,540,yV); yV+=56;
+      });
+    }
+    var urlV=cv.toDataURL('image/png');
+    document.getElementById('kitPreview').src=urlV;
+    document.getElementById('kitBaixar').href=urlV;
+    document.getElementById('kitLegenda').textContent=kitLegenda();
+    kitAtualizarInstagramLink();
+    return;
+  }
   var marca=nomes.destaque.toUpperCase(), marcaPx=54;
   ctx.fillStyle='#F6E2A6';
   do{ ctx.font='bold '+marcaPx+'px system-ui, sans-serif'; marcaPx-=2; }while(ctx.measureText(marca).width>940 && marcaPx>=28);
