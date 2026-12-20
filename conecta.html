@@ -464,7 +464,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="kit-photo-field"><label for="kitFoto">Foto do seu trabalho</label><input type="file" id="kitFoto" accept="image/*"></div>
 <p class="kit-small">A imagem abaixo já é a divulgação pronta. Confira antes de baixar ou enviar: cada card final baixado ou compartilhado conta 1 divulgação do mês; só olhar e editar não conta.</p>
 <img class="kit-preview" id="kitPreview" alt="Prévia da sua divulgação criada automaticamente">
-<h4 class="kit-flow-title">4. Baixe ou leve ao Instagram</h4>
+<h4 class="kit-flow-title">4. Baixe o card ou leve ao Instagram</h4>
+<p class="kit-small"><strong>O card é a imagem acima</strong>, com suas informações autorizadas no rodapé. Legenda e mensagem de WhatsApp são só texto de complemento: elas não substituem o card.</p>
 <div class="kit-counter" id="kitContador" role="status"><strong>Divulgações neste aparelho: 0 usadas • 30 restantes</strong></div>
 <div class="kit-caption" id="kitLegenda" aria-label="Legenda sugerida"></div>
 <div class="kit-whatsapp" id="kitMensagemWhatsApp" aria-label="Mensagem pronta para WhatsApp"></div>
@@ -474,9 +475,10 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button class="kit-test-instagram" id="kitTestarInstagramDireto" type="button">Testar Instagram direto</button>
 </div>
 <div class="kit-actions">
-<a class="kit-gold" id="kitBaixar" download="minha-divulgacao.png" href="#">Baixar divulgação pronta</a>
-<button class="kit-purple" id="kitCopiar" type="button">Copiar legenda</button>
-<button class="kit-whatsapp-btn" id="kitCopiarWhatsApp" type="button">Copiar mensagem WhatsApp</button>
+<a class="kit-gold" id="kitBaixar" download="minha-divulgacao.png" href="#">Baixar card (imagem)</a>
+<button class="kit-purple" id="kitCompartilharCard" type="button">Compartilhar card (imagem)</button>
+<button class="kit-light" id="kitCopiar" type="button">Copiar legenda (texto)</button>
+<button class="kit-whatsapp-btn" id="kitCopiarWhatsApp" type="button">Copiar mensagem WhatsApp (texto)</button>
 <button class="kit-instagram locked" id="kitLevarInstagram" type="button" aria-disabled="true">Levar para o Instagram 🔒</button>
 </div>
 <a class="kit-instagram-profile" id="kitAbrirInstagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" hidden>Abrir Instagram</a>
@@ -2153,17 +2155,17 @@ function kitCopiarTexto(texto,sucesso){
 }
 document.getElementById('kitCopiar').addEventListener('click',function(){
   kitCopiarTexto(kitLegenda()).then(function(ok){
-    kitMsg(ok?'Legenda copiada. Agora é só colar onde você for postar.':'Toque e segure a legenda acima para copiar.');
+    kitMsg(ok?'Legenda (texto) copiada. O card é a imagem: baixe ou compartilhe o card separadamente.':'Toque e segure a legenda acima para copiar.');
   });
 });
 document.getElementById('kitCopiarWhatsApp').addEventListener('click',function(){
   kitCopiarTexto(kitMensagemWhatsApp()).then(function(ok){
-    kitMsg(ok?'Mensagem de WhatsApp copiada. Agora é só colar e enviar para a sua rede.':'Toque e segure a mensagem acima para copiar.');
+    kitMsg(ok?'Mensagem (texto) copiada. Para enviar o card, toque em “Compartilhar card (imagem)” ou baixe o card e anexe no WhatsApp.':'Toque e segure a mensagem acima para copiar.');
   });
 });
 document.getElementById('kitBaixar').addEventListener('click',function(){
   kitContarDivulgacao();
-  kitMsg('Baixando a imagem… Se não baixar, toque e segure a imagem para salvar.');
+  kitMsg('Baixando o card (imagem)… Se não baixar, toque e segure a imagem acima para salvar.');
 });
 function kitBaixarImagem(){
   var a=document.createElement('a');
@@ -2171,6 +2173,32 @@ function kitBaixarImagem(){
   a.download='minha-divulgacao.png';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
+function kitCompartilharCard(){
+  kitDesenhar();
+  var cv=document.getElementById('kitCanvas');
+  function fallback(){
+    kitBaixarImagem();
+    kitCopiarTexto(kitMensagemWhatsApp()).then(function(){
+      kitMsg('Neste aparelho o anexo automático não abriu: baixei o card (imagem) e copiei a mensagem (texto). No WhatsApp, anexe a imagem baixada e cole a mensagem.');
+    });
+    kitContarDivulgacao();
+  }
+  if(!cv.toBlob || !navigator.share){ fallback(); return; }
+  cv.toBlob(function(blob){
+    if(!blob){ fallback(); return; }
+    var arquivo=new File([blob],'minha-divulgacao.png',{type:'image/png'});
+    var dados={files:[arquivo],text:kitMensagemWhatsApp()};
+    if(navigator.canShare && !navigator.canShare(dados)){ fallback(); return; }
+    navigator.share(dados).then(function(){
+      kitContarDivulgacao();
+      kitMsg('Card (imagem) compartilhado com a mensagem. Confira no aplicativo se a imagem foi anexada.');
+    }).catch(function(e){
+      if(e && e.name==='AbortError'){ kitMsg('Compartilhamento cancelado. O card continua pronto acima.'); return; }
+      fallback();
+    });
+  },'image/png');
+}
+document.getElementById('kitCompartilharCard').addEventListener('click',kitCompartilharCard);
 function kitAbrirAppInstagram(){
   var fallback='https://www.instagram.com/';
   var intent='intent://camera#Intent;scheme=instagram;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent(fallback)+';end';
