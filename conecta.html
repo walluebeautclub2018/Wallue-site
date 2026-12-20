@@ -1684,13 +1684,13 @@ function kitDesenhar(){
 }
 document.getElementById('kitModels').addEventListener('click',function(e){
   if(e.target.tagName!=='BUTTON') return;
-  modelo=e.target.getAttribute('data-kit-model');
+  kitModelo=e.target.getAttribute('data-kit-model');
   var bs=this.querySelectorAll('button');
   for(var i=0;i<bs.length;i++) bs[i].className = bs[i]===e.target ? 'on' : '';
   kitDesenhar();
 });
 ['kitNome','kitServico','kitQuando','kitBairro'].forEach(function(id){
-  document.getElementById(id).addEventListener('input',desenhar);
+  document.getElementById(id).addEventListener('input',kitDesenhar);
 });
 document.getElementById('kitFoto').addEventListener('change',function(){
   var f=this.files && this.files[0]; if(!f) return;
