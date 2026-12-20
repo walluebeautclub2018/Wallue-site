@@ -197,7 +197,22 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 #merch-panel-apresentacao .kit-feature strong{color:#f6e2a6}
 .kit-feature-btn{display:inline-block;margin-top:10px;padding:15px 26px;border-radius:30px;background:linear-gradient(135deg,#f6e2a6,#c99a45);color:#2d0e35;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 8px 20px #00000040}
 .kit-feature-btn:focus-visible{outline:3px solid #f6e2a6;outline-offset:2px}
-@media(max-width:700px){.kit-section{padding:28px 10px}.kit-steps,.kit-prices,.kit-form,.kit-actions{grid-template-columns:1fr}.kit-generator{padding:22px 10px}.kit-models{grid-template-columns:1fr 1fr}.kit-preview{width:calc(100% + 20px);max-width:none;margin:20px -10px 0;border-radius:14px}}
+.kit-monte{max-width:980px;margin:24px auto 4px;padding:22px;border:2px solid #c99a45;border-radius:22px;background:#fff9f1;color:#2d0e35;text-align:center}
+.kit-monte h3{margin:0 0 8px;color:#4a1b50;font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px)}
+.kit-monte>p{margin:8px auto;max-width:800px;line-height:1.55;color:#5b435f}
+.kit-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;text-align:left}
+.kit-tier{padding:20px;border:2px solid #e7d6b8;border-radius:20px;background:#fff;line-height:1.55}
+.kit-tier.premium{border-color:#c99a45;background:linear-gradient(150deg,#fff3d6,#fff9f1);box-shadow:0 10px 24px #2d0e3522}
+.kit-tier h4{margin:0 0 8px;color:#4a1b50;font-size:23px}
+.kit-tier .kit-tier-price{margin:8px 0;color:#32104f;font-weight:900;font-size:20px;line-height:1.4}
+.kit-tier ul{margin:10px 0;padding-left:20px;color:#5b435f}
+.kit-tier button{width:100%;margin-top:12px;border:0;border-radius:26px;padding:14px 12px;background:linear-gradient(135deg,#4a1b50,#2d0e35);color:#fff;font:800 15px Arial,sans-serif;cursor:pointer}
+.kit-tier.premium button{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)}
+.kit-builder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0;text-align:left}
+.kit-builder label{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1.5px solid #d9c7a3;border-radius:16px;background:#fff;line-height:1.45;cursor:pointer;font-weight:700;color:#4a1b50}
+.kit-builder input{width:24px;height:24px;flex:0 0 auto;accent-color:#4a1b50}
+.kit-monte-summary{margin:14px auto 0;padding:14px 16px;border:1px solid #c99a45;border-radius:14px;background:#fff7e8;color:#32104f;line-height:1.55;font-weight:800}
+@media(max-width:700px){.kit-section{padding:28px 10px}.kit-steps,.kit-prices,.kit-form,.kit-actions,.kit-tiers,.kit-builder{grid-template-columns:1fr}.kit-monte{padding:20px 12px}.kit-generator{padding:22px 10px}.kit-models{grid-template-columns:1fr 1fr}.kit-preview{width:calc(100% + 20px);max-width:none;margin:20px -10px 0;border-radius:14px}}
 </style>
 </head>
 <body>
@@ -229,7 +244,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="feature-item"><h4>3. Salões e espaços de beleza</h4><p>Divulgue seu estabelecimento, sua equipe, os serviços oferecidos e os trabalhos realizados. Amplie sua visibilidade e conecte-se com clientes interessados na sua região.</p></div>
 <div class="feature-item"><h4>4. Oportunidades de trabalho — pessoas e empresas</h4><p><strong>Está procurando trabalho?</strong> Cadastre seu perfil e informe suas áreas de interesse e disponibilidade para que possa ser considerado em oportunidades compatíveis.</p><p><strong>É uma empresa e procura colaboradores?</strong> Informe o perfil profissional de que precisa. A Wallue Conecta organiza as informações e aproxima empresas de pessoas interessadas em oportunidades de trabalho. A empresa associada recebe três indicações mensais de bonificação, conforme as regras da plataforma, e pode contratar pacotes adicionais.</p><p>As indicações de oportunidades de trabalho são diferentes das indicações de clientes interessados em serviços.</p></div>
 <div class="feature-item"><h4>5. Cursos profissionalizantes</h4><p>Microcursos práticos e introdutórios para começar, se organizar e valorizar seu trabalho.</p></div>
-<div class="feature-item kit-feature"><h4>6. Kit Agenda Cheia no Celular — sua divulgação criada automaticamente</h4><p><strong>Você já imaginou ter a sua divulgação criada automaticamente?</strong> Pois é o que a Wallue Conecta está trazendo para você. Chega de travar na hora de divulgar: escolha um modelo pronto criado pela Wallue Conecta — <strong>Antes e depois, Horário vago, Chamar cliente de volta, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa</strong> — preencha suas referências privadas, serviço, dia e hora, coloque a foto do seu trabalho e baixe a divulgação pronta, com legenda sugerida para copiar e postar. Suas referências ficam ocultas na plataforma e aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. Tudo direto do seu celular, em poucos minutos. <strong>Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos</strong> — associado com Kit pode liberar o Instagram direto por +R$ 5,99/mês e ainda ganha +5 cards bônus naquele mês; você confirma a postagem no seu Instagram.</p><p><strong>Associados começam com bônus de entrada: 48 horas para testar, com 5 divulgações.</strong> Depois, degustação de R$ 9,99/mês nos 3 primeiros meses. Quem não quer uma divulgação automática trabalhando pelo seu nome todos os dias?</p><p><strong>Volte toda semana:</strong> calendário pronto do que postar, horário vago em 1 toque, cliente sumida, modelos novos todo mês e novidades/cursos para continuar associada.</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">Quero minha divulgação automática</a></p></div>
+<div class="feature-item kit-feature"><h4>6. Kit Agenda Cheia no Celular — sua divulgação criada automaticamente</h4><p><strong>Você já imaginou ter a sua divulgação criada automaticamente?</strong> Pois é o que a Wallue Conecta está trazendo para você. Chega de travar na hora de divulgar: escolha um modelo pronto criado pela Wallue Conecta — <strong>Antes e depois, Horário vago, Chamar cliente de volta, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa</strong> — preencha suas referências privadas, serviço, dia e hora, coloque a foto do seu trabalho e baixe a divulgação pronta, com legenda sugerida para copiar e postar. Suas referências ficam ocultas na plataforma e aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. Tudo direto do seu celular, em poucos minutos. <strong>Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos</strong> — associado com Kit pode liberar o Instagram direto por +R$ 5,99/mês e ainda ganha +5 cards bônus naquele mês; você confirma a postagem no seu Instagram.</p><p><strong>Associados começam com bônus de entrada: 48 horas para testar, com 5 divulgações.</strong> Depois, degustação de R$ 9,99/mês nos 3 primeiros meses. Quem não quer uma divulgação automática trabalhando pelo seu nome todos os dias?</p><p><strong>Volte toda semana:</strong> calendário pronto do que postar, horário vago em 1 toque, cliente sumida, modelos novos todo mês e novidades/cursos para continuar associados.</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">Quero minha divulgação automática</a></p></div>
 <p><strong>Quer fazer parte? Consulte as regras, escolha seu perfil e faça seu cadastro.</strong></p>
 </div>
 <div class="merch-panel" id="merch-panel-funciona" role="tabpanel" hidden>
@@ -290,13 +305,27 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="kit-return-links"><a href="#cursos-wallue">Ver cursos</a><a href="#kit-generator">Criar minha divulgação</a></div>
 </div>
 <p class="kit-merchan"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. <strong>Botão de contato direto dentro da Wallue Conecta é benefício somente de associados ativos</strong>, que também podem ser encontrados por clientes novos na plataforma, receber oportunidades e usar cotas melhores do Kit. Quem ainda não é associado pode comprar o Kit e divulgar o card completo na própria rede, sem aparecer na busca da plataforma e sem o botão direto interno. Nesta prévia o botão interno ainda não está ativo; ele entra como benefício do associado ativo.</p>
+<div class="kit-monte" aria-label="Monte seu Kit Agenda Cheia">
+<h3>Monte seu kit</h3>
+<p><strong>Associados pagam menos e têm o maior benefício.</strong> Escolha o Essencial ou o Premium e veja, sem letra miúda, por que vale continuar associada todo mês.</p>
+<div class="kit-tiers">
+<div class="kit-tier"><h4>Kit Essencial</h4><p class="kit-tier-price">Associados: R$ 9,99/mês na degustação<br>Depois: R$ 19,99/mês<br>Não associados: R$ 25,99/mês</p><ul><li>Modelos prontos de divulgação</li><li>Calendário da semana</li><li>Horário vago e cliente sumida</li><li>Legenda e mensagem prontas</li></ul><p>Associados: 30 divulgações/mês na degustação e 60/mês depois. Não associados: 30/mês.</p><button type="button" data-kit-plan="Kit Essencial — associados R$ 9,99/mês na degustação e R$ 19,99/mês depois; não associados R$ 25,99/mês">Quero o Kit Essencial</button></div>
+<div class="kit-tier premium"><h4>Kit Premium</h4><p class="kit-tier-price">Só para associados<br>Degustação: R$ 15,98/mês<br>Depois: R$ 25,98/mês</p><ul><li>Tudo do Kit Essencial</li><li>Instagram direto + 5 cards bônus</li><li>Modelos novos todo mês</li><li>Novidades, cursos e retorno em destaque</li></ul><p><strong>Conta transparente:</strong> R$ 9,99 + R$ 5,99 = R$ 15,98 na degustação; R$ 19,99 + R$ 5,99 = R$ 25,98 depois. Não associados não compram o Premium.</p><button type="button" data-kit-plan="Kit Premium para associados — R$ 15,98/mês na degustação e R$ 25,98/mês depois, com Instagram direto e 5 cards bônus">Quero o Kit Premium</button></div>
+</div>
+<div class="kit-builder" aria-label="Monte os adicionais do seu kit">
+<label for="kitMonteEssencial"><input type="checkbox" id="kitMonteEssencial" checked disabled><span>Essencial incluído<br>Modelos, calendário, horário vago, cliente sumida, legenda e mensagem.</span></label>
+<label for="kitMonteInstagram"><input type="checkbox" id="kitMonteInstagram"><span>Instagram direto do associado<br>+R$ 5,99/mês e +5 cards bônus.</span></label>
+<label for="kitMonteNovidades"><input type="checkbox" id="kitMonteNovidades"><span>Modelos novos e novidades<br>Benefício Premium para voltar todo mês.</span></label>
+</div>
+<p class="kit-monte-summary" id="kitMonteResumo" role="status">Você montou: Kit Essencial. Associados pagam menos; não associados ficam no Essencial por R$ 25,99/mês. Nesta prévia, é demonstrativo e nenhum pagamento é cobrado.</p>
+</div>
 <div class="kit-prices" aria-label="Valores do Kit Agenda Cheia no Celular">
 <div class="kit-price featured"><h3>Bônus de entrada para associados</h3><p class="kit-value">48 horas</p><p><strong>5 divulgações</strong> para você testar e decidir se gostou.</p><button type="button" data-kit-plan="Bônus de entrada para associados — 48 horas com 5 divulgações">Quero minha divulgação automática</button></div>
-<div class="kit-price"><h3>Degustação para associados</h3><p class="kit-value">R$ 9,99/mês</p><p>Nos <strong>3 primeiros meses</strong>, com <strong>30 divulgações por mês</strong>.</p><button type="button" data-kit-plan="Degustação para associados — R$ 9,99/mês nos 3 primeiros meses, 30 divulgações por mês">Quero minha divulgação automática</button></div>
-<div class="kit-price"><h3>Associados</h3><p class="kit-value">R$ 19,99/mês</p><p>Depois da degustação, <strong>60 divulgações por mês</strong>, presença para ser encontrado por clientes novos, oportunidades e botão de contato direto interno.</p><button type="button" data-kit-plan="Associados — R$ 19,99/mês, 60 divulgações por mês">Quero minha divulgação automática</button></div>
-<div class="kit-price"><h3>Não associados</h3><p class="kit-value">R$ 25,99/mês</p><p><strong>30 cards prontos por mês</strong>, com vários modelos para divulgar na sua rede: antes e depois, horário vago, chamar cliente de volta, agenda da semana, depoimento, promoção ou combo, cuidado e manutenção, novo serviço e data comemorativa. Legenda/mensagem pronta quando couber. Referências ocultas na plataforma e completas só no card autorizado/baixado. Sem busca na plataforma e sem botão direto interno.</p><button type="button" data-kit-plan="Não associados — R$ 25,99/mês, 30 divulgações por mês">Quero minha divulgação automática</button></div>
+<div class="kit-price"><h3>Kit Essencial — degustação para associados</h3><p class="kit-value">R$ 9,99/mês</p><p>Nos <strong>3 primeiros meses</strong>, com <strong>30 divulgações por mês</strong>.</p><button type="button" data-kit-plan="Kit Essencial — degustação para associados — R$ 9,99/mês nos 3 primeiros meses, 30 divulgações por mês">Quero minha divulgação automática</button></div>
+<div class="kit-price"><h3>Kit Essencial — associados</h3><p class="kit-value">R$ 19,99/mês</p><p>Depois da degustação, <strong>60 divulgações por mês</strong>, presença para ser encontrado por clientes novos, oportunidades e botão de contato direto interno.</p><button type="button" data-kit-plan="Kit Essencial — associados — R$ 19,99/mês, 60 divulgações por mês">Quero minha divulgação automática</button></div>
+<div class="kit-price"><h3>Kit Essencial — não associados</h3><p class="kit-value">R$ 25,99/mês</p><p><strong>30 cards prontos por mês</strong>, com vários modelos para divulgar na sua rede: antes e depois, horário vago, chamar cliente de volta, agenda da semana, depoimento, promoção ou combo, cuidado e manutenção, novo serviço e data comemorativa. Legenda/mensagem pronta quando couber. Referências ocultas na plataforma e completas só no card autorizado/baixado. Sem busca na plataforma e sem botão direto interno.</p><button type="button" data-kit-plan="Kit Essencial — não associados — R$ 25,99/mês, 30 divulgações por mês">Quero minha divulgação automática</button></div>
 </div>
-<div class="kit-addon"><strong>Associado: +R$ 5,99/mês libera Instagram direto + 5 cards bônus.</strong><br>Benefício só para associado ativo com Kit. Sem o adicional, associado e não associado baixam a imagem e postam manualmente. Pagamento avulso/manual, sem débito automático; nesta prévia não há cobrança nem controle no servidor.<button type="button" data-kit-plan="Instagram direto para associado com Kit — +R$ 5,99/mês e +5 cards bônus naquele mês">Quero Instagram direto</button></div>
+<div class="kit-addon"><strong>Kit Premium: associado adiciona +R$ 5,99/mês e libera Instagram direto + 5 cards bônus.</strong><br>Benefício só para associado ativo com Kit. Sem o adicional, associado e não associado baixam a imagem e postam manualmente. Pagamento avulso/manual, sem débito automático; nesta prévia não há cobrança nem controle no servidor.<button type="button" data-kit-plan="Instagram direto para associado com Kit — +R$ 5,99/mês e +5 cards bônus naquele mês">Quero Instagram direto</button></div>
 <div class="kit-merchan" aria-label="Como funciona o contato no Kit Agenda Cheia">
 <p><strong>Como funciona o contato — sem letra miúda:</strong></p>
 <p><strong>1. Suas referências ficam ocultas na plataforma.</strong> Nome, empresa ou salão, Instagram e WhatsApp não aparecem na busca nem no perfil público. Eles aparecem somente no card que você autorizar, baixar, imprimir ou enviar.</p>
@@ -2074,6 +2103,21 @@ document.getElementById('kitLevarInstagram').addEventListener('click',function()
 kitAtualizarInstagramDireto();
 kitAtualizarContador();
 kitDesenhar();
+
+function kitAtualizarMonte(){
+  var insta=document.getElementById('kitMonteInstagram'), nov=document.getElementById('kitMonteNovidades'), resumo=document.getElementById('kitMonteResumo'), teste=document.getElementById('kitInstagramDiretoTeste');
+  if(!insta || !nov || !resumo) return;
+  if(insta.checked || nov.checked){
+    insta.checked=true; nov.checked=true;
+    if(teste && !teste.checked){ teste.checked=true; kitAtualizarInstagramDireto(); }
+    resumo.textContent='Você montou: Kit Premium, só para associados. Degustação R$ 15,98/mês (R$ 9,99 + R$ 5,99); depois R$ 25,98/mês (R$ 19,99 + R$ 5,99), com Instagram direto, +5 cards bônus, modelos novos e novidades. Nesta prévia, é demonstrativo e nenhum pagamento é cobrado.';
+  }else{
+    if(teste && teste.checked){ teste.checked=false; kitAtualizarInstagramDireto(); }
+    resumo.textContent='Você montou: Kit Essencial. Associados pagam menos; não associados ficam no Essencial por R$ 25,99/mês. Nesta prévia, é demonstrativo e nenhum pagamento é cobrado.';
+  }
+}
+['kitMonteInstagram','kitMonteNovidades'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('change',kitAtualizarMonte); });
+kitAtualizarMonte();
 
 document.querySelectorAll('[data-kit-plan]').forEach(function(btn){
   btn.addEventListener('click',function(){
