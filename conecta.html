@@ -239,7 +239,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <h2>Você já imaginou ter a sua divulgação criada automaticamente?</h2>
 <p class="kit-merchan">Pois é o que a Wallue Conecta está trazendo para você.</p>
 <div class="kit-steps">
-<div class="kit-step"><strong>1. Preencha</strong>Seu nome ou salão, serviço, dia, hora e bairro ou cidade.</div>
+<div class="kit-step"><strong>1. Preencha</strong>Seu nome, serviço, dia, hora e bairro ou cidade.</div>
 <div class="kit-step"><strong>2. Coloque a foto</strong>A foto do seu trabalho, direto do seu celular.</div>
 <div class="kit-step"><strong>3. Baixe e poste</strong>Divulgação pronta com legenda sugerida para copiar.</div>
 </div>
@@ -254,14 +254,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p class="kit-message" id="kitPlanMessage" hidden role="status"></p>
 <div class="kit-generator" id="kit-generator">
 <h3>Teste agora como fica a sua divulgação</h3>
-<p class="kit-gen-intro">Escolha o modelo, preencha, coloque a foto do seu trabalho e baixe a imagem pronta. Nesta prévia, a foto fica só no seu aparelho.</p>
+<p class="kit-gen-intro">Escolha o modelo, preencha, coloque a foto do seu trabalho e baixe a imagem pronta. A divulgação sai só com o seu nome — não sai o nome da Wallue Conecta na sua divulgação. Nesta prévia, a foto fica só no seu aparelho.</p>
 <div class="kit-models" id="kitModels" role="group" aria-label="Escolha o modelo da divulgação">
 <button type="button" data-kit-model="vago" class="on">Horário vago</button>
 <button type="button" data-kit-model="antes">Antes e depois</button>
 <button type="button" data-kit-model="voltar">Cliente voltar</button>
 </div>
 <div class="kit-form">
-<div><label for="kitNome">Seu nome ou salão</label><input type="text" id="kitNome" value="Maria Unhas" maxlength="60"></div>
+<div><label for="kitNome">Seu nome</label><input type="text" id="kitNome" value="Maria" maxlength="60"></div>
 <div><label for="kitServico">Serviço</label><input type="text" id="kitServico" value="Unha em gel" maxlength="60"></div>
 <div><label for="kitQuando">Dia e hora</label><input type="text" id="kitQuando" value="Amanhã, às 14h" maxlength="60"></div>
 <div><label for="kitBairro">Bairro ou cidade</label><input type="text" id="kitBairro" value="" maxlength="60"></div>
@@ -271,7 +271,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <img class="kit-preview" id="kitPreview" alt="Prévia da sua divulgação criada automaticamente">
 <div class="kit-caption" id="kitLegenda" aria-label="Legenda sugerida"></div>
 <div class="kit-actions">
-<a class="kit-gold" id="kitBaixar" download="minha-divulgacao-wallue-conecta.png" href="#">Baixar divulgação pronta</a>
+<a class="kit-gold" id="kitBaixar" download="minha-divulgacao.png" href="#">Baixar divulgação pronta</a>
 <button class="kit-purple" id="kitCopiar" type="button">Copiar legenda</button>
 <button class="kit-light" id="kitCompartilhar" type="button">Compartilhar imagem</button>
 </div>
@@ -1627,12 +1627,16 @@ try{
 var kitModelo = 'vago', kitFotoImg = null;
 var KIT_TITULOS = {vago:'HORÁRIO VAGO', antes:'ANTES E DEPOIS', voltar:'HORA DE VOLTAR'};
 function kitV(id){ return document.getElementById(id).value.trim(); }
+function kitNomes(){
+  var nome=kitV('kitNome');
+  return {nome:nome,destaque:nome||'Minha divulgação',assinatura:nome||'meu espaço'};
+}
 function kitLegenda(){
-  var nome=kitV('kitNome')||'meu espaço', serv=kitV('kitServico')||'meu serviço', q=kitV('kitQuando'), b=kitV('kitBairro');
+  var n=kitNomes(), serv=kitV('kitServico')||'meu serviço', q=kitV('kitQuando'), b=kitV('kitBairro');
   var onde = b ? ' aqui em '+b : '';
-  if(kitModelo==='vago') return 'Meninas, abriu um horário '+(q?q.toLowerCase():'')+' para '+serv.toLowerCase()+onde+' com '+nome+'. Quem quiser garantir, me chama aqui. 💅';
-  if(kitModelo==='antes') return 'Olha esse antes e depois de '+serv.toLowerCase()+' feito por '+nome+onde+'. Quer o seu assim também? Me chama aqui para agendar. ✨';
-  return 'Já está na hora da sua manutenção de '+serv.toLowerCase()+' com '+nome+onde+'. '+(q?'Tenho horário '+q.toLowerCase()+'. ':'')+'Me chama aqui para reservar o seu. 💜';
+  if(kitModelo==='vago') return 'Meninas, abriu um horário '+(q?q.toLowerCase():'')+' para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quem quiser garantir, me chama aqui. 💅';
+  if(kitModelo==='antes') return 'Olha esse antes e depois de '+serv.toLowerCase()+' feito por '+n.assinatura+onde+'. Quer o seu assim também? Me chama aqui para agendar. ✨';
+  return 'Já está na hora da sua manutenção de '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(q?'Tenho horário '+q.toLowerCase()+'. ':'')+'Me chama aqui para reservar o seu. 💜';
 }
 function kitWrap(ctx, text, x, y, maxW, lh){
   var words=text.split(' '), line='', yy=y;
@@ -1648,8 +1652,11 @@ function kitDesenhar(){
   ctx.fillStyle='#2D0E35'; ctx.fillRect(0,0,1080,1350);
   ctx.fillStyle='#C99A45'; ctx.fillRect(0,0,1080,14);
   ctx.textAlign='center';
-  ctx.fillStyle='#F6E2A6'; ctx.font='bold 44px system-ui, sans-serif';
-  ctx.fillText('WALLUE CONECTA',540,92);
+  var nomes=kitNomes();
+  var marca=nomes.destaque.toUpperCase(), marcaPx=54;
+  ctx.fillStyle='#F6E2A6';
+  do{ ctx.font='bold '+marcaPx+'px system-ui, sans-serif'; marcaPx-=2; }while(ctx.measureText(marca).width>940 && marcaPx>=28);
+  ctx.fillText(marca,540,92);
   ctx.fillStyle='#FFF9F1'; ctx.font='900 96px system-ui, sans-serif';
   ctx.fillText(KIT_TITULOS[kitModelo],540,215);
   // foto
@@ -1667,26 +1674,29 @@ function kitDesenhar(){
     g.addColorStop(0,'#4A1B50'); g.addColorStop(1,'#C99A45');
     ctx.fillStyle=g; ctx.fillRect(fx,fy,fw,fh);
     ctx.fillStyle='#FFF9F1'; ctx.font='bold 52px system-ui, sans-serif';
-    ctx.fillText('Foto do trabalho dela',540,fy+fh/2);
+    ctx.fillText('Foto do seu trabalho',540,fy+fh/2);
   }
   ctx.restore();
   ctx.strokeStyle='#C99A45'; ctx.lineWidth=6;
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
   ctx.stroke();
-  var nome=kitV('kitNome'), serv=kitV('kitServico'), q=kitV('kitQuando'), b=kitV('kitBairro');
+  var serv=kitV('kitServico'), q=kitV('kitQuando'), b=kitV('kitBairro');
   ctx.fillStyle='#F6E2A6'; ctx.font='900 64px system-ui, sans-serif';
   var y=kitWrap(ctx,(q?q+' · ':'')+serv,540,985,920,76);
   ctx.fillStyle='#FFF9F1'; ctx.font='52px system-ui, sans-serif';
-  y=kitWrap(ctx,'com '+nome+(b?' · '+b:''),540,y+74,920,64);
+  var linha=b;
+  if(linha) y=kitWrap(ctx,linha,540,y+74,920,64); else y=y+10;
   ctx.fillStyle='#C99A45';
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(290,y+46,500,92,46); else ctx.rect(290,y+46,500,92);
   ctx.fill();
   ctx.fillStyle='#2D0E35'; ctx.font='900 48px system-ui, sans-serif';
   ctx.fillText('Quero agendar',540,y+108);
-  ctx.fillStyle='#F6E2A6'; ctx.font='bold 38px system-ui, sans-serif';
-  ctx.fillText('Wallue Conecta · conexões que transformam',540,1300);
+  ctx.fillStyle='#F6E2A6';
+  var rodapePx=40;
+  do{ ctx.font='bold '+rodapePx+'px system-ui, sans-serif'; rodapePx-=2; }while(ctx.measureText(nomes.destaque).width>940 && rodapePx>=24);
+  ctx.fillText(nomes.destaque,540,1300);
   var url=cv.toDataURL('image/png');
   document.getElementById('kitPreview').src=url;
   document.getElementById('kitBaixar').href=url;
@@ -1728,7 +1738,7 @@ document.getElementById('kitCompartilhar').addEventListener('click',function(){
   var cv=document.getElementById('kitCanvas');
   if(cv.toBlob && navigator.share){
     cv.toBlob(function(blob){
-      var file=new File([blob],'minha-divulgacao-wallue-conecta.png',{type:'image/png'});
+      var file=new File([blob],'minha-divulgacao.png',{type:'image/png'});
       if(navigator.canShare && navigator.canShare({files:[file]})){
         navigator.share({files:[file],text:kitLegenda()}).catch(function(){});
       } else kitMsg('Este celular não compartilhou direto. Use o botão Baixar ou toque e segure a imagem.');
