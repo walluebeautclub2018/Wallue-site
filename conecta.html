@@ -129,6 +129,17 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .wallue-support h2{margin:0 0 12px;color:#f6e2a6;font-family:Georgia,serif;font-size:clamp(26px,4vw,36px)}
 .wallue-support p{max-width:620px;margin:10px 0;color:#fff7e8}.wallue-support a{color:#f6e2a6;font-weight:700}
 @media(max-width:700px){.wallue-gallery{padding:26px 14px}.wallue-gallery-card{flex-basis:82vw}.wallue-support{grid-template-columns:1fr;padding:22px 16px;text-align:center}.wallue-support figure{max-width:340px;width:100%;margin:auto}.wallue-support p{margin-left:auto;margin-right:auto}}
+
+.wc-acc{max-width:980px;margin:12px auto;border:1px solid #c99a45;border-radius:18px;background:#fff9f1;color:#2d0e35;overflow:hidden;text-align:left}
+.wc-acc>summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:900;color:#4a1b50;font-size:18px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.wc-acc>summary::-webkit-details-marker{display:none}.wc-acc>summary:after{content:'＋';color:#a97925;font-size:24px;line-height:1}.wc-acc[open]>summary:after{content:'−'}
+.wc-acc-body{padding:0 20px 20px;line-height:1.55}.wc-acc-body p{margin:8px 0}.wc-acc-body ul{margin:8px 0;padding-left:22px}
+.kit-section .wc-acc{background:#fff9f1}.kit-section .wc-acc .kit-return,.kit-section .wc-acc .kit-monte,.kit-section .wc-acc .kit-mimos,.kit-section .wc-acc .kit-sos,.kit-section .wc-acc .kit-profissoes{margin:0;padding:0;background:transparent;color:#2d0e35;border:0;box-shadow:none}
+.kit-section .wc-acc h3{color:#4a1b50}.kit-week-note{margin:14px 0;padding:15px;border:1px solid #e5d3ae;border-radius:14px;background:#fff;color:#2d0e35;line-height:1.5}
+.wallue-gallery-textcard{display:flex;flex-direction:column;min-height:460px;background:linear-gradient(150deg,#2d0e35,#4a1b50);color:#fff9f1}
+.wallue-gallery-textcard .wc-gallery-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34px 26px;text-align:center}
+.wallue-gallery-textcard strong{font-family:Georgia,serif;font-size:34px;line-height:1.15;color:#f6e2a6}.wallue-gallery-textcard span{margin-top:16px;line-height:1.55;color:#f7ebdd}
+@media(max-width:700px){.wc-acc>summary{font-size:16px;padding:15px 16px}.wc-acc-body{padding:0 16px 17px}.wallue-gallery-textcard{min-height:420px}}
 </style>
 <style id="wallue-kit-agenda-cheia">
 .kit-section{margin:34px 0 28px;padding:34px 26px;border:2px solid #c99a45;border-radius:26px;background:linear-gradient(150deg,#2d0e35,#4a1b50);color:#fff9f1;box-shadow:0 16px 38px #32104f30;scroll-margin-top:18px}
@@ -237,6 +248,11 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <section class="merch" id="apresentacao-wallue" aria-label="Apresentação da Wallue Conecta">
 <h2>Conheça a Wallue Conecta</h2>
 <p class="merch-intro">Conexões que aproximam clientes, profissionais, salões e empresas.</p>
+<div aria-label="O que é a Wallue Conecta">
+<details class="wc-acc"><summary>O que é a Wallue Conecta?</summary><div class="wc-acc-body"><p>A Wallue Conecta conecta <strong>clientes, profissionais, salões e empresas</strong> em um só lugar, para quem procura serviço encontrar quem oferece, e quem trabalha ser visto com valor.</p></div></details>
+<details class="wc-acc"><summary>Associados e não associados</summary><div class="wc-acc-body"><p>É uma plataforma pensada primeiro para <strong>associados</strong>, com maior benefício e preços menores. Quem ainda não é associado também pode comprar pacotes e kits para usar na própria rede.</p></div></details>
+<details class="wc-acc"><summary>Áreas da Wallue Conecta</summary><div class="wc-acc-body"><ul><li><strong>Cursos profissionalizantes</strong> para começar e se valorizar.</li><li><strong>Kits de divulgação</strong> para encher a agenda.</li><li><strong>Kits de transformação</strong> para mostrar prévias e ajudar a cliente a decidir.</li></ul></div></details>
+</div>
 <div class="merch-tabs" role="tablist" aria-label="Apresentação e funcionamento">
 <button type="button" class="merch-tab active" role="tab" aria-selected="true" aria-controls="merch-panel-apresentacao" data-merch-tab="apresentacao">Apresentação da Ana</button>
 <button type="button" class="merch-tab" role="tab" aria-selected="false" aria-controls="merch-panel-funciona" data-merch-tab="funciona">Como funciona</button>
@@ -248,7 +264,15 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="feature-item"><h4>3. Salões e espaços de beleza</h4><p>Divulgue seu estabelecimento, sua equipe, os serviços oferecidos e os trabalhos realizados. Amplie sua visibilidade e conecte-se com clientes interessados na sua região.</p></div>
 <div class="feature-item"><h4>4. Oportunidades de trabalho — pessoas e empresas</h4><p><strong>Está procurando trabalho?</strong> Cadastre seu perfil e informe suas áreas de interesse e disponibilidade para que possa ser considerado em oportunidades compatíveis.</p><p><strong>É uma empresa e procura colaboradores?</strong> Informe o perfil profissional de que precisa. A Wallue Conecta organiza as informações e aproxima empresas de pessoas interessadas em oportunidades de trabalho. A empresa associada recebe três indicações mensais de bonificação, conforme as regras da plataforma, e pode contratar pacotes adicionais.</p><p>As indicações de oportunidades de trabalho são diferentes das indicações de clientes interessados em serviços.</p></div>
 <div class="feature-item"><h4>5. Cursos profissionalizantes</h4><p>Microcursos práticos e introdutórios para começar, se organizar e valorizar seu trabalho.</p></div>
-<div class="feature-item kit-feature"><h4>6. Kit Agenda Cheia Automática no Celular — divulgação pronta no celular, em segundos</h4><p><strong>Você já imaginou ter a sua divulgação criada automaticamente?</strong> Pois é o que a Wallue Conecta está trazendo para você. Chega de travar na hora de divulgar: escolha um modelo pronto criado pela Wallue Conecta — <strong>Antes e depois, Horário vago, Chamar cliente de volta, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa</strong> — preencha suas referências privadas, serviço, dia e hora, coloque a foto do seu trabalho e baixe a divulgação pronta, com legenda sugerida para copiar e postar. Suas referências ficam ocultas na plataforma e aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. Tudo direto do seu celular, em poucos minutos. <strong>Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos</strong> — associado com Kit pode liberar o Instagram direto por +R$ 5,99/mês e ainda ganha +5 cards bônus naquele mês; você confirma a postagem no seu Instagram.</p><p><strong>Associados começam com bônus de entrada: 48 horas para testar, com 5 divulgações.</strong> Depois, degustação de R$ 9,99/mês nos 3 primeiros meses. Quem não quer uma divulgação automática trabalhando pelo seu nome todos os dias?</p><p><strong>Volte toda semana:</strong> calendário pronto do que postar, horário vago em 1 toque, cliente sumida, modelos novos todo mês e novidades/cursos para continuar associados.</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">Quero minha divulgação automática</a></p></div>
+<div class="feature-item kit-feature"><h4>6. Kits Wallue Conecta — feitos para acompanhar sua rotina</h4>
+<p><strong>Você já imaginou ter a sua divulgação criada automaticamente?</strong> Pois é o que a Wallue Conecta está trazendo para você.</p>
+<p>Pensando nos profissionais cadastrados, criamos vários kits para o dia a dia: você pode <strong>se cadastrar, ser divulgado na plataforma, montar seus kits e fazer mais vendas</strong>, sem travar na hora de divulgar.</p>
+<details class="wc-acc"><summary>Kit Agenda Cheia Automática no Celular</summary><div class="wc-acc-body"><p>Modelos prontos, foto do seu trabalho, legenda e mensagem preparadas. Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos.</p><p>Suas referências ficam ocultas na plataforma e aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede.</p><p><strong>Associados:</strong> bônus de entrada de 48 horas com 5 divulgações; depois degustação de R$ 9,99/mês nos 3 primeiros meses e R$ 19,99/mês depois.<br><strong>Não associados:</strong> R$ 25,99/mês.</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">▶ Veja como funciona</a></p></div></details>
+<details class="wc-acc"><summary>Kit Transformação — manicure e unhas</summary><div class="wc-acc-body"><p>Foto da unha atual, com consentimento, para comparar <strong>3 opções em gel e 3 de esmaltação simples</strong> antes de escolher.</p><p><strong>Associados:</strong> R$ 7,99<br><strong>Não associados:</strong> R$ 15,99</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">▶ Veja como funciona</a></p></div></details>
+<details class="wc-acc"><summary>Kit Transformação — cabeleireiro e barbeiro</summary><div class="wc-acc-body"><p>Foto ou rosto, com consentimento, para comparar cabelo <strong>curto, longo, castanho e preto</strong> antes do atendimento.</p><p><strong>Associados:</strong> R$ 7,99<br><strong>Não associados:</strong> R$ 15,99</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">▶ Veja como funciona</a></p></div></details>
+<details class="wc-acc"><summary>Kit Estética Automático</summary><div class="wc-acc-body"><p>Foto com consentimento e área escolhida para uma prévia visual, como apoio para conversar com profissional qualificada. É ilustração, sem diagnóstico e sem promessa de resultado.</p><p><strong>Associados:</strong> R$ 7,99<br><strong>Não associados:</strong> R$ 15,99</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">▶ Veja como funciona</a></p></div></details>
+<details class="wc-acc"><summary>Kit Sobrancelha Automático</summary><div class="wc-acc-body"><p>Foto do rosto, com consentimento, e design organizado de acordo com o rosto para comparar a prévia.</p><p><strong>Associados:</strong> R$ 7,99<br><strong>Não associados:</strong> R$ 15,99</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">▶ Veja como funciona</a></p></div></details>
+</div>
 <p><strong>Quer fazer parte? Consulte as regras, escolha seu perfil e faça seu cadastro.</strong></p>
 </div>
 <div class="merch-panel" id="merch-panel-funciona" role="tabpanel" hidden>
@@ -283,13 +307,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <h2>Você já imaginou ter a sua divulgação criada automaticamente?</h2>
 <p class="kit-merchan">Pois é o que a Wallue Conecta está trazendo para você.</p>
 <p class="kit-merchan"><strong>Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos.</strong> Modelos prontos, legenda e mensagem preparadas para você divulgar com facilidade. Associados ainda têm o Instagram direto para levar o card pronto e confirmar a postagem no próprio Instagram.</p>
-<div class="kit-steps">
+<details class="wc-acc"><summary>Como funciona em 3 passos</summary><div class="wc-acc-body"><div class="kit-steps">
 <div class="kit-step"><strong>1. Preencha suas referências</strong>Nome, empresa ou salão, Instagram, WhatsApp, serviço, dia, hora e bairro ou cidade. Elas ficam ocultas na plataforma.</div>
 <div class="kit-step"><strong>2. Coloque a foto</strong>A foto do seu trabalho, direto do seu celular.</div>
 <div class="kit-step"><strong>3. Baixe ou leve direto</strong>Sem o adicional, baixe e poste manualmente. Com Instagram direto, o card é salvo, a legenda é copiada e o aplicativo do Instagram abre para você escolher a imagem salva e confirmar a postagem.</div>
 </div>
 <p class="kit-merchan"><strong>Modelos prontos criados pela Wallue Conecta:</strong> Antes e depois, Horário vago, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa. <strong>Chamar cliente de volta:</strong> card carinhoso pronto para postar ou enviar.</p>
-<div class="kit-return" aria-label="Kit Agenda Cheia Automática para voltar toda semana">
+</div></details>
+<details class="wc-acc"><summary>Calendário da semana e motivos para voltar</summary><div class="wc-acc-body"><div class="kit-return" aria-label="Kit Agenda Cheia Automática para voltar toda semana">
 <h3>Um motivo para voltar toda semana</h3>
 <p><strong>Calendário da semana pronto.</strong> Toque no dia e o modelo certo já abre no gerador. Você só coloca a foto e confirma.</p>
 <div class="kit-week" role="group" aria-label="Calendário da semana do Kit Agenda Cheia Automática">
@@ -306,26 +331,28 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button type="button" data-kit-week="voltar">Cliente sumida<small>“Seu brilho está fazendo falta”</small></button>
 <button type="button" data-kit-week="agenda">Agenda da semana<small>Mostre seus horários abertos.</small></button>
 </div>
-<p><strong>Modelos novos todo mês</strong> para não enjoar dos mesmos cards — benefício de continuar associada. Nesta prévia, é demonstrativo.</p>
+<p><strong>Modelos novos todo mês</strong> para não enjoar dos mesmos cards — benefício de continuar associados. </p>
 <p>Ao voltar para divulgar, você também vê <strong>novidades, cursos e oportunidades</strong> da Wallue Conecta.</p>
-<div class="kit-return-links"><a href="#cursos-wallue">Ver cursos</a><a href="#kit-generator">Criar minha divulgação</a></div>
-</div>
-<p class="kit-merchan"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. <strong>Botão de contato direto dentro da Wallue Conecta é benefício somente de associados ativos</strong>, que também podem ser encontrados por clientes novos na plataforma, receber oportunidades e usar cotas melhores do Kit. Quem ainda não é associado pode comprar o Kit e divulgar o card completo na própria rede, sem aparecer na busca da plataforma e sem o botão direto interno. Nesta prévia o botão interno ainda não está ativo; ele entra como benefício do associado ativo.</p>
-<div class="kit-monte" aria-label="Monte seu Kit Agenda Cheia Automática">
+<div class="kit-week-note" id="kitWeekNote" role="status"><strong>Toque em um dia:</strong> a explicação do modelo aparece aqui e ele já fica escolhido abaixo para você criar.</div><div class="kit-return-links"><a href="#cursos-wallue">Ver cursos</a><a href="#kit-generator">Criar minha divulgação</a></div>
+</div></div></details>
+<details class="wc-acc"><summary>Suas referências e contato direto</summary><div class="wc-acc-body"><p class="kit-merchan"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. <strong>Botão de contato direto dentro da Wallue Conecta é benefício somente de associados ativos</strong>, que também podem ser encontrados por clientes novos na plataforma, receber oportunidades e usar cotas melhores do Kit. Quem ainda não é associado pode comprar o Kit e divulgar o card completo na própria rede, sem aparecer na busca da plataforma e sem o botão direto interno. Esse é um benefício de associados ativos.</p>
+</div></details>
+<details class="wc-acc"><summary>Monte seu kit — Essencial e Premium</summary><div class="wc-acc-body"><div class="kit-monte" aria-label="Monte seu Kit Agenda Cheia Automática">
 <h3>Monte seu kit</h3>
-<p><strong>Associados pagam menos e têm o maior benefício.</strong> Escolha o Essencial ou o Premium e veja, sem letra miúda, por que vale continuar associada todo mês.</p>
+<p><strong>Associados pagam menos e têm o maior benefício.</strong> Escolha o Essencial ou o Premium e veja, sem letra miúda, por que vale continuar associados todo mês.</p>
 <div class="kit-tiers">
-<div class="kit-tier"><h4>Kit Essencial</h4><p class="kit-tier-price">Associados: R$ 9,99/mês na degustação<br>Depois: R$ 19,99/mês<br>Não associados: R$ 25,99/mês</p><ul><li>Modelos prontos de divulgação</li><li>Calendário da semana</li><li>Horário vago e cliente sumida</li><li>Legenda e mensagem prontas</li></ul><p>Associados: 30 divulgações/mês na degustação e 60/mês depois. Não associados: 30/mês.</p><button type="button" data-kit-plan="Kit Essencial — associados R$ 9,99/mês na degustação e R$ 19,99/mês depois; não associados R$ 25,99/mês">Quero o Kit Essencial</button></div>
-<div class="kit-tier premium"><h4>Kit Premium</h4><p class="kit-tier-price">Só para associados<br>Degustação: R$ 15,98/mês<br>Depois: R$ 25,98/mês</p><ul><li>Tudo do Kit Essencial</li><li>Instagram direto + 5 cards bônus</li><li>Modelos novos todo mês</li><li>Novidades, cursos e retorno em destaque</li></ul><p><strong>Conta transparente:</strong> R$ 9,99 + R$ 5,99 = R$ 15,98 na degustação; R$ 19,99 + R$ 5,99 = R$ 25,98 depois. Não associados não compram o Premium.</p><button type="button" data-kit-plan="Kit Premium para associados — R$ 15,98/mês na degustação e R$ 25,98/mês depois, com Instagram direto e 5 cards bônus">Quero o Kit Premium</button></div>
+<div class="kit-tier"><h4>Kit Essencial</h4><ul><li>Modelos prontos de divulgação</li><li>Calendário da semana</li><li>Horário vago e cliente sumida</li><li>Legenda e mensagem prontas</li></ul><p>Associados: 30 divulgações/mês na degustação e 60/mês depois. Não associados: 30/mês.</p><p class="kit-tier-price">Associados: R$ 9,99/mês na degustação<br>Depois: R$ 19,99/mês<br>Não associados: R$ 25,99/mês</p><button type="button" data-kit-plan="Kit Essencial — associados R$ 9,99/mês na degustação e R$ 19,99/mês depois; não associados R$ 25,99/mês">Quero o Kit Essencial</button></div>
+<div class="kit-tier premium"><h4>Kit Premium</h4><ul><li>Tudo do Kit Essencial</li><li>Instagram direto + 5 cards bônus</li><li>Modelos novos todo mês</li><li>Novidades, cursos e retorno em destaque</li></ul><p><strong>Conta transparente:</strong> R$ 9,99 + R$ 5,99 = R$ 15,98 na degustação; R$ 19,99 + R$ 5,99 = R$ 25,98 depois. Não associados não compram o Premium.</p><p class="kit-tier-price">Só para associados<br>Degustação: R$ 15,98/mês<br>Depois: R$ 25,98/mês</p><button type="button" data-kit-plan="Kit Premium para associados — R$ 15,98/mês na degustação e R$ 25,98/mês depois, com Instagram direto e 5 cards bônus">Quero o Kit Premium</button></div>
 </div>
 <div class="kit-builder" aria-label="Monte os adicionais do seu kit">
 <label for="kitMonteEssencial"><input type="checkbox" id="kitMonteEssencial" checked disabled><span>Essencial incluído<br>Modelos, calendário, horário vago, cliente sumida, legenda e mensagem.</span></label>
 <label for="kitMonteInstagram"><input type="checkbox" id="kitMonteInstagram"><span>Instagram direto do associado<br>+R$ 5,99/mês e +5 cards bônus.</span></label>
 <label for="kitMonteNovidades"><input type="checkbox" id="kitMonteNovidades"><span>Modelos novos e novidades<br>Benefício Premium para voltar todo mês.</span></label>
 </div>
-<p class="kit-monte-summary" id="kitMonteResumo" role="status">Você montou: Kit Essencial. Associados pagam menos; não associados ficam no Essencial por R$ 25,99/mês. Nesta prévia, é demonstrativo e nenhum pagamento é cobrado.</p>
+<p class="kit-monte-summary" id="kitMonteResumo" role="status">Você montou: Kit Essencial. Associados pagam menos; não associados ficam no Essencial por R$ 25,99/mês. A liberação acontece após a confirmação do pagamento.</p>
 </div>
-<div class="kit-mimos" aria-label="Kit Mimos Automáticos do Agenda Cheia">
+</div></details>
+<details class="wc-acc"><summary>Kit Mimos Automáticos do Agenda Cheia</summary><div class="wc-acc-body"><div class="kit-mimos" aria-label="Kit Mimos Automáticos do Agenda Cheia">
 <h3>Kit Mimos Automáticos do Agenda Cheia</h3>
 <p><strong>Um carinho de manhã, todos os dias.</strong> Card pequeno com natureza e frase diária para a cliente começar o dia lembrando de você.</p>
 <div class="kit-mimos-cards" aria-label="Duas opções de card do dia">
@@ -338,20 +365,22 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="kit-mimos-price"><strong>Associados Kit Premium</strong><br>+R$ 2,99/mês<br>30 mimos/mês</div>
 <div class="kit-mimos-price"><strong>Não associados</strong><br>R$ 9,99/mês<br>30 mimos/mês, só baixar e enviar manualmente</div>
 </div>
-<p><strong>Sem spam:</strong> disparo automático só para quem aceitou receber, com opção de cancelar, e somente por caminho permitido e testado. Nesta prévia é demonstrativo: sem disparo real, sem cobrança e sem controle no servidor ainda.</p>
+<p><strong>Sem spam:</strong> disparo automático só para quem aceitou receber, com opção de cancelar, e somente por caminho permitido e testado. O envio automático está em preparação e só será liberado com consentimento e caminho testado.</p>
 <button type="button" data-kit-plan="Kit Mimos Automáticos do Agenda Cheia — associados Essencial +R$ 4,99/mês, associados Premium +R$ 2,99/mês, não associados R$ 9,99/mês manual; 30 mimos/mês">Quero os Mimos Automáticos</button>
 </div>
-<div class="kit-sos" aria-label="SOS Horário Vago e confirmação automática">
+</div></details>
+<details class="wc-acc"><summary>SOS Horário Vago + Confirmação Automática</summary><div class="wc-acc-body"><div class="kit-sos" aria-label="SOS Horário Vago e confirmação automática">
 <h3>SOS Horário Vago + Confirmação Automática</h3>
 <p><strong>Abriu um buraco na agenda?</strong> A associada informa dia, hora e serviço e o horário entra no mural relâmpago de 48 horas para clientes da região. Contato só após desbloqueio com crédito.</p>
 <div class="kit-sos-grid">
-<div class="kit-sos-card"><h4>🚨 SOS Horário Vago</h4><p>Desistência de última hora não precisa virar prejuízo. Exemplos demonstrativos:</p><div class="kit-sos-slot"><span>Hoje · 15h</span><span>Unha em gel</span></div><div class="kit-sos-slot"><span>Amanhã · 10h</span><span>Escova</span></div><p>Cliente interessada desbloqueia o contato com 1 crédito, como já é a regra da plataforma.</p><div class="kit-sos-actions"><button type="button" data-kit-sos-demo="sos">Tenho um horário vago</button></div></div>
-<div class="kit-sos-card"><h4>✅ Confirmação automática</h4><p>Um dia antes, a cliente recebe o informativo pela plataforma:</p><p><strong>“Está confirmado seu atendimento para amanhã, às 14h?”</strong></p><div class="kit-sos-actions"><button type="button" data-kit-sos-demo="sim">Sim, confirmado</button><button type="button" class="secondary" data-kit-sos-demo="nao">Não / reagendar</button></div><p>A associada é avisada no celular/plataforma e não perde cliente por esquecimento.</p></div>
+<div class="kit-sos-card"><h4>🚨 SOS Horário Vago</h4><p>Desistência de última hora não precisa virar prejuízo. Exemplos:</p><div class="kit-sos-slot"><span>Hoje · 15h</span><span>Unha em gel</span></div><div class="kit-sos-slot"><span>Amanhã · 10h</span><span>Escova</span></div><p>Cliente interessada desbloqueia o contato com 1 crédito, como já é a regra da plataforma.</p><div class="kit-sos-actions"><button type="button" data-kit-sos-demo="sos">Tenho um horário vago</button></div></div>
+<div class="kit-sos-card"><h4>✅ Confirmação automática</h4><p>Um dia antes, a cliente recebe o informativo pela plataforma:</p><p><strong>“Está confirmado seu atendimento para amanhã, às 14h?”</strong></p><div class="kit-sos-actions"><button type="button" data-kit-sos-demo="sim">Sim, confirmado</button><button type="button" class="secondary" data-kit-sos-demo="nao">Não / reagendar</button></div><p>Associados são avisados no celular/plataforma e não perde cliente por esquecimento.</p></div>
 </div>
-<p><strong>Benefício pensado para associados</strong>, por valores pequenos do dia a dia — valor final aguardando decisão da Jil. Nesta prévia é demonstrativo: sem disparo real, sem cobrança e sem controle no servidor ainda. Disparo real só para quem aceitou receber, com opção de cancelar e caminho permitido e testado.</p>
+<p><strong>Benefício pensado para associados</strong>, por valores pequenos do dia a dia — valor final em definição. O envio automático está em preparação e só será liberado para quem aceitou receber, com opção de cancelar e caminho permitido e testado.</p>
 <p class="kit-sos-status" id="kitSosStatus" role="status"></p>
 </div>
-<div class="kit-profissoes" aria-label="Kits automáticos por profissão da beleza">
+</div></details>
+<details class="wc-acc"><summary>Kits automáticos por profissão</summary><div class="wc-acc-body"><div class="kit-profissoes" aria-label="Kits automáticos por profissão da beleza">
 <h3>Kits automáticos por profissão</h3>
 <p><strong>Prévia visual para a cliente decidir com mais segurança.</strong> Ela toca nas opções e a receita automática escondida organiza tudo no mesmo padrão — sem código aparecendo para a cliente.</p>
 <div class="kit-prof-grid">
@@ -360,30 +389,33 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="kit-prof-card"><h4>✨ Kit Estética Automático</h4><p>Foto somente com consentimento e área escolhida para uma prévia visual do local, como apoio para conversar com profissional qualificada.</p><p>É apenas ilustração: não promete retirar gordura, não faz diagnóstico e não garante resultado.</p><p class="kit-prof-price">Associados: R$ 7,99<br>Não associados: R$ 15,99</p><button type="button" data-kit-plan="Kit Estética Automático — associados R$ 7,99; não associados R$ 15,99">Quero este kit</button></div>
 <div class="kit-prof-card"><h4>🌿 Kit Sobrancelha Automático</h4><p>Foto do rosto somente com consentimento e design organizado de acordo com o rosto, para comparar a prévia.</p><div class="kit-prof-options" aria-label="Opções de sobrancelha"><span>Design pelo rosto</span><span>Prévia visual</span></div><p class="kit-prof-price">Associados: R$ 7,99<br>Não associados: R$ 15,99</p><button type="button" data-kit-plan="Kit Sobrancelha Automático — associados R$ 7,99; não associados R$ 15,99">Quero este kit</button></div>
 </div>
-<p class="kit-prof-note"><strong>Preparação demonstrativa:</strong> a geração real ainda não está ativa nesta prévia e nenhum pagamento é cobrado. Foto somente com consentimento e privacidade. A prévia é ilustração para ajudar na escolha e não promete ficar idêntica ao resultado real.</p>
+<p class="kit-prof-note"><strong>Em preparação:</strong> a geração automática será liberada após a confirmação do pagamento. Foto somente com consentimento e privacidade. A prévia é ilustração para ajudar na escolha e não promete ficar idêntica ao resultado real.</p>
 </div>
-<div class="kit-prices" aria-label="Valores do Kit Agenda Cheia Automática no Celular">
+</div></details>
+<details class="wc-acc"><summary>Valores organizados do Kit Agenda Cheia</summary><div class="wc-acc-body"><div class="kit-prices" aria-label="Valores do Kit Agenda Cheia Automática no Celular">
 <div class="kit-price featured"><h3>Bônus de entrada para associados</h3><p class="kit-value">48 horas</p><p><strong>5 divulgações</strong> para você testar e decidir se gostou.</p><button type="button" data-kit-plan="Bônus de entrada para associados — 48 horas com 5 divulgações">Quero minha divulgação automática</button></div>
 <div class="kit-price"><h3>Kit Essencial — degustação para associados</h3><p class="kit-value">R$ 9,99/mês</p><p>Nos <strong>3 primeiros meses</strong>, com <strong>30 divulgações por mês</strong>.</p><button type="button" data-kit-plan="Kit Essencial — degustação para associados — R$ 9,99/mês nos 3 primeiros meses, 30 divulgações por mês">Quero minha divulgação automática</button></div>
 <div class="kit-price"><h3>Kit Essencial — associados</h3><p class="kit-value">R$ 19,99/mês</p><p>Depois da degustação, <strong>60 divulgações por mês</strong>, presença para ser encontrado por clientes novos, oportunidades e botão de contato direto interno.</p><button type="button" data-kit-plan="Kit Essencial — associados — R$ 19,99/mês, 60 divulgações por mês">Quero minha divulgação automática</button></div>
 <div class="kit-price"><h3>Kit Essencial — não associados</h3><p class="kit-value">R$ 25,99/mês</p><p><strong>30 cards prontos por mês</strong>, com vários modelos para divulgar na sua rede: antes e depois, horário vago, chamar cliente de volta, agenda da semana, depoimento, promoção ou combo, cuidado e manutenção, novo serviço e data comemorativa. Legenda/mensagem pronta quando couber. Referências ocultas na plataforma e completas só no card autorizado/baixado. Sem busca na plataforma e sem botão direto interno.</p><button type="button" data-kit-plan="Kit Essencial — não associados — R$ 25,99/mês, 30 divulgações por mês">Quero minha divulgação automática</button></div>
 </div>
-<div class="kit-addon"><strong>Kit Premium: associado adiciona +R$ 5,99/mês e libera Instagram direto + 5 cards bônus.</strong><br>Benefício só para associado ativo com Kit. Sem o adicional, associado e não associado baixam a imagem e postam manualmente. Pagamento avulso/manual, sem débito automático; nesta prévia não há cobrança nem controle no servidor.<button type="button" data-kit-plan="Instagram direto para associado com Kit — +R$ 5,99/mês e +5 cards bônus naquele mês">Quero Instagram direto</button></div>
-<div class="kit-merchan" aria-label="Como funciona o contato no Kit Agenda Cheia Automática">
+<div class="kit-addon"><strong>Kit Premium: associado adiciona +R$ 5,99/mês e libera Instagram direto + 5 cards bônus.</strong><br>Benefício só para associado ativo com Kit. Sem o adicional, associado e não associado baixam a imagem e postam manualmente. Pagamento avulso/manual, sem débito automático; a liberação acontece após a confirmação do pagamento.<button type="button" data-kit-plan="Instagram direto para associado com Kit — +R$ 5,99/mês e +5 cards bônus naquele mês">Quero Instagram direto</button></div>
+</div></details>
+<details class="wc-acc"><summary>Como funciona o contato, cota e Instagram direto</summary><div class="wc-acc-body"><div class="kit-merchan" aria-label="Como funciona o contato no Kit Agenda Cheia Automática">
 <p><strong>Como funciona o contato — sem letra miúda:</strong></p>
 <p><strong>1. Suas referências ficam ocultas na plataforma.</strong> Nome, empresa ou salão, Instagram e WhatsApp não aparecem na busca nem no perfil público. Eles aparecem somente no card que você autorizar, baixar, imprimir ou enviar.</p>
 <p><strong>2. Se você autorizar,</strong> o card baixado/compartilhado sai completo com as referências preenchidas, para divulgar na sua rede. Se não autorizar, ele sai só com nome, foto, serviço, dia/hora e bairro ou cidade.</p>
 <p><strong>3. Não associados</strong> podem comprar o Kit e usar o card completo na própria rede, mas não são encontrados na busca da plataforma e não têm o botão de contato direto interno.</p>
 <p><strong>4. Associados ativos</strong> têm a vantagem completa: podem ser encontrados por clientes novos dentro da Wallue Conecta, têm botão de contato direto interno, oportunidades e cotas melhores do Kit.</p>
-<p><strong>5. Confira antes de baixar ou enviar.</strong> Depois de enviado, quem receber pode encaminhar ou tirar print. O botão de contato direto dentro da Wallue Conecta é só para associado ativo; nesta prévia ele ainda não está ativo.</p>
-<p><strong>6. Como conta a cota:</strong> cada card final baixado ou compartilhado conta 1 divulgação do mês. Para não associados, são 30 cards prontos por mês. Só olhar a prévia e editar antes de baixar não conta. Nesta prévia, a contagem é demonstrativa; o controle no servidor entra com a venda/liberação.</p>
+<p><strong>5. Confira antes de baixar ou enviar.</strong> Depois de enviado, quem receber pode encaminhar ou tirar print. O botão de contato direto dentro da Wallue Conecta é só para associado ativo; ele é benefício de associados ativos.</p>
+<p><strong>6. Como conta a cota:</strong> cada card final baixado ou compartilhado conta 1 divulgação do mês. Para não associados, são 30 cards prontos por mês. Só olhar e editar antes de baixar não conta.</p>
 <p><strong>7. Instagram direto:</strong> associado ativo com Kit pode adicionar por +R$ 5,99/mês e ganhar +5 cards bônus naquele mês. O botão salva o card, copia a legenda e abre o aplicativo do Instagram; lá, você toca em +, escolhe a imagem salva, cola a legenda e confirma a postagem. Não associado não compra esse adicional. Sem ele, baixe a imagem e poste manualmente. Não pedimos senha do Instagram.</p>
 </div>
+</div></details>
 <p class="kit-note">Pagamento avulso, sem débito automático e com renovação manual. A liberação acontece após a confirmação do pagamento. Confira suas referências antes de baixar ou enviar: depois de enviado, o card pode ser encaminhado ou printado.</p>
 <p class="kit-message" id="kitPlanMessage" hidden role="status"></p>
 <div class="kit-generator" id="kit-generator">
 <h3>Teste agora como fica a sua divulgação</h3>
-<p class="kit-gen-intro">Escolha o modelo, preencha suas referências privadas, coloque a foto e baixe a imagem pronta. Com Instagram direto, o card é salvo, a legenda é copiada e o aplicativo do Instagram abre. Referências ocultas na plataforma; nesta prévia, foto e referências ficam só no seu aparelho/navegador.</p>
+<p class="kit-gen-intro">Escolha o modelo, preencha suas referências privadas, coloque a foto e baixe a imagem pronta. Com Instagram direto, o card é salvo, a legenda é copiada e o aplicativo do Instagram abre. Referências ocultas na plataforma; foto e referências ficam só no seu aparelho/navegador.</p>
 <div class="kit-models" id="kitModels" role="group" aria-label="Escolha o modelo da divulgação">
 <button type="button" data-kit-model="antes">Antes e depois</button>
 <button type="button" data-kit-model="vago" class="on">Horário vago</button>
@@ -396,7 +428,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button type="button" data-kit-model="data">Data comemorativa</button>
 </div>
 <div class="kit-form">
-<div class="kit-private"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você baixar, imprimir ou enviar. Nesta prévia, elas ficam só no seu aparelho/navegador e não são gravadas em servidor ou banco.</div>
+<div class="kit-private"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você baixar, imprimir ou enviar. Elas ficam só no seu aparelho/navegador.</div>
 <div><label for="kitNome">Seu nome</label><input type="text" id="kitNome" value="Maria" maxlength="60" autocomplete="name"></div>
 <div><label for="kitEmpresa">Empresa ou salão (opcional)</label><input type="text" id="kitEmpresa" value="" maxlength="60" autocomplete="organization" placeholder="Ex.: Espaço Maria"></div>
 <div><label for="kitInstagram">Instagram (opcional)</label><input type="text" id="kitInstagram" value="" maxlength="60" autocomplete="off" placeholder="Ex.: @maria.unhas"></div>
@@ -408,14 +440,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div><label for="kitFoto">Foto do seu trabalho</label><input type="file" id="kitFoto" accept="image/*"></div>
 </div>
 <label class="kit-auth" for="kitAutorizaReferencias"><input type="checkbox" id="kitAutorizaReferencias"><span>Autorizo minhas referências aparecerem somente no meu card baixado/enviado. Sei que, depois de enviar, quem receber pode encaminhar ou tirar print.</span></label>
-<p class="kit-small">Confira suas referências antes de baixar ou enviar. Cada card final baixado ou compartilhado conta 1 divulgação do mês; só olhar a prévia e editar não conta. A imagem abaixo já é a divulgação pronta. Se o botão de baixar não funcionar no seu celular, toque e segure a imagem para salvar.</p>
+<p class="kit-small">Confira suas referências antes de baixar ou enviar. Cada card final baixado ou compartilhado conta 1 divulgação do mês; só olhar e editar não conta. A imagem abaixo já é a divulgação pronta. Se o botão de baixar não funcionar no seu celular, toque e segure a imagem para salvar.</p>
 <img class="kit-preview" id="kitPreview" alt="Prévia da sua divulgação criada automaticamente">
-<div class="kit-counter" id="kitContador" role="status"><strong>Divulgações nesta prévia: 0 usadas • 30 restantes</strong><br>Contador demonstrativo, só neste aparelho. O controle real no servidor entra com a venda/liberação.</div>
+<div class="kit-counter" id="kitContador" role="status"><strong>Divulgações neste aparelho: 0 usadas • 30 restantes</strong></div>
 <div class="kit-caption" id="kitLegenda" aria-label="Legenda sugerida"></div>
 <div class="kit-whatsapp" id="kitMensagemWhatsApp" aria-label="Mensagem pronta para WhatsApp"></div>
 <div class="kit-instagram-test" id="kitInstagramDiretoBox">
 <label class="kit-auth" for="kitInstagramDiretoTeste"><input type="checkbox" id="kitInstagramDiretoTeste"><span>Instagram direto do associado: +R$ 5,99/mês + 5 cards bônus</span></label>
-<p id="kitInstagramDiretoStatus">Na prévia, marque aqui para testar como associado que pagou o adicional. No produto real, quem pagou toca direto no botão, sem caixinha.</p>
+<p id="kitInstagramDiretoStatus">Associados com Instagram direto tocam direto no botão. Marque aqui para ver como fica.</p>
 <button class="kit-test-instagram" id="kitTestarInstagramDireto" type="button">Testar Instagram direto</button>
 </div>
 <div class="kit-actions">
@@ -430,7 +462,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </section>
 </section><section class="wallue-gallery" id="areas-talentos" aria-label="Áreas e talentos da Wallue Conecta">
 <h2>Áreas e talentos que se conectam</h2>
-<p class="wallue-gallery-intro">Beleza, limpeza, diaristas, serviços gerais, cursos profissionalizantes e oportunidades em um só lugar.</p>
+<p class="wallue-gallery-intro">Beleza, salão, profissões, limpeza, diaristas, serviços gerais, cursos profissionalizantes, oportunidades e kits que ajudam o dia a dia em um só lugar.</p>
 <div class="wallue-gallery-track" aria-label="Galeria de áreas da Wallue Conecta">
 <figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/talento.webp.b64" alt="Arte Wallue Conecta com a Ana e a frase Seu talento merece ser visto" width="720" height="950" loading="lazy" decoding="async"><figcaption>Seu talento merece ser visto</figcaption></figure>
 <figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/esteticista.webp.b64" alt="Arte Wallue Conecta sobre esteticistas e novos clientes e oportunidades" width="720" height="720" loading="lazy" decoding="async"><figcaption>Beleza e estética</figcaption></figure>
@@ -442,6 +474,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/ana-diarista.webp.b64" alt="Ana, da Wallue Conecta, em uniforme de diarista e limpeza" width="640" height="952" loading="lazy" decoding="async"><figcaption>Limpeza com confiança</figcaption></figure>
 <figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/ana-tecnica-enfermagem-v2.webp.b64" alt="Ana como técnica de enfermagem, profissão na Wallue Conecta" width="640" height="880" loading="lazy" decoding="async"><figcaption>Técnica de enfermagem</figcaption></figure>
 <figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/ana-home-care-v3.webp.b64" alt="Ana em home care cuidando de idosa em casa, profissão na Wallue Conecta" width="640" height="880" loading="lazy" decoding="async"><figcaption>Home care</figcaption></figure>
+<figure class="wallue-gallery-card wallue-gallery-textcard"><div class="wc-gallery-main"><strong>Cursos profissionalizantes</strong><span>Microcursos práticos e introdutórios para começar, se organizar e valorizar seu trabalho.</span></div><figcaption>Cursos profissionalizantes</figcaption></figure>
+<figure class="wallue-gallery-card wallue-gallery-textcard"><div class="wc-gallery-main"><strong>Kits Wallue Conecta</strong><span>Kits de divulgação e transformação que ajudam o dia a dia do profissional a encher a agenda e vender mais.</span></div><figcaption>Kits Wallue Conecta</figcaption></figure>
 </div>
 <p class="wallue-gallery-hint">Deslize para o lado para ver as áreas.</p>
 </section>
@@ -548,7 +582,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <section class="panel hidden" id="publicDirectoryPreview" aria-label="Prévia pública de profissionais" style="max-width:1000px;margin:18px auto">
 <div class="feature-actions member-back"><button type="button" id="closePublicDirectory">Voltar</button></div>
 <h2 style="color:var(--purple)">Encontre profissionais</h2>
-<p class="fine">Veja uma prévia dos profissionais cadastrados por especialidade e localidade. Nome, cidade, bairro, especialidade e imagens de trabalho podem aparecer. WhatsApp, endereço e outros contatos privados não são exibidos nesta prévia.</p>
+<p class="fine">Veja uma prévia dos profissionais cadastrados por especialidade e localidade. Nome, cidade, bairro, especialidade e imagens de trabalho podem aparecer. WhatsApp, endereço e outros contatos privados não são exibidos nesta página.</p>
 <div class="feature-form">
 <div class="wide"><label for="publicDirectoryName">Nome do profissional ou salão</label><input id="publicDirectoryName" placeholder="Digite um nome"></div>
 <div><label for="publicDirectoryCity">Cidade</label><input id="publicDirectoryCity" placeholder="Filtrar por cidade"></div>
@@ -1297,7 +1331,7 @@ async function loadOpportunities(){const results=document.getElementById('opport
 async function loadReceivedInterests(){const el=document.getElementById('receivedResults');el.innerHTML='';const {data,error}=await supabase.rpc('get_received_opportunity_interests');if(error){el.textContent='Não foi possível carregar os interesses recebidos.';return;}if(!data?.length){el.textContent='Ainda não há manifestações de interesse nas suas publicações.';return;}for(const item of data){const c=document.createElement('article');c.className='feature-item';let contact=item.applicant_whatsapp?'<p><strong>Contato desbloqueado:</strong> '+esc(item.applicant_whatsapp)+'</p><p><a href="https://wa.me/'+esc(item.applicant_whatsapp.replace(/\\D/g,''))+'" target="_blank" rel="noopener">Conversar pelo WhatsApp</a></p>':item.contact_authorized?'<p class="fine">A pessoa autorizou a liberação do WhatsApp. Desbloqueie com 1 crédito para ver o contato.</p><button type="button" class="primary" data-unlock-interest="'+esc(item.interest_id)+'">Desbloquear contato — 1 crédito</button>':'<p class="fine">A pessoa ainda não autorizou compartilhar o WhatsApp.</p>';c.innerHTML='<strong>'+esc(item.opportunity_title||'Oportunidade')+'</strong><p>Interessado(a): '+esc(item.applicant_name||'Membro Wallue')+'</p><p>'+esc(({client:'Cliente',job_seeker:'Busca oportunidades',professional:'Profissional autônomo',salon:'Proprietário de salão',company:'Empresa parceira'})[item.applicant_profile_type]||item.applicant_profile_type||'')+' · '+esc(item.applicant_city||'')+(item.applicant_neighborhood?' — '+esc(item.applicant_neighborhood):'')+'</p>'+(serviceModeLabel(item.applicant_service_mode)?'<p><strong>Forma de atendimento:</strong> '+esc(serviceModeLabel(item.applicant_service_mode))+'</p>':'')+contact+'<p class="fine">Interesse recebido · '+new Date(item.interest_created_at).toLocaleDateString('pt-BR')+'</p>';el.append(c);}}
 async function loadMyInterests(){const el=document.getElementById('interestResults');el.innerHTML='';const {data,error}=await supabase.from('opportunity_interests').select('id,status,created_at,opportunities(title,city,category)').eq('interested_user_id',signedInUser.id).order('created_at',{ascending:false}).limit(50);if(error){el.textContent='Não foi possível carregar suas manifestações.';return;}if(!data?.length){el.textContent='Você ainda não demonstrou interesse em oportunidades.';return;}for(const item of data){const c=document.createElement('article');c.className='feature-item';c.innerHTML='<strong>'+esc(item.opportunities?.title||'Oportunidade')+'</strong><p>'+esc(item.opportunities?.category||'')+' · '+esc(item.opportunities?.city||'')+'</p><p class="fine">Situação: '+esc(item.status)+'</p>';el.append(c);}}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-unlock-interest]');if(!b)return;if(!confirm('Usar 1 crédito para desbloquear o WhatsApp desta pessoa?'))return;b.disabled=true;b.textContent='Desbloqueando…';const {data,error}=await supabase.rpc('unlock_opportunity_interest',{p_interest_id:b.dataset.unlockInterest});if(error){b.disabled=false;b.textContent='Desbloquear contato — 1 crédito';alert(error.message.includes('insufficient_credits')?'Você não tem créditos. Compre créditos na carteira para desbloquear.':'Não foi possível desbloquear agora. Tente novamente.');return;}await loadReceivedInterests();refreshOpportunityBadge();});
-async function renderProfilePreview(p){const box=document.getElementById('profilePreview');box.innerHTML='';const {data:m}=await supabase.from('wallue_profile_media').select('object_path').eq('user_id',signedInUser.id).eq('media_kind','profile').eq('is_public',true).order('created_at',{ascending:false}).limit(1).maybeSingle();if(m?.object_path){const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(m.object_path);const img=document.createElement('img');img.src=publicUrl;img.alt='Foto de perfil';img.style.cssText='width:88px;height:88px;object-fit:cover;border-radius:50%;float:left;margin:0 12px 8px 0';box.append(img);}const n=document.createElement('strong');n.textContent=p.company_name||p.full_name||'Perfil Wallue';const d=document.createElement('p');d.textContent=(p.service_interest||'Associado Wallue')+' · '+(p.city||'')+(p.neighborhood?' — '+p.neighborhood:'');box.append(n,d);if(serviceModeLabel(p.service_mode)){const attendance=document.createElement('p');attendance.innerHTML='<strong>Forma de atendimento:</strong> ';attendance.append(document.createTextNode(serviceModeLabel(p.service_mode)));box.append(attendance);}const priv=document.createElement('p');priv.className='fine';priv.textContent='Seus dados cadastrados (só você vê): '+(p.whatsapp?'WhatsApp '+p.whatsapp:'sem WhatsApp cadastrado')+(signedInUser?.email?' · E-mail '+signedInUser.email:'');box.append(priv);if(['professional','salon'].includes(signedInProfile)){const wallet=document.createElement('div');wallet.className='feature-item';wallet.style.cssText='clear:both;margin-top:14px;border:1px solid #d8c8ec;border-radius:12px;padding:12px';const label=document.createElement('strong');label.textContent='Minha carteira Wallue';const balance=document.createElement('div');balance.id='profileCreditBalance';balance.style.cssText='font-size:24px;font-weight:800;color:var(--purple);margin:5px 0';balance.textContent='Consultando…';const link=document.createElement('button');link.type='button';link.className='primary';link.textContent='Ver minha carteira de créditos';link.addEventListener('click',()=>showMemberView('wallet'));wallet.append(label,balance,link);box.append(wallet);refreshCreditBalance().catch(()=>{balance.textContent='Saldo indisponível no momento';});}if(p.instagram_url){const a=document.createElement('a');a.href=p.instagram_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ver Instagram';box.append(a);}const note=document.createElement('p');note.className='fine';note.textContent='Seu WhatsApp e e-mail não aparecem nesta prévia pública.';box.append(note);}
+async function renderProfilePreview(p){const box=document.getElementById('profilePreview');box.innerHTML='';const {data:m}=await supabase.from('wallue_profile_media').select('object_path').eq('user_id',signedInUser.id).eq('media_kind','profile').eq('is_public',true).order('created_at',{ascending:false}).limit(1).maybeSingle();if(m?.object_path){const {data:{publicUrl}}=supabase.storage.from('wallue-public-media').getPublicUrl(m.object_path);const img=document.createElement('img');img.src=publicUrl;img.alt='Foto de perfil';img.style.cssText='width:88px;height:88px;object-fit:cover;border-radius:50%;float:left;margin:0 12px 8px 0';box.append(img);}const n=document.createElement('strong');n.textContent=p.company_name||p.full_name||'Perfil Wallue';const d=document.createElement('p');d.textContent=(p.service_interest||'Associado Wallue')+' · '+(p.city||'')+(p.neighborhood?' — '+p.neighborhood:'');box.append(n,d);if(serviceModeLabel(p.service_mode)){const attendance=document.createElement('p');attendance.innerHTML='<strong>Forma de atendimento:</strong> ';attendance.append(document.createTextNode(serviceModeLabel(p.service_mode)));box.append(attendance);}const priv=document.createElement('p');priv.className='fine';priv.textContent='Seus dados cadastrados (só você vê): '+(p.whatsapp?'WhatsApp '+p.whatsapp:'sem WhatsApp cadastrado')+(signedInUser?.email?' · E-mail '+signedInUser.email:'');box.append(priv);if(['professional','salon'].includes(signedInProfile)){const wallet=document.createElement('div');wallet.className='feature-item';wallet.style.cssText='clear:both;margin-top:14px;border:1px solid #d8c8ec;border-radius:12px;padding:12px';const label=document.createElement('strong');label.textContent='Minha carteira Wallue';const balance=document.createElement('div');balance.id='profileCreditBalance';balance.style.cssText='font-size:24px;font-weight:800;color:var(--purple);margin:5px 0';balance.textContent='Consultando…';const link=document.createElement('button');link.type='button';link.className='primary';link.textContent='Ver minha carteira de créditos';link.addEventListener('click',()=>showMemberView('wallet'));wallet.append(label,balance,link);box.append(wallet);refreshCreditBalance().catch(()=>{balance.textContent='Saldo indisponível no momento';});}if(p.instagram_url){const a=document.createElement('a');a.href=p.instagram_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ver Instagram';box.append(a);}const note=document.createElement('p');note.className='fine';note.textContent='Seu WhatsApp e e-mail não aparecem publicamente.';box.append(note);}
 document.getElementById('saveProfileButton').addEventListener('click',async()=>{const b=document.getElementById('saveProfileButton'),m=document.getElementById('profileEditMessage');b.disabled=true;try{const full_name=document.getElementById('editFullName').value.trim(),city=document.getElementById('editCity').value.trim(),whatsapp=document.getElementById('editWhatsapp').value.trim(),instagram_url=document.getElementById('editInstagram').value.trim();if(full_name.length<2||city.length<2)throw new Error('Informe nome completo e cidade.');const digits=whatsapp.replace(/\\D/g,'');if(digits.length<10||digits.length>15)throw new Error('Informe um WhatsApp válido com DDD.');if(instagram_url){const u=new URL(instagram_url);if(!['instagram.com','www.instagram.com'].includes(u.hostname.toLowerCase()))throw new Error('Informe um link válido do Instagram.');}const serviceModeApplicable=['professional','salon'].includes(signedInProfile)||(signedInProfile==='client'&&signedInClientIntent==='job_opportunities');const service_mode=document.getElementById('editServiceMode').value||null;if(serviceModeApplicable&&!service_mode)throw new Error('Informe como você atende.');const patch={full_name,city,neighborhood:document.getElementById('editNeighborhood').value.trim()||null,whatsapp,service_interest:document.getElementById('editService').value.trim()||null,service_mode:serviceModeApplicable?service_mode:null,instagram_url:instagram_url||null,updated_at:new Date().toISOString()};if(signedInProfile==='company')patch.company_name=document.getElementById('editCompanyName').value.trim();const {error}=await supabase.from('wallue_profiles').update(patch).eq('user_id',signedInUser.id);if(error)throw error;const {data:p,error:re}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',signedInUser.id).single();if(re)throw re;await renderProfilePreview(p);m.textContent='Perfil atualizado com sucesso.';m.classList.remove('hidden','error');}catch(e){m.textContent=e.message||'Não foi possível salvar.';m.classList.remove('hidden');m.classList.add('error');}finally{b.disabled=false;}});
 
 function showMemberView(view,scroll=true){
@@ -1851,7 +1885,7 @@ function kitAtualizarContador(){
   var total=kitTotalPrevia+(kitInstagramDiretoLiberado()?5:0);
   var restantes=Math.max(0,total-kitUsadasPrevia);
   var el=document.getElementById('kitContador');
-  if(el) el.innerHTML='<strong>Divulgações nesta prévia: '+kitUsadasPrevia+' usadas • '+restantes+' restantes</strong><br>Contador demonstrativo, só neste aparelho. O controle real no servidor entra com a venda/liberação.';
+  if(el) el.innerHTML='<strong>Divulgações neste aparelho: '+kitUsadasPrevia+' usadas • '+restantes+' restantes</strong>';
 }
 function kitContarDivulgacao(){
   kitUsadasPrevia++;
@@ -2040,8 +2074,9 @@ function kitSelecionarModelo(modelo,rolar){
     }
   }
 }
+var kitWeekText={agenda:'<strong>Segunda — Agenda da semana:</strong> mostre seus horários abertos para a cliente reservar.',antes:'<strong>Terça — Antes e depois:</strong> mostre o resultado do seu trabalho com foto e legenda pronta.',vago:'<strong>Quarta — Horário vago:</strong> abriu um horário? Divulgue agora para não perder a vaga.',cuidado:'<strong>Quinta — Cuidado e retorno:</strong> lembre a cliente de manter o cuidado e voltar.',promocao:'<strong>Sexta — Promoção ou combo:</strong> apresente uma oferta clara para fechar a semana.',depoimento:'<strong>Sábado — Depoimento:</strong> transforme a palavra de uma cliente em confiança para novas clientes.',voltar:'<strong>Domingo — Cliente sumida:</strong> “Seu brilho está fazendo falta.” Um carinho para ela voltar.'};
 document.querySelectorAll('[data-kit-week]').forEach(function(btn){
-  btn.addEventListener('click',function(){ kitSelecionarModelo(btn.getAttribute('data-kit-week'),true); });
+  btn.addEventListener('click',function(){ var m=btn.getAttribute('data-kit-week'); kitSelecionarModelo(m,false); var n=document.getElementById('kitWeekNote'); if(n){n.innerHTML=kitWeekText[m]+'<br><a href="#kit-generator">Criar este modelo agora</a>'; n.scrollIntoView({behavior:'smooth',block:'center'});} });
 });
 ['kitNome','kitEmpresa','kitInstagram','kitWhatsApp','kitServico','kitQuando','kitBairro','kitTexto'].forEach(function(id){
   document.getElementById(id).addEventListener('input',kitDesenhar);
@@ -2050,7 +2085,7 @@ document.getElementById('kitAutorizaReferencias').addEventListener('change',kitD
 document.getElementById('kitFoto').addEventListener('change',function(){
   var f=this.files && this.files[0]; if(!f) return;
   var img=new Image();
-  img.onload=function(){ kitFotoImg=img; kitDesenhar(); kitMsg('Foto colocada. Veja a prévia acima.'); };
+  img.onload=function(){ kitFotoImg=img; kitDesenhar(); kitMsg('Foto colocada. Veja acima.'); };
   img.src=URL.createObjectURL(f);
 });
 function kitMsg(t){ document.getElementById('kitStatus').textContent=t; }
@@ -2063,7 +2098,7 @@ function kitAtualizarInstagramDireto(){
   if(box) box.classList.remove('attention');
   if(testar) testar.hidden=liberado;
   if(typeof kitAtualizarContador==='function') kitAtualizarContador();
-  st.textContent=liberado?'Pronto: agora toque em “2) Levar para o Instagram”. O card será salvo, a legenda copiada e o aplicativo do Instagram vai abrir. Lá, toque em +, escolha a imagem salva e cole a legenda.':'Na prévia, marque aqui para testar como associado que pagou o adicional. No produto real, quem pagou toca direto no botão, sem caixinha.';
+  st.textContent=liberado?'Pronto: agora toque em “2) Levar para o Instagram”. O card será salvo, a legenda copiada e o aplicativo do Instagram vai abrir. Lá, toque em +, escolha a imagem salva e cole a legenda.':'Associados com Instagram direto tocam direto no botão. Marque aqui para ver como fica.';
 }
 function kitCopiarLegendaSilencioso(){
   var t=kitLegenda();
@@ -2105,7 +2140,7 @@ document.getElementById('kitCopiarWhatsApp').addEventListener('click',function()
 });
 document.getElementById('kitBaixar').addEventListener('click',function(){
   kitContarDivulgacao();
-  kitMsg('Baixando a imagem… Se não baixar, toque e segure a imagem da prévia para salvar.');
+  kitMsg('Baixando a imagem… Se não baixar, toque e segure a imagem para salvar.');
 });
 function kitBaixarImagem(){
   var a=document.createElement('a');
@@ -2137,7 +2172,7 @@ function kitLevarInstagramDireto(){
 }
 document.getElementById('kitInstagramDiretoTeste').addEventListener('change',function(){
   kitAtualizarInstagramDireto();
-  kitMsg(kitInstagramDiretoLiberado()?'Pronto. Agora toque em “2) Levar para o Instagram”.':'Bloqueado sem o adicional. Na prévia, marque aqui para testar como associado que pagou o adicional.');
+  kitMsg(kitInstagramDiretoLiberado()?'Pronto. Agora toque em “2) Levar para o Instagram”.':'Instagram direto é benefício de associados com o adicional. Marque aqui para ver como fica.');
 });
 document.getElementById('kitTestarInstagramDireto').addEventListener('click',function(){
   var check=document.getElementById('kitInstagramDiretoTeste'), btn=document.getElementById('kitLevarInstagram');
@@ -2151,7 +2186,7 @@ document.getElementById('kitLevarInstagram').addEventListener('click',function()
   if(!kitInstagramDiretoLiberado()){
     var box=document.getElementById('kitInstagramDiretoBox'), check=document.getElementById('kitInstagramDiretoTeste');
     if(box){ box.classList.add('attention'); box.scrollIntoView({behavior:'smooth',block:'center'}); }
-    kitMsg('Bloqueado sem o adicional. Na prévia, marque aqui para testar como associado que pagou o adicional — ou toque em “Testar Instagram direto”. No produto real, quem pagou toca direto no botão, sem caixinha.');
+    kitMsg('Instagram direto é benefício de associados com o adicional. Marque aqui para ver como fica — ou toque em “Testar Instagram direto”.');
     if(check && check.focus) setTimeout(function(){check.focus({preventScroll:true});},350);
     return;
   }
@@ -2167,10 +2202,10 @@ function kitAtualizarMonte(){
   if(insta.checked || nov.checked){
     insta.checked=true; nov.checked=true;
     if(teste && !teste.checked){ teste.checked=true; kitAtualizarInstagramDireto(); }
-    resumo.textContent='Você montou: Kit Premium, só para associados. Degustação R$ 15,98/mês (R$ 9,99 + R$ 5,99); depois R$ 25,98/mês (R$ 19,99 + R$ 5,99), com Instagram direto, +5 cards bônus, modelos novos e novidades. Nesta prévia, é demonstrativo e nenhum pagamento é cobrado.';
+    resumo.textContent='Você montou: Kit Premium, só para associados. Degustação R$ 15,98/mês (R$ 9,99 + R$ 5,99); depois R$ 25,98/mês (R$ 19,99 + R$ 5,99), com Instagram direto, +5 cards bônus, modelos novos e novidades. A liberação acontece após a confirmação do pagamento.';
   }else{
     if(teste && teste.checked){ teste.checked=false; kitAtualizarInstagramDireto(); }
-    resumo.textContent='Você montou: Kit Essencial. Associados pagam menos; não associados ficam no Essencial por R$ 25,99/mês. Nesta prévia, é demonstrativo e nenhum pagamento é cobrado.';
+    resumo.textContent='Você montou: Kit Essencial. Associados pagam menos; não associados ficam no Essencial por R$ 25,99/mês. A liberação acontece após a confirmação do pagamento.';
   }
 }
 ['kitMonteInstagram','kitMonteNovidades'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('change',kitAtualizarMonte); });
@@ -2180,7 +2215,7 @@ document.querySelectorAll('[data-kit-plan]').forEach(function(btn){
   btn.addEventListener('click',function(){
     var box=document.getElementById('kitPlanMessage');
     box.hidden=false;
-    box.textContent='Você escolheu: '+btn.getAttribute('data-kit-plan')+'. Nesta prévia nenhum pagamento é cobrado. Quando a venda abrir, a liberação acontece após a confirmação do pagamento, sem débito automático.';
+    box.textContent='Você escolheu: '+btn.getAttribute('data-kit-plan')+'. A liberação acontece após a confirmação do pagamento, sem débito automático.';
     box.scrollIntoView({behavior:'smooth',block:'center'});
   });
 });
@@ -2191,13 +2226,13 @@ document.querySelectorAll('[data-kit-plan]').forEach(function(btn){
 <div class="kit-video-modal" id="kitVideoModal" hidden role="dialog" aria-modal="true" aria-labelledby="kitVideoTitle">
 <div class="kit-video-box">
 <h3 id="kitVideoTitle">Veja como funciona</h3>
-<p><strong>Vídeo de apresentação da Ana — prévia demonstrativa.</strong></p>
+<p><strong>Vídeo de apresentação da Ana — em preparação.</strong></p>
 <p>A Ana conta a história do Kit: talento sem divulgação fica escondido. Depois mostra o card sendo criado no celular e levado ao Instagram em segundos.</p>
 <p>1. Escolha o modelo pronto.<br>2. Coloque sua foto.<br>3. Baixe ou leve para o Instagram e confirme a postagem.</p>
 <p><strong>Divulgação pronta no celular, em segundos.</strong></p>
 <button type="button" class="kit-video-close" id="kitVideoClose">Entendi, quero testar</button>
 </div>
 </div>
-<script>(function(){var st=document.getElementById('kitSosStatus');document.querySelectorAll('[data-kit-sos-demo]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-kit-sos-demo');if(v==='sos')st.textContent='Demonstração: seu horário entraria no mural SOS por 48 horas. Nada foi enviado nesta prévia.';else if(v==='sim')st.textContent='Demonstração: cliente confirmou. A associada seria avisada no celular/plataforma.';else st.textContent='Demonstração: cliente pediu reagendar. A associada seria avisada para oferecer outro horário.';});});})();</script>
+<script>(function(){var st=document.getElementById('kitSosStatus');document.querySelectorAll('[data-kit-sos-demo]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-kit-sos-demo');if(v==='sos')st.textContent='Seu horário ficaria no mural SOS por 48 horas. O envio automático está em preparação.';else if(v==='sim')st.textContent='Cliente confirmou. Associados são avisados no celular/plataforma.';else st.textContent='Cliente pediu reagendar. Associados são avisados para oferecer outro horário.';});});})();</script>
 </body>
 </html>
