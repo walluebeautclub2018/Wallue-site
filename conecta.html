@@ -159,6 +159,11 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .kit-form input{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #d9c7a3;border-radius:12px;font-size:16px;background:#fff;color:#2d0e35}
 .kit-form input[type=file]{border-style:dashed;border-color:#c99a45}
 .kit-small{font-size:13px;color:#7a647e;margin:8px 0 0;line-height:1.5}
+.kit-private{grid-column:1/-1;margin-top:16px;padding:16px;border:2px solid #c99a45;border-radius:16px;background:#fff7e8;color:#4a1b50;line-height:1.55}
+.kit-private strong{display:block;margin-bottom:6px;font-size:17px}
+.kit-auth{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:16px;border:1.5px solid #d9c7a3;border-radius:16px;background:#fff;color:#2d0e35;line-height:1.55;cursor:pointer}
+.kit-auth input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:#4a1b50}
+.kit-auth span{font-weight:700}
 .kit-preview{width:100%;max-width:680px;margin:20px auto 0;border-radius:18px;box-shadow:0 10px 30px #2d0e352e;display:block}
 .kit-caption{max-width:720px;margin:18px auto 0;padding:14px;border:1.5px solid #e7d6b8;border-radius:14px;background:#fff;line-height:1.55;white-space:pre-wrap}
 .kit-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:820px;margin:16px auto 0}
@@ -174,7 +179,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 #merch-panel-apresentacao .kit-feature strong{color:#f6e2a6}
 .kit-feature-btn{display:inline-block;margin-top:10px;padding:15px 26px;border-radius:30px;background:linear-gradient(135deg,#f6e2a6,#c99a45);color:#2d0e35;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 8px 20px #00000040}
 .kit-feature-btn:focus-visible{outline:3px solid #f6e2a6;outline-offset:2px}
-@media(max-width:700px){.kit-section{padding:28px 10px}.kit-steps,.kit-prices,.kit-form,.kit-actions{grid-template-columns:1fr}.kit-generator{padding:22px 10px}.kit-models{grid-template-columns:1fr}.kit-preview{width:calc(100% + 20px);max-width:none;margin:20px -10px 0;border-radius:14px}}
+@media(max-width:700px){.kit-section{padding:28px 10px}.kit-steps,.kit-prices,.kit-form,.kit-actions{grid-template-columns:1fr}.kit-generator{padding:22px 10px}.kit-models{grid-template-columns:1fr 1fr}.kit-preview{width:calc(100% + 20px);max-width:none;margin:20px -10px 0;border-radius:14px}}
 </style>
 </head>
 <body>
@@ -206,7 +211,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div class="feature-item"><h4>3. Salões e espaços de beleza</h4><p>Divulgue seu estabelecimento, sua equipe, os serviços oferecidos e os trabalhos realizados. Amplie sua visibilidade e conecte-se com clientes interessados na sua região.</p></div>
 <div class="feature-item"><h4>4. Oportunidades de trabalho — pessoas e empresas</h4><p><strong>Está procurando trabalho?</strong> Cadastre seu perfil e informe suas áreas de interesse e disponibilidade para que possa ser considerado em oportunidades compatíveis.</p><p><strong>É uma empresa e procura colaboradores?</strong> Informe o perfil profissional de que precisa. A Wallue Conecta organiza as informações e aproxima empresas de pessoas interessadas em oportunidades de trabalho. A empresa associada recebe três indicações mensais de bonificação, conforme as regras da plataforma, e pode contratar pacotes adicionais.</p><p>As indicações de oportunidades de trabalho são diferentes das indicações de clientes interessados em serviços.</p></div>
 <div class="feature-item"><h4>5. Cursos profissionalizantes</h4><p>Microcursos práticos e introdutórios para começar, se organizar e valorizar seu trabalho.</p></div>
-<div class="feature-item kit-feature"><h4>6. Kit Agenda Cheia no Celular — sua divulgação criada automaticamente</h4><p><strong>Você já imaginou ter a sua divulgação criada automaticamente?</strong> Pois é o que a Wallue Conecta está trazendo para você. Chega de travar na hora de divulgar: escolha um modelo pronto criado pela Wallue Conecta — <strong>Horário vago</strong>, <strong>Antes e depois</strong> ou <strong>Cliente voltar</strong> — preencha seu nome, serviço, dia e hora, coloque a foto do seu trabalho e baixe a divulgação pronta, com legenda sugerida para copiar e postar. Tudo direto do seu celular, em poucos minutos.</p><p><strong>Associados começam com bônus de entrada: 48 horas para testar, com 5 divulgações.</strong> Depois, degustação de R$ 9,99/mês nos 3 primeiros meses. Quem não quer uma divulgação automática trabalhando pelo seu nome todos os dias?</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">Quero minha divulgação automática</a></p></div>
+<div class="feature-item kit-feature"><h4>6. Kit Agenda Cheia no Celular — sua divulgação criada automaticamente</h4><p><strong>Você já imaginou ter a sua divulgação criada automaticamente?</strong> Pois é o que a Wallue Conecta está trazendo para você. Chega de travar na hora de divulgar: escolha um modelo pronto criado pela Wallue Conecta — <strong>Antes e depois, Horário vago, Cliente voltar, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa</strong> — preencha suas referências privadas, serviço, dia e hora, coloque a foto do seu trabalho e baixe a divulgação pronta, com legenda sugerida para copiar e postar. Suas referências ficam ocultas na plataforma e aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. Tudo direto do seu celular, em poucos minutos.</p><p><strong>Associados começam com bônus de entrada: 48 horas para testar, com 5 divulgações.</strong> Depois, degustação de R$ 9,99/mês nos 3 primeiros meses. Quem não quer uma divulgação automática trabalhando pelo seu nome todos os dias?</p><p><a class="kit-feature-btn open-kit-link" href="#kit-agenda-cheia">Quero minha divulgação automática</a></p></div>
 <p><strong>Quer fazer parte? Consulte as regras, escolha seu perfil e faça seu cadastro.</strong></p>
 </div>
 <div class="merch-panel" id="merch-panel-funciona" role="tabpanel" hidden>
@@ -239,44 +244,57 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <h2>Você já imaginou ter a sua divulgação criada automaticamente?</h2>
 <p class="kit-merchan">Pois é o que a Wallue Conecta está trazendo para você.</p>
 <div class="kit-steps">
-<div class="kit-step"><strong>1. Preencha</strong>Seu nome, serviço, dia, hora e bairro ou cidade.</div>
+<div class="kit-step"><strong>1. Preencha suas referências</strong>Nome, empresa ou salão, Instagram, WhatsApp, serviço, dia, hora e bairro ou cidade. Elas ficam ocultas na plataforma.</div>
 <div class="kit-step"><strong>2. Coloque a foto</strong>A foto do seu trabalho, direto do seu celular.</div>
-<div class="kit-step"><strong>3. Baixe e poste</strong>Divulgação pronta com legenda sugerida para copiar.</div>
+<div class="kit-step"><strong>3. Baixe e poste</strong>Com a sua autorização, o card baixado sai completo para divulgar na sua rede, com legenda sugerida para copiar.</div>
 </div>
-<p class="kit-merchan"><strong>Os modelos já vêm prontos, criados pela Wallue Conecta:</strong> Horário vago, Antes e depois e Cliente voltar. Você só preenche seus dados, coloca a foto do seu trabalho e a divulgação sai pronta — a ideia e o modelo são nossos, o conteúdo é do seu trabalho.</p>
-<p class="kit-merchan"><strong>Botão de contato direto é benefício de associado ativo.</strong> É esse botão que liga a cliente direto à profissional dentro da Wallue Conecta — por isso ele fica reservado para quem é associado ativo. Quem ainda não é associado pode comprar o Kit e gerar as suas divulgações, sem o botão direto de contato. Nesta prévia o botão ainda não está ativo; ele entra como benefício do associado ativo.</p>
+<p class="kit-merchan"><strong>Os modelos já vêm prontos, criados pela Wallue Conecta:</strong> Antes e depois, Horário vago, Cliente voltar, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa. Você só preenche suas referências privadas, coloca a foto do seu trabalho e a divulgação sai pronta — a ideia e o modelo são nossos, o conteúdo é do seu trabalho.</p>
+<p class="kit-merchan"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. <strong>Botão de contato direto dentro da Wallue Conecta é benefício somente de associados ativos</strong>, que também podem ser encontrados por clientes novos na plataforma, receber oportunidades e usar cotas melhores do Kit. Quem ainda não é associado pode comprar o Kit e divulgar o card completo na própria rede, sem aparecer na busca da plataforma e sem o botão direto interno. Nesta prévia o botão interno ainda não está ativo; ele entra como benefício do associado ativo.</p>
 <div class="kit-prices" aria-label="Valores do Kit Agenda Cheia no Celular">
 <div class="kit-price featured"><h3>Bônus de entrada para associados</h3><p class="kit-value">48 horas</p><p><strong>5 divulgações</strong> para você testar e decidir se gostou.</p><button type="button" data-kit-plan="Bônus de entrada para associados — 48 horas com 5 divulgações">Quero minha divulgação automática</button></div>
 <div class="kit-price"><h3>Degustação para associados</h3><p class="kit-value">R$ 9,99/mês</p><p>Nos <strong>3 primeiros meses</strong>, com <strong>30 divulgações por mês</strong>.</p><button type="button" data-kit-plan="Degustação para associados — R$ 9,99/mês nos 3 primeiros meses, 30 divulgações por mês">Quero minha divulgação automática</button></div>
-<div class="kit-price"><h3>Associados</h3><p class="kit-value">R$ 19,99/mês</p><p>Depois da degustação, <strong>60 divulgações por mês</strong>.</p><button type="button" data-kit-plan="Associados — R$ 19,99/mês, 60 divulgações por mês">Quero minha divulgação automática</button></div>
-<div class="kit-price"><h3>Não associados</h3><p class="kit-value">R$ 25,99/mês</p><p><strong>30 divulgações por mês</strong> para divulgar seu trabalho.</p><button type="button" data-kit-plan="Não associados — R$ 25,99/mês, 30 divulgações por mês">Quero minha divulgação automática</button></div>
+<div class="kit-price"><h3>Associados</h3><p class="kit-value">R$ 19,99/mês</p><p>Depois da degustação, <strong>60 divulgações por mês</strong>, presença para ser encontrado por clientes novos, oportunidades e botão de contato direto interno.</p><button type="button" data-kit-plan="Associados — R$ 19,99/mês, 60 divulgações por mês">Quero minha divulgação automática</button></div>
+<div class="kit-price"><h3>Não associados</h3><p class="kit-value">R$ 25,99/mês</p><p><strong>30 cards prontos por mês</strong>, com vários modelos para divulgar na sua rede: antes e depois, horário vago, cliente voltar, agenda da semana, depoimento, promoção ou combo, cuidado e manutenção, novo serviço e data comemorativa. Legenda/mensagem pronta quando couber. Referências ocultas na plataforma e completas só no card autorizado/baixado. Sem busca na plataforma e sem botão direto interno.</p><button type="button" data-kit-plan="Não associados — R$ 25,99/mês, 30 divulgações por mês">Quero minha divulgação automática</button></div>
 </div>
 <div class="kit-merchan" aria-label="Como funciona o contato no Kit Agenda Cheia">
 <p><strong>Como funciona o contato — sem letra miúda:</strong></p>
-<p><strong>1. A divulgação gerada</strong> sai com o nome da pessoa, a foto do trabalho, o serviço, o dia e a hora e o bairro ou cidade. Não sai telefone, WhatsApp, empresa/estabelecimento nem Wallue Conecta na imagem.</p>
-<p><strong>2. Associados ativos</strong> têm o benefício do botão de contato direto para a cliente chamar e agendar, além das cotas melhores do Kit.</p>
-<p><strong>3. Não associados</strong> também podem comprar o Kit e gerar as suas divulgações, mas sem o botão de contato direto.</p>
-<p><strong>4. Por que é assim?</strong> Porque o contato direto é um benefício de quem é associado: é a assinatura que mantém a profissional conectada com as clientes dentro da Wallue Conecta, e esse valor precisa ser de quem assina.</p>
-<p>A imagem baixada é uma foto pronta para postar e enviar — o “Quero agendar” desenhado nela não é clicável. O botão de contato direto é outro recurso, da plataforma, reservado ao associado ativo; nesta prévia ele ainda não está ativo.</p>
+<p><strong>1. Suas referências ficam ocultas na plataforma.</strong> Nome, empresa ou salão, Instagram e WhatsApp não aparecem na busca nem no perfil público. Eles aparecem somente no card que você autorizar, baixar, imprimir ou enviar.</p>
+<p><strong>2. Se você autorizar,</strong> o card baixado/compartilhado sai completo com as referências preenchidas, para divulgar na sua rede. Se não autorizar, ele sai só com nome, foto, serviço, dia/hora e bairro ou cidade.</p>
+<p><strong>3. Não associados</strong> podem comprar o Kit e usar o card completo na própria rede, mas não são encontrados na busca da plataforma e não têm o botão de contato direto interno.</p>
+<p><strong>4. Associados ativos</strong> têm a vantagem completa: podem ser encontrados por clientes novos dentro da Wallue Conecta, têm botão de contato direto interno, oportunidades e cotas melhores do Kit.</p>
+<p><strong>5. Confira antes de baixar ou enviar.</strong> Depois de enviado, quem receber pode encaminhar ou tirar print. A imagem baixada é uma foto pronta para postar e enviar — o “Quero agendar” desenhado nela não é clicável. O botão de contato direto interno é outro recurso, reservado ao associado ativo; nesta prévia ele ainda não está ativo.</p>
+<p><strong>6. Como conta a cota:</strong> cada card final baixado ou compartilhado conta 1 divulgação do mês. Para não associados, são 30 cards prontos por mês. Só olhar a prévia e editar antes de baixar não conta. Nesta prévia, a contagem é demonstrativa; o controle no servidor entra com a venda/liberação.</p>
 </div>
-<p class="kit-note">Pagamento avulso, sem débito automático e com renovação manual. A liberação acontece após a confirmação do pagamento. Não coloque telefone, WhatsApp, e-mail ou QR Code na imagem da divulgação.</p>
+<p class="kit-note">Pagamento avulso, sem débito automático e com renovação manual. A liberação acontece após a confirmação do pagamento. Confira suas referências antes de baixar ou enviar: depois de enviado, o card pode ser encaminhado ou printado.</p>
 <p class="kit-message" id="kitPlanMessage" hidden role="status"></p>
 <div class="kit-generator" id="kit-generator">
 <h3>Teste agora como fica a sua divulgação</h3>
-<p class="kit-gen-intro">Escolha o modelo, preencha, coloque a foto do seu trabalho e baixe a imagem pronta. A divulgação sai só com o seu nome — sem empresa, sem telefone e sem o nome da Wallue Conecta na sua divulgação. Nesta prévia, a foto fica só no seu aparelho.</p>
+<p class="kit-gen-intro">Escolha entre os modelos prontos — Antes e depois, Horário vago, Cliente voltar, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa — preencha suas referências privadas, coloque a foto do seu trabalho e baixe a imagem pronta. Suas referências ficam ocultas na plataforma. Elas aparecem somente no card que você baixar, imprimir ou enviar. Nesta prévia, foto e referências ficam só no seu aparelho/navegador e não são gravadas em servidor ou banco.</p>
 <div class="kit-models" id="kitModels" role="group" aria-label="Escolha o modelo da divulgação">
-<button type="button" data-kit-model="vago" class="on">Horário vago</button>
 <button type="button" data-kit-model="antes">Antes e depois</button>
+<button type="button" data-kit-model="vago" class="on">Horário vago</button>
 <button type="button" data-kit-model="voltar">Cliente voltar</button>
+<button type="button" data-kit-model="agenda">Agenda da semana</button>
+<button type="button" data-kit-model="depoimento">Depoimento de cliente</button>
+<button type="button" data-kit-model="promocao">Promoção ou combo</button>
+<button type="button" data-kit-model="cuidado">Cuidado e manutenção</button>
+<button type="button" data-kit-model="novo">Novo serviço</button>
+<button type="button" data-kit-model="data">Data comemorativa</button>
 </div>
 <div class="kit-form">
-<div><label for="kitNome">Seu nome</label><input type="text" id="kitNome" value="Maria" maxlength="60"></div>
+<div class="kit-private"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você baixar, imprimir ou enviar. Nesta prévia, elas ficam só no seu aparelho/navegador e não são gravadas em servidor ou banco.</div>
+<div><label for="kitNome">Seu nome</label><input type="text" id="kitNome" value="Maria" maxlength="60" autocomplete="name"></div>
+<div><label for="kitEmpresa">Empresa ou salão (opcional)</label><input type="text" id="kitEmpresa" value="" maxlength="60" autocomplete="organization" placeholder="Ex.: Espaço Maria"></div>
+<div><label for="kitInstagram">Instagram (opcional)</label><input type="text" id="kitInstagram" value="" maxlength="60" autocomplete="off" placeholder="Ex.: @maria.unhas"></div>
+<div><label for="kitWhatsApp">WhatsApp (opcional)</label><input type="tel" id="kitWhatsApp" value="" maxlength="30" autocomplete="tel" placeholder="Ex.: (71) 99999-9999"></div>
 <div><label for="kitServico">Serviço</label><input type="text" id="kitServico" value="Unha em gel" maxlength="60"></div>
 <div><label for="kitQuando">Dia e hora</label><input type="text" id="kitQuando" value="Amanhã, às 14h" maxlength="60"></div>
 <div><label for="kitBairro">Bairro ou cidade</label><input type="text" id="kitBairro" value="" maxlength="60"></div>
+<div><label for="kitTexto">Detalhe do card (opcional)</label><input type="text" id="kitTexto" value="" maxlength="90" placeholder="Ex.: depoimento, promoção, combo ou data"></div>
 <div><label for="kitFoto">Foto do seu trabalho</label><input type="file" id="kitFoto" accept="image/*"></div>
 </div>
-<p class="kit-small">A imagem abaixo já é a divulgação pronta. Se o botão de baixar não funcionar no seu celular, toque e segure a imagem para salvar.</p>
+<label class="kit-auth" for="kitAutorizaReferencias"><input type="checkbox" id="kitAutorizaReferencias"><span>Autorizo minhas referências aparecerem somente no meu card baixado/enviado. Sei que, depois de enviar, quem receber pode encaminhar ou tirar print.</span></label>
+<p class="kit-small">Confira suas referências antes de baixar ou enviar. Cada card final baixado ou compartilhado conta 1 divulgação do mês; só olhar a prévia e editar não conta. A imagem abaixo já é a divulgação pronta. Se o botão de baixar não funcionar no seu celular, toque e segure a imagem para salvar.</p>
 <img class="kit-preview" id="kitPreview" alt="Prévia da sua divulgação criada automaticamente">
 <div class="kit-caption" id="kitLegenda" aria-label="Legenda sugerida"></div>
 <div class="kit-actions">
@@ -1634,18 +1652,38 @@ try{
 (function(){
 
 var kitModelo = 'vago', kitFotoImg = null;
-var KIT_TITULOS = {vago:'HORÁRIO VAGO', antes:'ANTES E DEPOIS', voltar:'HORA DE VOLTAR'};
+var KIT_TITULOS = {antes:'ANTES E DEPOIS', vago:'HORÁRIO VAGO', voltar:'HORA DE VOLTAR', agenda:'AGENDA DA SEMANA', depoimento:'DEPOIMENTO', promocao:'PROMOÇÃO OU COMBO', cuidado:'CUIDADO E MANUTENÇÃO', novo:'NOVO SERVIÇO', data:'DATA COMEMORATIVA'};
 function kitV(id){ return document.getElementById(id).value.trim(); }
+function kitAutorizado(){ return document.getElementById('kitAutorizaReferencias').checked; }
+function kitInstagramFmt(v){ v=(v||'').trim(); if(!v) return ''; return v.charAt(0)==='@' ? v : '@'+v; }
+function kitReferencias(){
+  if(!kitAutorizado()) return {empresa:'',instagram:'',whatsapp:'',tem:false};
+  var r={empresa:kitV('kitEmpresa'),instagram:kitInstagramFmt(kitV('kitInstagram')),whatsapp:kitV('kitWhatsApp')};
+  r.tem=!!(r.empresa||r.instagram||r.whatsapp);
+  return r;
+}
 function kitNomes(){
-  var nome=kitV('kitNome');
-  return {nome:nome,destaque:nome||'Minha divulgação',assinatura:nome||'meu espaço'};
+  var nome=kitV('kitNome'), refs=kitReferencias();
+  return {nome:nome,refs:refs,destaque:(refs.empresa||nome||'Minha divulgação'),assinatura:(nome||'meu espaço')+(refs.empresa&&nome?' ('+refs.empresa+')':'')};
 }
 function kitLegenda(){
-  var n=kitNomes(), serv=kitV('kitServico')||'meu serviço', q=kitV('kitQuando'), b=kitV('kitBairro');
+  var n=kitNomes(), serv=kitV('kitServico')||'meu serviço', q=kitV('kitQuando'), b=kitV('kitBairro'), detalhe=kitV('kitTexto');
   var onde = b ? ' aqui em '+b : '';
-  if(kitModelo==='vago') return 'Meninas, abriu um horário '+(q?q.toLowerCase():'')+' para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quem quiser garantir, me chama aqui. 💅';
-  if(kitModelo==='antes') return 'Olha esse antes e depois de '+serv.toLowerCase()+' feito por '+n.assinatura+onde+'. Quer o seu assim também? Me chama aqui para agendar. ✨';
-  return 'Já está na hora da sua manutenção de '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(q?'Tenho horário '+q.toLowerCase()+'. ':'')+'Me chama aqui para reservar o seu. 💜';
+  var texto;
+  if(kitModelo==='vago') texto='Meninas, abriu um horário '+(q?q.toLowerCase():'')+' para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quem quiser garantir, me chama aqui. 💅';
+  else if(kitModelo==='antes') texto='Olha esse antes e depois de '+serv.toLowerCase()+' feito por '+n.assinatura+onde+'. Quer o seu assim também? Me chama aqui para agendar. ✨';
+  else if(kitModelo==='agenda') texto='Agenda da semana aberta para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(q?q+'. ':'')+(detalhe?detalhe+'. ':'')+'Me chama aqui para reservar o seu horário. 💜';
+  else if(kitModelo==='depoimento') texto='Depoimento de cliente sobre '+serv.toLowerCase()+' com '+n.assinatura+onde+': '+(detalhe?'“'+detalhe+'”':'“Amei o resultado e o cuidado!”')+' Quer viver essa experiência também? Me chama aqui. ✨';
+  else if(kitModelo==='promocao') texto='Promoção ou combo especial de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(detalhe?detalhe+'. ':'')+(q?'Vale '+q.toLowerCase()+'. ':'')+'Me chama aqui para garantir. 💅';
+  else if(kitModelo==='cuidado') texto='Cuidado e manutenção de '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(detalhe?detalhe+'. ':'')+'Me chama aqui para cuidar do seu retorno. 💜';
+  else if(kitModelo==='novo') texto='Novidade: agora tem '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(detalhe?detalhe+'. ':'')+'Me chama aqui para conhecer e agendar. ✨';
+  else if(kitModelo==='data') texto=(detalhe?detalhe+'! ':'Data comemorativa chegando! ')+'Garanta seu horário de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(q?q+'. ':'')+'Me chama aqui para reservar. 💜';
+  else texto='Já está na hora da sua manutenção de '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(q?'Tenho horário '+q.toLowerCase()+'. ':'')+'Me chama aqui para reservar o seu. 💜';
+  var cred=[];
+  if(n.refs.empresa) cred.push(n.refs.empresa);
+  if(n.refs.instagram) cred.push('Instagram: '+n.refs.instagram);
+  if(n.refs.whatsapp) cred.push('WhatsApp: '+n.refs.whatsapp);
+  return cred.length ? texto+'\n'+cred.join(' | ') : texto;
 }
 function kitWrap(ctx, text, x, y, maxW, lh){
   var words=text.split(' '), line='', yy=y;
@@ -1666,10 +1704,13 @@ function kitDesenhar(){
   ctx.fillStyle='#F6E2A6';
   do{ ctx.font='bold '+marcaPx+'px system-ui, sans-serif'; marcaPx-=2; }while(ctx.measureText(marca).width>940 && marcaPx>=28);
   ctx.fillText(marca,540,92);
-  ctx.fillStyle='#FFF9F1'; ctx.font='900 96px system-ui, sans-serif';
-  ctx.fillText(KIT_TITULOS[kitModelo],540,215);
+  ctx.fillStyle='#FFF9F1';
+  var titulo=KIT_TITULOS[kitModelo]||'MINHA DIVULGAÇÃO', tituloPx=96;
+  do{ ctx.font='900 '+tituloPx+'px system-ui, sans-serif'; tituloPx-=4; }while(ctx.measureText(titulo).width>960 && tituloPx>=48);
+  ctx.fillText(titulo,540,215);
   // foto
-  var fx=70,fy=270,fw=940,fh=620;
+  var temCred=nomes.refs.tem;
+  var fx=70,fy=270,fw=940,fh=temCred?500:620;
   ctx.save();
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
@@ -1690,22 +1731,35 @@ function kitDesenhar(){
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
   ctx.stroke();
-  var serv=kitV('kitServico'), q=kitV('kitQuando'), b=kitV('kitBairro');
-  ctx.fillStyle='#F6E2A6'; ctx.font='900 64px system-ui, sans-serif';
-  var y=kitWrap(ctx,(q?q+' · ':'')+serv,540,985,920,76);
-  ctx.fillStyle='#FFF9F1'; ctx.font='52px system-ui, sans-serif';
-  var linha=b;
-  if(linha) y=kitWrap(ctx,linha,540,y+74,920,64); else y=y+10;
+  var serv=kitV('kitServico'), q=kitV('kitQuando'), b=kitV('kitBairro'), detalhe=kitV('kitTexto');
+  ctx.fillStyle='#F6E2A6'; ctx.font='900 '+(temCred?58:64)+'px system-ui, sans-serif';
+  var y=kitWrap(ctx,(q?q+' · ':'')+serv,540,fy+fh+(temCred?62:95),920,temCred?68:76);
+  ctx.fillStyle='#FFF9F1'; ctx.font=(temCred?'46':'52')+'px system-ui, sans-serif';
+  var linha=detalhe || (temCred ? ('com '+(nomes.nome||'minha profissional')+(b?' · '+b:'')) : b);
+  if(linha) y=kitWrap(ctx,linha,540,y+(temCred?62:74),920,temCred?56:64); else y=y+10;
   ctx.fillStyle='#C99A45';
   ctx.beginPath();
-  if(ctx.roundRect) ctx.roundRect(290,y+46,500,92,46); else ctx.rect(290,y+46,500,92);
+  if(ctx.roundRect) ctx.roundRect(290,y+(temCred?34:46),500,92,46); else ctx.rect(290,y+(temCred?34:46),500,92);
   ctx.fill();
   ctx.fillStyle='#2D0E35'; ctx.font='900 48px system-ui, sans-serif';
-  ctx.fillText('Quero agendar',540,y+108);
+  ctx.fillText('Quero agendar',540,y+(temCred?96:108));
+  if(temCred){
+    var credLinhas=[];
+    if(nomes.refs.instagram) credLinhas.push('Instagram: '+nomes.refs.instagram);
+    if(nomes.refs.whatsapp) credLinhas.push('WhatsApp: '+nomes.refs.whatsapp);
+    ctx.fillStyle='#FFF9F1';
+    var cy=y+178;
+    credLinhas.forEach(function(linhaCred){
+      var credPx=44;
+      do{ ctx.font='bold '+credPx+'px system-ui, sans-serif'; credPx-=2; }while(ctx.measureText(linhaCred).width>940 && credPx>=28);
+      ctx.fillText(linhaCred,540,cy); cy+=54;
+    });
+  }
   ctx.fillStyle='#F6E2A6';
+  var rodape=temCred ? (nomes.nome||nomes.destaque) : nomes.destaque;
   var rodapePx=40;
-  do{ ctx.font='bold '+rodapePx+'px system-ui, sans-serif'; rodapePx-=2; }while(ctx.measureText(nomes.destaque).width>940 && rodapePx>=24);
-  ctx.fillText(nomes.destaque,540,1300);
+  do{ ctx.font='bold '+rodapePx+'px system-ui, sans-serif'; rodapePx-=2; }while(ctx.measureText(rodape).width>940 && rodapePx>=24);
+  ctx.fillText(rodape,540,1300);
   var url=cv.toDataURL('image/png');
   document.getElementById('kitPreview').src=url;
   document.getElementById('kitBaixar').href=url;
@@ -1719,9 +1773,10 @@ document.getElementById('kitModels').addEventListener('click',function(e){
   for(var i=0;i<bs.length;i++) bs[i].className = bs[i]===e.target ? 'on' : '';
   kitDesenhar();
 });
-['kitNome','kitServico','kitQuando','kitBairro'].forEach(function(id){
+['kitNome','kitEmpresa','kitInstagram','kitWhatsApp','kitServico','kitQuando','kitBairro','kitTexto'].forEach(function(id){
   document.getElementById(id).addEventListener('input',kitDesenhar);
 });
+document.getElementById('kitAutorizaReferencias').addEventListener('change',kitDesenhar);
 document.getElementById('kitFoto').addEventListener('change',function(){
   var f=this.files && this.files[0]; if(!f) return;
   var img=new Image();
