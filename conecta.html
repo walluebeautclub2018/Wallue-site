@@ -1655,7 +1655,7 @@ try{
 (function(){
 
 var kitModelo = 'vago', kitFotoImg = null;
-var KIT_TITULOS = {antes:'ANTES E DEPOIS', vago:'HORÁRIO VAGO', voltar:'Que tal voltar a se cuidar?', agenda:'AGENDA DA SEMANA', depoimento:'DEPOIMENTO', promocao:'PROMOÇÃO OU COMBO', cuidado:'CUIDADO E MANUTENÇÃO', novo:'NOVO SERVIÇO', data:'DATA COMEMORATIVA'};
+var KIT_TITULOS = {antes:'ANTES E DEPOIS', vago:'HORÁRIO VAGO', voltar:'Seu brilho está fazendo falta', agenda:'AGENDA DA SEMANA', depoimento:'DEPOIMENTO', promocao:'PROMOÇÃO OU COMBO', cuidado:'CUIDADO E MANUTENÇÃO', novo:'NOVO SERVIÇO', data:'DATA COMEMORATIVA'};
 function kitV(id){ return document.getElementById(id).value.trim(); }
 function kitAutorizado(){ return document.getElementById('kitAutorizaReferencias').checked; }
 function kitInstagramFmt(v){ v=(v||'').trim(); if(!v) return ''; return v.charAt(0)==='@' ? v : '@'+v; }
@@ -1693,7 +1693,7 @@ function kitLegenda(){
   else if(kitModelo==='cuidado') texto='Cuidado e manutenção de '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(detalhe?detalhe+'. ':'')+'Me chama aqui para cuidar do seu retorno. 💜';
   else if(kitModelo==='novo') texto='Novidade: agora tem '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(detalhe?detalhe+'. ':'')+'Me chama aqui para conhecer e agendar. ✨';
   else if(kitModelo==='data') texto=(detalhe?detalhe+'! ':'Data comemorativa chegando! ')+'Garanta seu horário de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(q?q+'. ':'')+'Me chama aqui para reservar. 💜';
-  else texto='Que tal voltar a se cuidar? 💜 Passando com carinho para lembrar de cuidar de você: '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(q?'Se quiser, tenho um horário '+q.toLowerCase()+' guardado com carinho para você. ':'')+'Me chama aqui quando quiser voltar — vai ser uma alegria te atender de novo. ✨';
+  else texto='Seu brilho está fazendo falta ✨ Que tal voltar a se cuidar? 💜 Passando com carinho para lembrar de cuidar de você: '+serv.toLowerCase()+' com '+n.assinatura+onde+'. '+(q?'Se quiser, tenho um horário '+q.toLowerCase()+' guardado com carinho para você. ':'')+'Me chama aqui quando quiser voltar — vai ser uma alegria te atender de novo. ✨';
   var cred=[];
   if(n.refs.empresa) cred.push(n.refs.empresa);
   if(n.refs.instagram) cred.push('Instagram: '+n.refs.instagram);
@@ -1723,9 +1723,13 @@ function kitDesenhar(){
   var titulo=KIT_TITULOS[kitModelo]||'MINHA DIVULGAÇÃO', tituloPx=96;
   do{ ctx.font='900 '+tituloPx+'px system-ui, sans-serif'; tituloPx-=4; }while(ctx.measureText(titulo).width>960 && tituloPx>=48);
   ctx.fillText(titulo,540,215);
+  if(kitModelo==='voltar'){
+    ctx.fillStyle='#F6E2A6'; ctx.font='bold 46px system-ui, sans-serif';
+    ctx.fillText('Que tal voltar a se cuidar?',540,272);
+  }
   // foto
   var temCred=nomes.refs.tem;
-  var fx=70,fy=270,fw=940,fh=temCred?500:620;
+  var fx=70,fy=(kitModelo==='voltar'?305:270),fw=940,fh=temCred?(kitModelo==='voltar'?465:500):(kitModelo==='voltar'?585:620);
   ctx.save();
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
