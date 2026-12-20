@@ -168,7 +168,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .kit-caption{max-width:720px;margin:18px auto 0;padding:14px;border:1.5px solid #e7d6b8;border-radius:14px;background:#fff;line-height:1.55;white-space:pre-wrap}
 .kit-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:820px;margin:16px auto 0}
 .kit-actions a,.kit-actions button{display:block;text-align:center;padding:15px 10px;border-radius:14px;font-weight:900;font-size:15px;text-decoration:none;border:0;cursor:pointer}
-.kit-actions .kit-gold{background:#c99a45;color:#2d0e35}.kit-actions .kit-purple{background:#4a1b50;color:#f6e2a6}.kit-actions .kit-light{background:#fff;color:#4a1b50;border:2px solid #c99a45}.kit-actions .kit-instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff}.kit-actions .kit-instagram.locked{filter:grayscale(.75);opacity:.62}.kit-addon{max-width:980px;margin:16px auto 0;padding:16px 18px;border:2px solid #c99a45;border-radius:18px;background:#fff9f1;color:#2d0e35;text-align:center;line-height:1.55}.kit-addon strong{color:#4a1b50}.kit-addon button{display:block;margin:12px auto 0;border:0;border-radius:26px;padding:13px 22px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;font:800 15px Arial,sans-serif;cursor:pointer}.kit-instagram-profile{display:block;max-width:820px;margin:10px auto 0;text-align:center;color:#4a1b50;font-weight:900}
+.kit-actions .kit-gold{background:#c99a45;color:#2d0e35}.kit-actions .kit-purple{background:#4a1b50;color:#f6e2a6}.kit-actions .kit-light{background:#fff;color:#4a1b50;border:2px solid #c99a45}.kit-actions .kit-instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff}.kit-actions .kit-instagram.locked{filter:grayscale(.75);opacity:.62}.kit-addon{max-width:980px;margin:16px auto 0;padding:16px 18px;border:2px solid #c99a45;border-radius:18px;background:#fff9f1;color:#2d0e35;text-align:center;line-height:1.55}.kit-addon strong{color:#4a1b50}.kit-addon button{display:block;margin:12px auto 0;border:0;border-radius:26px;padding:13px 22px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;font:800 15px Arial,sans-serif;cursor:pointer}.kit-instagram-profile{display:block;max-width:820px;margin:12px auto 0;padding:14px;text-align:center;color:#fff;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);border-radius:14px;font-weight:900;text-decoration:none}.kit-instagram-test{max-width:820px;margin:18px auto 0;padding:16px;border:3px solid #c99a45;border-radius:18px;background:#fff3d6;color:#2d0e35;box-shadow:0 8px 24px rgba(45,14,53,.16)}.kit-instagram-test .kit-auth{margin-top:0;border:0;padding:0;background:transparent;font-size:17px}.kit-instagram-test input{width:30px;height:30px}.kit-instagram-test p{margin:10px 0 0;line-height:1.5;font-weight:700}.kit-instagram-test.attention{outline:4px solid #fd1d1d;outline-offset:3px}
 .kit-status{min-height:24px;margin:12px auto 0;text-align:center;font-weight:800;color:#4a1b50}
 @media(max-width:980px){.kit-prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #merch-panel-apresentacao .feature-item h4{margin:2px 0 10px;font-family:Georgia,serif;font-size:clamp(21px,3.4vw,27px);line-height:1.2;color:#4a1b50;letter-spacing:.01em}
@@ -297,17 +297,19 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div><label for="kitFoto">Foto do seu trabalho</label><input type="file" id="kitFoto" accept="image/*"></div>
 </div>
 <label class="kit-auth" for="kitAutorizaReferencias"><input type="checkbox" id="kitAutorizaReferencias"><span>Autorizo minhas referências aparecerem somente no meu card baixado/enviado. Sei que, depois de enviar, quem receber pode encaminhar ou tirar print.</span></label>
-<label class="kit-auth" for="kitInstagramDiretoTeste"><input type="checkbox" id="kitInstagramDiretoTeste"><span>Testar como associado com Instagram direto (+R$ 5,99/mês e +5 cards bônus)</span></label>
-<p class="kit-small" id="kitInstagramDiretoStatus">Sem o adicional, o botão “Levar para o Instagram” fica bloqueado: baixe a imagem e poste manualmente. Nesta prévia é só demonstração, sem cobrança; no produto real, a liberação vem após pagamento confirmado e associação ativa.</p>
 <p class="kit-small">Confira suas referências antes de baixar ou enviar. Cada card final baixado ou compartilhado conta 1 divulgação do mês; só olhar a prévia e editar não conta. A imagem abaixo já é a divulgação pronta. Se o botão de baixar não funcionar no seu celular, toque e segure a imagem para salvar.</p>
 <img class="kit-preview" id="kitPreview" alt="Prévia da sua divulgação criada automaticamente">
 <div class="kit-caption" id="kitLegenda" aria-label="Legenda sugerida"></div>
+<div class="kit-instagram-test" id="kitInstagramDiretoBox">
+<label class="kit-auth" for="kitInstagramDiretoTeste"><input type="checkbox" id="kitInstagramDiretoTeste"><span>1) Marque aqui para testar como associado com Instagram direto (+R$ 5,99/mês e +5 cards bônus)</span></label>
+<p id="kitInstagramDiretoStatus">Sem marcar, o botão “Levar para o Instagram” fica bloqueado. Marque a caixinha acima e depois toque em “Levar para o Instagram”. Nesta prévia é só demonstração, sem cobrança.</p>
+</div>
 <div class="kit-actions">
 <a class="kit-gold" id="kitBaixar" download="minha-divulgacao.png" href="#">Baixar divulgação pronta</a>
 <button class="kit-purple" id="kitCopiar" type="button">Copiar legenda</button>
 <button class="kit-instagram locked" id="kitLevarInstagram" type="button" aria-disabled="true">Levar para o Instagram 🔒</button>
 </div>
-<a class="kit-instagram-profile" id="kitAbrirInstagram" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir meu perfil no Instagram</a>
+<a class="kit-instagram-profile" id="kitAbrirInstagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" hidden>Abrir Instagram</a>
 <p class="kit-status" id="kitStatus" role="status"></p>
 </div>
 </section>
@@ -1674,22 +1676,23 @@ function kitInstagramHandle(){
   var h=m?m[1]:v.replace(/^@/,'').split(/[\/?#\s]/)[0];
   return /^[A-Za-z0-9._]{1,30}$/.test(h)?h:'';
 }
-function kitAtualizarInstagramLink(){
+function kitAtualizarInstagramLink(mostrar){
   var link=document.getElementById('kitAbrirInstagram'), h=kitInstagramHandle();
   if(!link) return;
-  if(h){ link.href='https://www.instagram.com/'+h+'/'; link.hidden=false; }
-  else { link.href='#'; link.hidden=true; }
+  link.href=h ? 'https://www.instagram.com/'+h+'/' : 'https://www.instagram.com/';
+  link.textContent=h ? 'Abrir meu Instagram' : 'Abrir Instagram';
+  if(mostrar) link.hidden=false;
 }
 function kitNomes(){
   var nome=kitV('kitNome'), refs=kitReferencias();
-  return {nome:nome,refs:refs,destaque:(refs.empresa||nome||'Minha divulgação'),assinatura:(nome||'meu espaço')+(refs.empresa&&nome?' ('+refs.empresa+')':'')};
+  return {nome:nome,refs:refs,destaque:(refs.empresa||nome||'Minha divulgação'),assinatura:(nome||refs.empresa||'meu espaço')};
 }
 function kitLegenda(){
   var n=kitNomes(), serv=kitV('kitServico')||'meu serviço', q=kitV('kitQuando'), b=kitV('kitBairro'), detalhe=kitV('kitTexto');
   var onde = b ? ' aqui em '+b : '';
   var texto;
   if(kitModelo==='vago') texto='Meninas, abriu um horário '+(q?q.toLowerCase():'')+' para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quem quiser garantir, me chama aqui. 💅';
-  else if(kitModelo==='antes') texto='Olha esse antes e depois de '+serv.toLowerCase()+' feito por '+n.assinatura+onde+'. Quer o seu assim também? Me chama aqui para agendar. ✨';
+  else if(kitModelo==='antes') texto='Antes e depois de '+serv.toLowerCase()+(n.refs.empresa?'':' com '+n.assinatura)+onde+' ✨ Quer o seu assim também? Me chama aqui para agendar.';
   else if(kitModelo==='agenda') texto='Agenda da semana aberta para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(q?q+'. ':'')+(detalhe?detalhe+'. ':'')+'Me chama aqui para reservar o seu horário. 💜';
   else if(kitModelo==='depoimento') texto='Depoimento de cliente sobre '+serv.toLowerCase()+' com '+n.assinatura+onde+': '+(detalhe?'“'+detalhe+'”':'“Amei o resultado e o cuidado!”')+' Quer viver essa experiência também? Me chama aqui. ✨';
   else if(kitModelo==='promocao') texto='Promoção ou combo especial de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(detalhe?detalhe+'. ':'')+(q?'Vale '+q.toLowerCase()+'. ':'')+'Me chama aqui para garantir. 💅';
@@ -1712,6 +1715,50 @@ function kitWrap(ctx, text, x, y, maxW, lh){
   if(line) ctx.fillText(line,x,yy);
   return yy;
 }
+function kitTextoLimpo(v){
+  return (v||'').replace(/\s+/g,' ').trim();
+}
+function kitDetalheUtil(detalhe,nomes){
+  var d=kitTextoLimpo(detalhe), normal=d.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(!d) return '';
+  if(normal.indexOf('conexoes que transformam')>=0) return '';
+  if(nomes && nomes.refs.empresa && normal===nomes.refs.empresa.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')) return '';
+  return d;
+}
+function kitFonteQueCabe(ctx,texto,peso,pxInicial,pxMinimo,maxW){
+  var px=pxInicial;
+  do{ ctx.font=peso+' '+px+'px system-ui, sans-serif'; px-=2; }while(ctx.measureText(texto).width>maxW && px>=pxMinimo);
+  return px+2;
+}
+function kitDesenharFotoContida(ctx,fx,fy,fw,fh){
+  ctx.save();
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
+  ctx.clip();
+  var g=ctx.createLinearGradient(fx,fy,fx+fw,fy+fh);
+  g.addColorStop(0,'#4A1B50'); g.addColorStop(1,'#7A3B62');
+  ctx.fillStyle=g; ctx.fillRect(fx,fy,fw,fh);
+  if(kitFotoImg){
+    var s=Math.min(fw/kitFotoImg.width, fh/kitFotoImg.height);
+    var w=kitFotoImg.width*s, h=kitFotoImg.height*s;
+    ctx.drawImage(kitFotoImg, fx+(fw-w)/2, fy+(fh-h)/2, w, h);
+  } else {
+    ctx.fillStyle='#FFF9F1'; ctx.font='bold 52px system-ui, sans-serif';
+    ctx.fillText('Foto do seu trabalho',540,fy+fh/2);
+  }
+  ctx.restore();
+  ctx.strokeStyle='#C99A45'; ctx.lineWidth=6;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
+  ctx.stroke();
+}
+function kitIdentidade(nomes,bairro){
+  var partes=[];
+  if(nomes.refs.empresa) partes.push(nomes.refs.empresa);
+  if(nomes.nome && nomes.nome!==nomes.refs.empresa) partes.push(nomes.nome);
+  if(bairro) partes.push(bairro);
+  return partes.join(' · ');
+}
 function kitDesenhar(){
   var cv=document.getElementById('kitCanvas'), ctx=cv.getContext('2d');
   ctx.fillStyle='#2D0E35'; ctx.fillRect(0,0,1080,1350);
@@ -1726,27 +1773,8 @@ function kitDesenhar(){
     ctx.fillStyle='#F6E2A6'; ctx.font='bold 46px system-ui, sans-serif';
     ctx.fillText('Que tal voltar a se cuidar?',540,222);
     var temCredVoltar=nomes.refs.tem;
-    var fxV=70,fyV=270,fwV=940,fhV=temCredVoltar?600:700;
-    ctx.save();
-    ctx.beginPath();
-    if(ctx.roundRect) ctx.roundRect(fxV,fyV,fwV,fhV,36); else ctx.rect(fxV,fyV,fwV,fhV);
-    ctx.clip();
-    if(kitFotoImg){
-      var sV=Math.max(fwV/kitFotoImg.width, fhV/kitFotoImg.height);
-      var wV=kitFotoImg.width*sV, hV=kitFotoImg.height*sV;
-      ctx.drawImage(kitFotoImg, fxV+(fwV-wV)/2, fyV+(fhV-hV)/2, wV, hV);
-    } else {
-      var gV=ctx.createLinearGradient(fxV,fyV,fxV+fwV,fyV+fhV);
-      gV.addColorStop(0,'#4A1B50'); gV.addColorStop(1,'#C99A45');
-      ctx.fillStyle=gV; ctx.fillRect(fxV,fyV,fwV,fhV);
-      ctx.fillStyle='#FFF9F1'; ctx.font='bold 52px system-ui, sans-serif';
-      ctx.fillText('Foto do seu trabalho',540,fyV+fhV/2);
-    }
-    ctx.restore();
-    ctx.strokeStyle='#C99A45'; ctx.lineWidth=6;
-    ctx.beginPath();
-    if(ctx.roundRect) ctx.roundRect(fxV,fyV,fwV,fhV,36); else ctx.rect(fxV,fyV,fwV,fhV);
-    ctx.stroke();
+    var fxV=70,fyV=270,fwV=940,fhV=temCredVoltar?560:660;
+    kitDesenharFotoContida(ctx,fxV,fyV,fwV,fhV);
     var servV=kitV('kitServico'), bairroV=kitV('kitBairro');
     var yV=fyV+fhV+82;
     if(servV){
@@ -1755,8 +1783,7 @@ function kitDesenhar(){
       do{ ctx.font='900 '+servPx+'px system-ui, sans-serif'; servPx-=2; }while(ctx.measureText(servV).width>940 && servPx>=34);
       ctx.fillText(servV,540,yV); yV+=68;
     }
-    var identidadeV=nomes.refs.empresa ? nomes.refs.empresa+(nomes.nome?' · '+nomes.nome:'') : nomes.nome;
-    if(bairroV) identidadeV=identidadeV ? identidadeV+' · '+bairroV : bairroV;
+    var identidadeV=kitIdentidade(nomes,bairroV);
     if(identidadeV){
       ctx.fillStyle='#FFF9F1';
       var idPx=50;
@@ -1781,67 +1808,55 @@ function kitDesenhar(){
     kitAtualizarInstagramLink();
     return;
   }
-  var marca=nomes.destaque.toUpperCase(), marcaPx=54;
-  ctx.fillStyle='#F6E2A6';
-  do{ ctx.font='bold '+marcaPx+'px system-ui, sans-serif'; marcaPx-=2; }while(ctx.measureText(marca).width>940 && marcaPx>=28);
-  ctx.fillText(marca,540,92);
-  ctx.fillStyle='#FFF9F1';
-  var titulo=KIT_TITULOS[kitModelo]||'MINHA DIVULGAÇÃO', tituloPx=96;
-  do{ ctx.font='900 '+tituloPx+'px system-ui, sans-serif'; tituloPx-=4; }while(ctx.measureText(titulo).width>960 && tituloPx>=48);
-  ctx.fillText(titulo,540,215);
-  if(kitModelo==='voltar'){
-    ctx.fillStyle='#F6E2A6'; ctx.font='bold 46px system-ui, sans-serif';
-    ctx.fillText('Que tal voltar a se cuidar?',540,272);
-  }
-  // foto
+  var serv=kitTextoLimpo(kitV('kitServico')), q=kitTextoLimpo(kitV('kitQuando')), b=kitTextoLimpo(kitV('kitBairro'));
+  var detalhe=kitDetalheUtil(kitV('kitTexto'),nomes);
   var temCred=nomes.refs.tem;
-  var fx=70,fy=(kitModelo==='voltar'?305:270),fw=940,fh=temCred?(kitModelo==='voltar'?465:500):(kitModelo==='voltar'?585:620);
-  ctx.save();
-  ctx.beginPath();
-  if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
-  ctx.clip();
-  if(kitFotoImg){
-    var s=Math.max(fw/kitFotoImg.width, fh/kitFotoImg.height);
-    var w=kitFotoImg.width*s, h=kitFotoImg.height*s;
-    ctx.drawImage(kitFotoImg, fx+(fw-w)/2, fy+(fh-h)/2, w, h);
-  } else {
-    var g=ctx.createLinearGradient(fx,fy,fx+fw,fy+fh);
-    g.addColorStop(0,'#4A1B50'); g.addColorStop(1,'#C99A45');
-    ctx.fillStyle=g; ctx.fillRect(fx,fy,fw,fh);
-    ctx.fillStyle='#FFF9F1'; ctx.font='bold 52px system-ui, sans-serif';
-    ctx.fillText('Foto do seu trabalho',540,fy+fh/2);
+  var credLinhas=[];
+  if(nomes.refs.instagram) credLinhas.push('Instagram: '+nomes.refs.instagram);
+  if(nomes.refs.whatsapp) credLinhas.push('WhatsApp: '+nomes.refs.whatsapp);
+
+  ctx.fillStyle='#FFF9F1';
+  var titulo=KIT_TITULOS[kitModelo]||'MINHA DIVULGAÇÃO';
+  kitFonteQueCabe(ctx,titulo,'900',92,46,960);
+  ctx.fillText(titulo,540,132);
+
+  // Reserva espaço real para todos os textos. Assim o nome nunca fica colado/cortado embaixo.
+  var linhasAbaixo=1; // serviço/horário
+  if(detalhe) linhasAbaixo++;
+  if(kitIdentidade(nomes,b)) linhasAbaixo++;
+  linhasAbaixo++; // chamada curta
+  linhasAbaixo+=credLinhas.length;
+  var fotoY=180;
+  var fotoH=Math.max(430,Math.min(720,1010-(linhasAbaixo*72)));
+  kitDesenharFotoContida(ctx,70,fotoY,940,fotoH);
+
+  var y=fotoY+fotoH+78;
+  var linhaServico=(q?q+' · ':'')+serv;
+  if(linhaServico){
+    ctx.fillStyle='#F6E2A6';
+    kitFonteQueCabe(ctx,linhaServico,'900',60,32,940);
+    ctx.fillText(linhaServico,540,y); y+=72;
   }
-  ctx.restore();
-  ctx.strokeStyle='#C99A45'; ctx.lineWidth=6;
-  ctx.beginPath();
-  if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
-  ctx.stroke();
-  var serv=kitV('kitServico'), q=kitV('kitQuando'), b=kitV('kitBairro'), detalhe=kitV('kitTexto');
-  ctx.fillStyle='#F6E2A6'; ctx.font='900 '+(temCred?58:64)+'px system-ui, sans-serif';
-  var y=kitWrap(ctx,(q?q+' · ':'')+serv,540,fy+fh+(temCred?62:95),920,temCred?68:76);
-  ctx.fillStyle='#FFF9F1'; ctx.font=(temCred?'46':'52')+'px system-ui, sans-serif';
-  var linha=detalhe || (temCred ? ('com '+(nomes.nome||'minha profissional')+(b?' · '+b:'')) : b);
-  if(linha) y=kitWrap(ctx,linha,540,y+(temCred?62:74),920,temCred?56:64); else y=y+10;
-  var chamada=nomes.refs.whatsapp ? 'Chame no WhatsApp' : (nomes.refs.instagram ? 'Chame no Instagram' : (kitModelo==='antes' ? 'Quer o seu assim também?' : (kitModelo==='depoimento' ? 'Quer viver essa experiência?' : (kitModelo==='cuidado' ? 'Cuide do seu retorno' : (kitModelo==='novo' ? 'Venha conhecer' : 'Garanta seu horário')))));
-  ctx.fillStyle='#F6E2A6'; ctx.font='900 46px system-ui, sans-serif';
-  ctx.fillText(chamada,540,y+(temCred?92:104));
-  if(temCred){
-    var credLinhas=[];
-    if(nomes.refs.instagram) credLinhas.push('Instagram: '+nomes.refs.instagram);
-    if(nomes.refs.whatsapp) credLinhas.push('WhatsApp: '+nomes.refs.whatsapp);
+  if(detalhe){
     ctx.fillStyle='#FFF9F1';
-    var cy=y+178;
-    credLinhas.forEach(function(linhaCred){
-      var credPx=44;
-      do{ ctx.font='bold '+credPx+'px system-ui, sans-serif'; credPx-=2; }while(ctx.measureText(linhaCred).width>940 && credPx>=28);
-      ctx.fillText(linhaCred,540,cy); cy+=54;
-    });
+    kitFonteQueCabe(ctx,detalhe,'500',44,28,940);
+    ctx.fillText(detalhe,540,y); y+=66;
   }
+  var identidade=kitIdentidade(nomes,b);
+  if(identidade){
+    ctx.fillStyle='#FFF9F1';
+    kitFonteQueCabe(ctx,identidade,'bold',50,28,940);
+    ctx.fillText(identidade,540,y); y+=68;
+  }
+  var chamada=nomes.refs.whatsapp ? 'Chame no WhatsApp' : (nomes.refs.instagram ? 'Chame no Instagram' : (kitModelo==='antes' ? 'Quer o seu assim também?' : (kitModelo==='depoimento' ? 'Quer viver essa experiência?' : (kitModelo==='cuidado' ? 'Cuide do seu retorno' : (kitModelo==='novo' ? 'Venha conhecer' : 'Garanta seu horário')))));
   ctx.fillStyle='#F6E2A6';
-  var rodape=temCred ? (nomes.nome||nomes.destaque) : nomes.destaque;
-  var rodapePx=40;
-  do{ ctx.font='bold '+rodapePx+'px system-ui, sans-serif'; rodapePx-=2; }while(ctx.measureText(rodape).width>940 && rodapePx>=24);
-  ctx.fillText(rodape,540,1300);
+  kitFonteQueCabe(ctx,chamada,'900',48,30,940);
+  ctx.fillText(chamada,540,y); y+=68;
+  ctx.fillStyle='#FFF9F1';
+  credLinhas.forEach(function(linhaCred){
+    kitFonteQueCabe(ctx,linhaCred,'bold',44,28,940);
+    ctx.fillText(linhaCred,540,y); y+=60;
+  });
   var url=cv.toDataURL('image/png');
   document.getElementById('kitPreview').src=url;
   document.getElementById('kitBaixar').href=url;
@@ -1869,22 +1884,30 @@ document.getElementById('kitFoto').addEventListener('change',function(){
 function kitMsg(t){ document.getElementById('kitStatus').textContent=t; }
 function kitInstagramDiretoLiberado(){ var c=document.getElementById('kitInstagramDiretoTeste'); return !!(c && c.checked); }
 function kitAtualizarInstagramDireto(){
-  var liberado=kitInstagramDiretoLiberado(), btn=document.getElementById('kitLevarInstagram'), st=document.getElementById('kitInstagramDiretoStatus');
+  var liberado=kitInstagramDiretoLiberado(), btn=document.getElementById('kitLevarInstagram'), st=document.getElementById('kitInstagramDiretoStatus'), box=document.getElementById('kitInstagramDiretoBox');
   btn.classList.toggle('locked',!liberado);
   btn.setAttribute('aria-disabled',liberado?'false':'true');
-  btn.textContent=liberado?'Levar para o Instagram':'Levar para o Instagram 🔒';
-  st.textContent=liberado?'Instagram direto liberado nesta demonstração: toque em “Levar para o Instagram”, escolha feed ou story e confirme a postagem no seu Instagram. No produto real, a liberação vem após pagamento confirmado e associação ativa.':'Sem o adicional, o botão “Levar para o Instagram” fica bloqueado: baixe a imagem e poste manualmente. Nesta prévia é só demonstração, sem cobrança; no produto real, a liberação vem após pagamento confirmado e associação ativa.';
+  btn.textContent=liberado?'2) Levar para o Instagram':'2) Levar para o Instagram 🔒';
+  if(box) box.classList.remove('attention');
+  st.textContent=liberado?'Pronto: agora toque em “2) Levar para o Instagram”. Vai abrir o compartilhamento do celular; escolha Instagram, feed ou story, e confirme a postagem lá.':'Sem marcar, o botão “Levar para o Instagram” fica bloqueado. Marque a caixinha acima e depois toque em “2) Levar para o Instagram”. Nesta prévia é só demonstração, sem cobrança.';
+}
+function kitCopiarLegendaSilencioso(){
+  var t=kitLegenda();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){return true;}).catch(function(){return false;});
+  }
+  try{
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=document.execCommand('copy');
+    document.body.removeChild(ta);
+    return Promise.resolve(!!ok);
+  }catch(e){ return Promise.resolve(false); }
 }
 document.getElementById('kitCopiar').addEventListener('click',function(){
-  var t=kitLegenda();
-  function ok(){ kitMsg('Legenda copiada. Agora é só colar onde você for postar.'); }
-  function manual(){
-    var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
-    ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){ kitMsg('Toque e segure a legenda acima para copiar.'); }
-    document.body.removeChild(ta);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,manual);
-  else manual();
+  kitCopiarLegendaSilencioso().then(function(ok){
+    kitMsg(ok?'Legenda copiada. Agora é só colar onde você for postar.':'Toque e segure a legenda acima para copiar.');
+  });
 });
 document.getElementById('kitBaixar').addEventListener('click',function(){
   kitMsg('Baixando a imagem… Se não baixar, toque e segure a imagem da prévia para salvar.');
@@ -1895,35 +1918,50 @@ function kitBaixarImagem(){
   a.download='minha-divulgacao.png';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
+function kitFallbackInstagram(){
+  kitBaixarImagem();
+  kitAtualizarInstagramLink(true);
+  kitCopiarLegendaSilencioso().then(function(copiada){
+    kitMsg('Imagem salva'+(copiada?' e legenda copiada':'')+'. Abra o Instagram pelo botão abaixo, toque em +, escolha a imagem salva e '+(copiada?'cole a legenda.':'copie a legenda aqui e cole lá.'));
+    var link=document.getElementById('kitAbrirInstagram');
+    if(link && link.scrollIntoView) link.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+}
 function kitCompartilharArquivo(paraInstagram){
   var cv=document.getElementById('kitCanvas');
   function fallback(){
-    kitBaixarImagem();
-    if(paraInstagram){
-      var h=kitInstagramHandle();
-      kitMsg('Baixei a imagem para você. Abra o Instagram'+(h?' pelo link “Abrir meu perfil no Instagram” abaixo':'')+', escolha a imagem salva na galeria/downloads, cole a legenda copiada e confirme a postagem por lá.');
-    } else kitMsg('Baixei a imagem para você. Se não baixar, toque e segure a imagem da prévia para salvar.');
+    if(paraInstagram) kitFallbackInstagram();
+    else { kitBaixarImagem(); kitMsg('Imagem salva. Se não baixar, toque e segure a imagem da prévia para salvar.'); }
   }
   if(!cv.toBlob || !navigator.share){ fallback(); return; }
   cv.toBlob(function(blob){
     if(!blob){ fallback(); return; }
-    var file=new File([blob],'minha-divulgacao.png',{type:'image/png'});
-    if(navigator.canShare && navigator.canShare({files:[file]})){
-      navigator.share({files:[file],text:kitLegenda(),title:'Minha divulgação'}).then(function(){
-        kitMsg(paraInstagram?'Escolha o Instagram (feed ou story) e confirme a publicação por lá. A postagem só acontece com a sua confirmação no Instagram.':'Imagem compartilhada. Confira e confirme no aplicativo escolhido.');
-      }).catch(function(e){
-        if(e && e.name==='AbortError') kitMsg('Compartilhamento cancelado. Sua divulgação continua pronta aqui.');
-        else fallback();
-      });
-    } else fallback();
+    var file;
+    try{ file=new File([blob],'minha-divulgacao.png',{type:'image/png'}); }catch(e){ fallback(); return; }
+    var dados={files:[file],text:kitLegenda(),title:'Minha divulgação'};
+    if(navigator.canShare && !navigator.canShare(dados)){ fallback(); return; }
+    kitCopiarLegendaSilencioso();
+    kitMsg('Compartilhamento aberto: escolha Instagram, feed ou story, e confirme a postagem lá.');
+    navigator.share(dados).then(function(){
+      kitMsg('Compartilhamento concluído. Confira no Instagram se a postagem foi confirmada.');
+    }).catch(function(e){
+      if(e && e.name==='AbortError') kitMsg('Compartilhamento cancelado. Sua divulgação continua pronta aqui; toque de novo quando quiser.');
+      else fallback();
+    });
   },'image/png');
 }
 document.getElementById('kitInstagramDiretoTeste').addEventListener('change',function(){
   kitAtualizarInstagramDireto();
-  kitMsg(kitInstagramDiretoLiberado()?'Instagram direto liberado para testar. Você confirma a postagem no seu Instagram.':'Instagram direto bloqueado sem o adicional. Baixe a imagem e poste manualmente.');
+  kitMsg(kitInstagramDiretoLiberado()?'Caixinha marcada. Agora toque em “2) Levar para o Instagram”.':'Bloqueado sem o adicional: marque a caixinha do Instagram direto para testar, ou baixe a imagem e poste manualmente.');
 });
 document.getElementById('kitLevarInstagram').addEventListener('click',function(){
-  if(!kitInstagramDiretoLiberado()){ kitMsg('Instagram direto é benefício de associado ativo com Kit, por +R$ 5,99/mês e +5 cards bônus naquele mês. Sem o adicional, baixe a imagem pronta e poste manualmente no Instagram.'); return; }
+  if(!kitInstagramDiretoLiberado()){
+    var box=document.getElementById('kitInstagramDiretoBox'), check=document.getElementById('kitInstagramDiretoTeste');
+    if(box){ box.classList.add('attention'); box.scrollIntoView({behavior:'smooth',block:'center'}); }
+    kitMsg('Bloqueado sem o adicional: primeiro marque a caixinha “1) Testar como associado com Instagram direto”, logo acima dos botões. Depois toque em “2) Levar para o Instagram”.');
+    if(check && check.focus) setTimeout(function(){check.focus({preventScroll:true});},350);
+    return;
+  }
   kitCompartilharArquivo(true);
 });
 kitAtualizarInstagramDireto();
