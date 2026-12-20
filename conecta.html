@@ -234,6 +234,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .wallue-gallery-textcard .wc-gallery-main{padding:34px 18px}
 .wallue-gallery-textcard strong{font-size:clamp(22px,6.2vw,34px);overflow-wrap:break-word}
 .kit-message{text-align:left}
+.kit-prices-organized{display:grid;gap:14px;max-width:820px;margin:6px auto}
+.kit-value-block{padding:20px;border:2px solid #e7d6b8;border-radius:20px;background:#fff;color:#2d0e35;text-align:left;line-height:1.55}
+.kit-value-block.featured{border-color:#c99a45;background:linear-gradient(150deg,#fff3d6,#fff9f1)}
+.kit-value-block h3{margin:0 0 6px;color:#4a1b50;font-size:22px}
+.kit-value-block p{margin:6px 0;color:#5b435f}
+.kit-value-lines span{display:block;padding:10px 12px;margin:8px 0;border:1px solid #e7d6b8;border-radius:12px;background:#fff9f1;color:#32104f}
+.kit-value-block button{width:100%;margin-top:10px;border:0;border-radius:26px;padding:14px 12px;background:linear-gradient(135deg,#4a1b50,#2d0e35);color:#fff;font:800 15px Arial,sans-serif;cursor:pointer}
+.kit-value-note{text-align:center;color:#5b435f;line-height:1.55}
 .kit-message .kit-msg-line{display:block;margin:4px 0}
 .kit-flow-title{margin:22px 0 4px;color:#4a1b50;font-size:20px;text-align:left}
 .kit-flow-title:first-of-type{margin-top:6px}
@@ -404,13 +412,12 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p class="kit-prof-note"><strong>Em preparação:</strong> a geração automática será liberada após a confirmação do pagamento. Foto somente com consentimento e privacidade. A prévia é ilustração para ajudar na escolha e não promete ficar idêntica ao resultado real.</p>
 </div>
 </div></details>
-<details class="wc-acc"><summary>Valores organizados do Kit Agenda Cheia</summary><div class="wc-acc-body"><div class="kit-prices" aria-label="Valores do Kit Agenda Cheia Automática no Celular">
-<div class="kit-price featured"><h3>Bônus de entrada para associados</h3><p class="kit-value">48 horas</p><p><strong>5 divulgações</strong> para você testar e decidir se gostou.</p><button type="button" data-kit-plan="Bônus de entrada para associados — 48 horas com 5 divulgações">Quero minha divulgação automática</button></div>
-<div class="kit-price"><h3>Kit Essencial — degustação para associados</h3><p class="kit-value">R$ 9,99/mês</p><p>Nos <strong>3 primeiros meses</strong>, com <strong>30 divulgações por mês</strong>.</p><button type="button" data-kit-plan="Kit Essencial — degustação para associados — R$ 9,99/mês nos 3 primeiros meses, 30 divulgações por mês">Quero minha divulgação automática</button></div>
-<div class="kit-price"><h3>Kit Essencial — associados</h3><p class="kit-value">R$ 19,99/mês</p><p>Depois da degustação, <strong>60 divulgações por mês</strong>, presença para ser encontrado por clientes novos, oportunidades e botão de contato direto interno.</p><button type="button" data-kit-plan="Kit Essencial — associados — R$ 19,99/mês, 60 divulgações por mês">Quero minha divulgação automática</button></div>
-<div class="kit-price"><h3>Kit Essencial — não associados</h3><p class="kit-value">R$ 25,99/mês</p><p><strong>30 cards prontos por mês</strong>, com vários modelos para divulgar na sua rede: antes e depois, horário vago, chamar cliente de volta, agenda da semana, depoimento, promoção ou combo, cuidado e manutenção, novo serviço e data comemorativa. Legenda/mensagem pronta quando couber. Referências ocultas na plataforma e completas só no card autorizado/baixado. Sem busca na plataforma e sem botão direto interno.</p><button type="button" data-kit-plan="Kit Essencial — não associados — R$ 25,99/mês, 30 divulgações por mês">Quero minha divulgação automática</button></div>
+<details class="wc-acc"><summary>Valores organizados do Kit Agenda Cheia</summary><div class="wc-acc-body"><div class="kit-prices-organized" aria-label="Valores do Kit Agenda Cheia Automática no Celular">
+<div class="kit-value-block featured"><h3>Bônus de entrada — associados</h3><p>Teste a divulgação automática e decida se gostou.</p><p class="kit-value-lines"><span><strong>48 horas</strong> para testar</span><span><strong>5 divulgações</strong> incluídas</span></p><button type="button" data-kit-plan="Bônus de entrada para associados|48 horas para testar — 5 divulgações">Quero testar o bônus</button></div>
+<div class="kit-value-block"><h3>Kit Essencial</h3><p>Modelos prontos, calendário da semana, horário vago, cliente sumida, legenda e mensagem prontas.</p><p class="kit-value-lines"><span><strong>Associados — degustação:</strong> R$ 9,99/mês nos 3 primeiros meses · 30 divulgações/mês</span><span><strong>Associados — depois:</strong> R$ 19,99/mês · 60 divulgações/mês</span><span><strong>Não associados:</strong> R$ 25,99/mês · 30 divulgações/mês</span></p><button type="button" data-kit-plan="Kit Essencial|Associados — degustação: R$ 9,99/mês nos 3 primeiros meses · 30 divulgações/mês|Associados — depois: R$ 19,99/mês · 60 divulgações/mês|Não associados: R$ 25,99/mês · 30 divulgações/mês">Quero o Kit Essencial</button></div>
+<div class="kit-value-block"><h3>Kit Premium — só para associados</h3><p>Tudo do Essencial, com Instagram direto, 5 cards bônus, modelos novos todo mês e novidades em destaque.</p><p class="kit-value-lines"><span><strong>Degustação:</strong> R$ 15,98/mês</span><span><strong>Depois:</strong> R$ 25,98/mês</span></p><button type="button" data-kit-plan="Kit Premium — só para associados|Degustação: R$ 15,98/mês|Depois: R$ 25,98/mês|Instagram direto + 5 cards bônus">Quero o Kit Premium</button></div>
+<p class="kit-value-note">Pagamento avulso, sem débito automático e com renovação manual. A liberação acontece após a confirmação do pagamento.</p>
 </div>
-<div class="kit-addon"><strong>Kit Premium: associado adiciona +R$ 5,99/mês e libera Instagram direto + 5 cards bônus.</strong><br>Benefício só para associado ativo com Kit. Sem o adicional, associado e não associado baixam a imagem e postam manualmente. Pagamento avulso/manual, sem débito automático; a liberação acontece após a confirmação do pagamento.<button type="button" data-kit-plan="Instagram direto para associado com Kit — +R$ 5,99/mês e +5 cards bônus naquele mês">Quero Instagram direto</button></div>
 </div></details>
 <details class="wc-acc"><summary>Como funciona o contato, cota e Instagram direto</summary><div class="wc-acc-body"><div class="kit-merchan" aria-label="Como funciona o contato no Kit Agenda Cheia Automática">
 <p><strong>Como funciona o contato — sem letra miúda:</strong></p>
