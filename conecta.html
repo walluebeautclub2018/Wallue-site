@@ -1767,10 +1767,23 @@ var kitModelo = 'vago', kitFotoImg = null, kitUsadasPrevia = 0, kitTotalPrevia =
 var KIT_TITULOS = {antes:'ANTES E DEPOIS', vago:'HORÁRIO VAGO', voltar:'Seu brilho está fazendo falta', agenda:'AGENDA DA SEMANA', depoimento:'DEPOIMENTO', promocao:'PROMOÇÃO OU COMBO', cuidado:'CUIDADO E MANUTENÇÃO', novo:'NOVO SERVIÇO', data:'DATA COMEMORATIVA'};
 function kitV(id){ return document.getElementById(id).value.trim(); }
 function kitAutorizado(){ return document.getElementById('kitAutorizaReferencias').checked; }
-function kitInstagramFmt(v){ v=(v||'').trim(); if(!v) return ''; return v.charAt(0)==='@' ? v : '@'+v; }
+function kitInstagramHandleValor(v){
+  v=(v||'').trim();
+  var m=v.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+  var h=m?m[1]:v.replace(/^@/,'').split(/[\/?#\s]/)[0];
+  return /^[A-Za-z0-9._]{1,30}$/.test(h)?h:'';
+}
+function kitInstagramFmt(v){ var h=kitInstagramHandleValor(v); return h ? '@'+h : ''; }
+function kitInstagramLink(v){ var h=kitInstagramHandleValor(v); return h ? 'https://instagram.com/'+h : ''; }
+function kitWhatsAppLink(v){
+  var d=(v||'').replace(/\D/g,'');
+  if(d.length===10||d.length===11) d='55'+d;
+  return d.length>=12&&d.length<=15 ? 'https://wa.me/'+d : '';
+}
 function kitReferencias(){
-  if(!kitAutorizado()) return {empresa:'',instagram:'',whatsapp:'',tem:false};
-  var r={empresa:kitV('kitEmpresa'),instagram:kitInstagramFmt(kitV('kitInstagram')),whatsapp:kitV('kitWhatsApp')};
+  if(!kitAutorizado()) return {empresa:'',instagram:'',instagramLink:'',whatsapp:'',whatsappLink:'',tem:false};
+  var instagramValor=kitV('kitInstagram'), whatsappValor=kitV('kitWhatsApp');
+  var r={empresa:kitV('kitEmpresa'),instagram:kitInstagramFmt(instagramValor),instagramLink:kitInstagramLink(instagramValor),whatsapp:whatsappValor,whatsappLink:kitWhatsAppLink(whatsappValor)};
   r.tem=!!(r.empresa||r.instagram||r.whatsapp);
   return r;
 }
@@ -1806,8 +1819,8 @@ function kitLegenda(){
   else texto='Seu brilho está fazendo falta ✨ Que tal voltar a se cuidar? '+serv+' com '+n.assinatura+onde+'. Me chama aqui 💜';
   var cred=[];
   if(n.refs.empresa) cred.push(n.refs.empresa);
-  if(n.refs.instagram) cred.push('Instagram: '+n.refs.instagram);
-  if(n.refs.whatsapp) cred.push('WhatsApp: '+n.refs.whatsapp);
+  if(n.refs.instagramLink) cred.push('Instagram: '+n.refs.instagramLink);
+  if(n.refs.whatsappLink) cred.push('WhatsApp: '+n.refs.whatsappLink);
   return cred.length ? texto+'\n'+cred.join(' | ') : texto;
 }
 function kitMensagemWhatsApp(){
@@ -1818,7 +1831,8 @@ function kitMensagemWhatsApp(){
   else if(kitModelo==='voltar') texto='Oi! Seu brilho está fazendo falta ✨ Que tal voltar a se cuidar? Tenho '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Me chama aqui quando quiser voltar. 💜';
   else if(kitModelo==='agenda') texto='Oi! Minha agenda da semana está aberta para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(q?q+'. ':'')+'Quer reservar seu horário? 💜';
   else texto='Oi! Preparei uma novidade de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quer que eu te conte e reserve um horário? 💜';
-  if(n.refs.instagram) texto+='\nInstagram: '+n.refs.instagram;
+  if(n.refs.instagramLink) texto+='\nInstagram: '+n.refs.instagramLink;
+  if(n.refs.whatsappLink) texto+='\nWhatsApp: '+n.refs.whatsappLink;
   return texto;
 }
 function kitAtualizarContador(){
