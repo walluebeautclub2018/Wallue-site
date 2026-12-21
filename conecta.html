@@ -330,9 +330,57 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p style="margin:14px 0 6px;font-weight:700;color:#2d0e35">Prévia do balão</p>
 <div id="kitAnimBalao" aria-live="polite" style="background:#2d0e35;color:#fff9f1;border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:17px;line-height:1.45;white-space:pre-wrap;word-break:break-word">Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?</div>
 <p style="margin:10px 0 0;font-size:14px;color:#4a1b50">Demonstração editável para você ver como fica. Nada é enviado daqui.</p>
+<p style="margin:16px 0 8px;text-align:center"><button type="button" id="kitAnimBaixar" class="kit-feature-btn" style="width:100%">⬇ Baixar meu card animado</button></p>
+<p style="margin:0 0 8px;text-align:center"><button type="button" id="kitAnimCompartilhar" class="kit-feature-btn" style="width:100%" hidden>Compartilhar meu card animado</button></p>
+<p id="kitAnimStatus" aria-live="polite" style="margin:0;font-size:14px;color:#4a1b50;text-align:center"></p>
+<p style="margin:8px 0 0;font-size:13px;color:#4a1b50">O arquivo é montado no seu aparelho, com a cena da Ana e o seu texto. Em alguns celulares ele sai em formato WebM, que WhatsApp e Instagram podem não aceitar; quando o aparelho permite, sai em MP4. Sem número de contato neste card.</p>
 </div>
 </div>
-<script>(function(){var btn=document.getElementById('kitMensagensAnimadasBtn'),box=document.getElementById('kitMensagensAnimadas'),vid=document.getElementById('kitMensagensAnimadasVideo'),loaded=false;btn.addEventListener('click',function(){var open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(!open){vid.pause();return;}if(loaded){vid.play().catch(function(){});return;}btn.disabled=true;fetch('/assets-wallue/mensagem-animada-ana-salao.mp4.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));loaded=true;vid.play().catch(function(){});}).catch(function(){box.insertAdjacentHTML('beforeend','<p class="kit-merchan">Não consegui carregar o exemplo agora. Toque de novo em instantes.</p>');}).finally(function(){btn.disabled=false;});});var nome=document.getElementById('kitAnimNome'),msg=document.getElementById('kitAnimMensagem'),balao=document.getElementById('kitAnimBalao');function atualizar(){var n=nome.value.trim();balao.textContent=msg.value.split('[nome]').join(n||'[nome]');}nome.addEventListener('input',atualizar);msg.addEventListener('input',atualizar);atualizar();})();</script>
+<script>(function(){var btn=document.getElementById('kitMensagensAnimadasBtn'),box=document.getElementById('kitMensagensAnimadas'),vid=document.getElementById('kitMensagensAnimadasVideo'),loaded=false;btn.addEventListener('click',function(){var open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(!open){vid.pause();return;}if(loaded){vid.play().catch(function(){});return;}btn.disabled=true;fetch('/assets-wallue/mensagem-animada-ana-salao.mp4.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));loaded=true;vid.play().catch(function(){});}).catch(function(){box.insertAdjacentHTML('beforeend','<p class="kit-merchan">Não consegui carregar o exemplo agora. Toque de novo em instantes.</p>');}).finally(function(){btn.disabled=false;});});var nome=document.getElementById('kitAnimNome'),msg=document.getElementById('kitAnimMensagem'),balao=document.getElementById('kitAnimBalao');function atualizar(){var n=nome.value.trim();balao.textContent=msg.value.split('[nome]').join(n||'[nome]');}nome.addEventListener('input',atualizar);msg.addEventListener('input',atualizar);atualizar();
+var baixar=document.getElementById('kitAnimBaixar'),compartilhar=document.getElementById('kitAnimCompartilhar'),status=document.getElementById('kitAnimStatus'),arquivo=null;
+function textoFinal(){var n=nome.value.trim();return msg.value.split('[nome]').join(n||'cliente');}
+function esperarVideo(){return new Promise(function(res,rej){if(vid.readyState>=2&&vid.videoWidth){res();return;}var t=setTimeout(function(){rej(new Error('video'));},15000);vid.addEventListener('loadeddata',function h(){clearTimeout(t);vid.removeEventListener('loadeddata',h);res();});if(!loaded){btn.click();}});}
+function quebrar(ctx,texto,largura){var palavras=texto.split(/\s+/),linhas=[],atual='';palavras.forEach(function(w){var teste=atual?atual+' '+w:w;if(ctx.measureText(teste).width>largura&&atual){linhas.push(atual);atual=w;}else atual=teste;});if(atual)linhas.push(atual);return linhas.slice(0,6);}
+function desenhar(ctx,W,H,t,texto){
+ ctx.fillStyle='#2d0e35';ctx.fillRect(0,0,W,H);
+ var zoom=1+0.06*Math.min(t/6,1),vw=vid.videoWidth,vh=vid.videoHeight,escala=Math.max(W/vw,(H*0.72)/vh)*zoom,dw=vw*escala,dh=vh*escala;
+ ctx.drawImage(vid,(W-dw)/2,0,dw,dh);
+ var grad=ctx.createLinearGradient(0,H*0.55,0,H);grad.addColorStop(0,'rgba(45,14,53,0)');grad.addColorStop(0.35,'rgba(45,14,53,0.92)');grad.addColorStop(1,'#2d0e35');ctx.fillStyle=grad;ctx.fillRect(0,H*0.55,W,H*0.45);
+ var entrada=Math.min(Math.max((t-0.4)/0.8,0),1),ease=1-Math.pow(1-entrada,3);
+ ctx.save();ctx.globalAlpha=ease;
+ ctx.font='600 40px Arial, sans-serif';var linhas=quebrar(ctx,texto,W-170),lh=54,bh=linhas.length*lh+56,bx=48,bw=W-96,by=H-150-bh+(1-ease)*60;
+ ctx.fillStyle='#4a1b50';ctx.strokeStyle='#c99a45';ctx.lineWidth=3;
+ ctx.beginPath();var r=30;ctx.moveTo(bx+r,by);ctx.arcTo(bx+bw,by,bx+bw,by+bh,r);ctx.arcTo(bx+bw,by+bh,bx,by+bh,r);ctx.arcTo(bx,by+bh,bx,by,r);ctx.arcTo(bx,by,bx+bw,by,r);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#fff9f1';ctx.textBaseline='top';
+ linhas.forEach(function(l,i){ctx.fillText(l,bx+36,by+28+i*lh);});
+ ctx.restore();
+ ctx.fillStyle='#f6e2a6';ctx.font='700 34px Arial, sans-serif';ctx.textAlign='center';ctx.fillText('Wallue Conecta',W/2,H-92);ctx.textAlign='left';
+ ctx.fillStyle='rgba(246,226,166,0.85)';ctx.font='400 26px Arial, sans-serif';ctx.textAlign='center';ctx.fillText('Conexões que transformam',W/2,H-52);ctx.textAlign='left';
+}
+function gerar(){return esperarVideo().then(function(){return new Promise(function(res,rej){
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){rej(new Error('sem-suporte'));return;}
+ var W=720,H=1280,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;var ctx=canvas.getContext('2d');
+ var tipos=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'],mime='';
+ for(var i=0;i<tipos.length;i++){if(MediaRecorder.isTypeSupported(tipos[i])){mime=tipos[i];break;}}
+ var stream=canvas.captureStream(30),rec;try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:2500000}:{videoBitsPerSecond:2500000});}catch(e){rej(e);return;}
+ var pedacos=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)pedacos.push(e.data);};
+ rec.onstop=function(){var tipo=(rec.mimeType||mime||'video/webm').split(';')[0],ext=tipo.indexOf('mp4')>=0?'mp4':'webm';
+  res(new File([new Blob(pedacos,{type:tipo})],'card-animado-wallue-conecta.'+ext,{type:tipo}));};
+ var texto=textoFinal(),inicio=performance.now(),dur=6000;
+ vid.currentTime=0;vid.play().catch(function(){});
+ rec.start(250);
+ (function quadro(){var t=(performance.now()-inicio)/1000;desenhar(ctx,W,H,t,texto);
+  status.textContent='Montando seu card animado… '+Math.min(Math.round(t/dur*1000),100)+'%';
+  if(t*1000<dur){requestAnimationFrame(quadro);}else{rec.stop();}})();
+});});}
+baixar.addEventListener('click',function(){baixar.disabled=true;compartilhar.hidden=true;status.textContent='Montando seu card animado…';
+ gerar().then(function(f){arquivo=f;var url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+  status.textContent='Pronto! Card animado de 6 segundos baixado ('+f.name.split('.').pop().toUpperCase()+', '+Math.max(1,Math.round(f.size/1024))+' KB).';
+  if(navigator.canShare&&navigator.canShare({files:[f]})){compartilhar.hidden=false;}
+ }).catch(function(){status.textContent='Este aparelho/navegador não conseguiu montar o arquivo animado aqui. Tente no Chrome atualizado.';})
+ .finally(function(){baixar.disabled=false;});});
+compartilhar.addEventListener('click',function(){if(!arquivo)return;navigator.share({files:[arquivo],title:'Meu card animado — Wallue Conecta'}).catch(function(){});});
+})();</script>
 <details class="wc-acc"><summary>Como funciona em 3 passos</summary><div class="wc-acc-body"><div class="kit-steps">
 <div class="kit-step"><strong>1. Preencha suas referências</strong>Nome, empresa ou salão, Instagram, WhatsApp, serviço, dia, hora e bairro ou cidade. Elas ficam ocultas na plataforma.</div>
 <div class="kit-step"><strong>2. Coloque a foto</strong>A foto do seu trabalho, direto do seu celular.</div>
