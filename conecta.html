@@ -165,6 +165,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .kit-models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .kit-models button{padding:13px 8px;border:2px solid #e7d6b8;border-radius:14px;background:#fff;font-weight:800;color:#4a1b50;cursor:pointer}
 .kit-models button.on{border-color:#c99a45;background:#f6e2a6}
+.kit-paletas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.kit-paletas button{padding:12px 8px;border:2px solid #e7d6b8;border-radius:14px;background:#fff;font-weight:800;color:#4a1b50;cursor:pointer;line-height:1.35}.kit-paletas button.on{border-color:#c99a45;background:#f6e2a6}.kit-paletas .sw{display:block;height:18px;border-radius:999px;margin:0 auto 8px;border:1px solid #0002}.kit-paletas button:focus-visible{outline:3px solid #f6e2a6;outline-offset:2px}@media(max-width:700px){.kit-paletas{grid-template-columns:1fr 1fr}}
 .kit-form{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
 .kit-form label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px;color:#4a1b50}
 .kit-form input{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #d9c7a3;border-radius:12px;font-size:16px;background:#fff;color:#2d0e35}
@@ -277,7 +278,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p style="text-align:center"><button type="button" class="kit-feature-btn" id="kitVejaFunciona" aria-haspopup="dialog" aria-controls="kitVideoModal">▶ Veja como funciona</button></p>
 <h2>Você já imaginou ter a sua divulgação criada automaticamente?</h2>
 <p class="kit-merchan">Pois é o que a Wallue Conecta está trazendo para você.</p>
-<p class="kit-merchan"><strong>Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos.</strong> Modelos prontos, legenda e mensagem preparadas para você divulgar com facilidade. Associados ainda têm o Instagram direto para levar o card pronto e confirmar a postagem no próprio Instagram.</p>
+<p class="kit-merchan"><strong>Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos.</strong> Modelos prontos, legenda e mensagem preparadas para você divulgar com facilidade. <strong>E o card sai nas cores da sua marca.</strong> Associados ainda têm o Instagram direto para levar o card pronto e confirmar a postagem no próprio Instagram.</p>
 <div aria-label="Associada destaque Mais procurada da semana" style="display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin:22px auto;padding:20px;max-width:860px;background:linear-gradient(135deg,#2D0E35,#4A1B50);border:2px solid #C99A45;border-radius:24px;color:#FFF9F1;text-align:left"><div aria-hidden="true" style="width:170px;height:170px;flex:0 0 170px;border-radius:50%;border:6px solid #C99A45;outline:3px solid #F6E2A6;outline-offset:-14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;box-sizing:border-box;background:#2D0E35;color:#F6E2A6"><span style="font-size:28px;line-height:1">★</span><strong style="font-size:17px;line-height:1.15;color:#FFF9F1">Mais procurada<br>da semana</strong><small style="letter-spacing:.04em;margin-top:6px;font-size:11px;line-height:1.3">WALLUE<br>CONECTA</small></div><div style="flex:1 1 280px"><p style="margin:0 0 6px;color:#C99A45;font-weight:900;letter-spacing:.06em;text-transform:uppercase">Selo exclusivo de bônus qualificado</p><h3 style="margin:0 0 10px;color:#F6E2A6;font-size:clamp(24px,5vw,34px);line-height:1.2">Você foi procurada. Agora seja reconhecida.</h3><p style="margin:0;line-height:1.6;font-size:18px">A associada mais procurada na plataforma ganha <strong>selo de destaque no perfil da Wallue Conecta por 7 dias</strong>, card pronto para postar e <strong>divulgação da sua marca nas redes sociais da Wallue Conecta</strong>.</p></div></div>
 <details class="wc-acc"><summary>Como funciona em 3 passos</summary><div class="wc-acc-body"><div class="kit-steps">
 <div class="kit-step"><strong>1. Preencha suas referências</strong>Nome, empresa ou salão, Instagram, WhatsApp, serviço, dia, hora e bairro ou cidade. Elas ficam ocultas na plataforma.</div>
@@ -398,6 +399,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <button type="button" data-kit-model="cuidado">Cuidado e manutenção</button>
 <button type="button" data-kit-model="novo">Novo serviço</button>
 <button type="button" data-kit-model="data">Data comemorativa</button>
+</div>
+<h4 class="kit-flow-title">Escolha a cor da sua marca</h4>
+<p class="kit-small">Seu card com a cara do seu negócio. A plataforma continua roxo e dourado Wallue Conecta.</p>
+<div class="kit-paletas" id="kitPaletas" role="group" aria-label="Escolha a paleta de cores do seu card">
+<button type="button" data-kit-paleta="wallue" class="on" aria-pressed="true"><span class="sw" style="background:linear-gradient(90deg,#2D0E35 55%,#C99A45)"></span>Roxo e dourado Wallue</button>
+<button type="button" data-kit-paleta="rosa" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#7A1F3D 55%,#F4A7B9)"></span>Rosa manicure</button>
+<button type="button" data-kit-paleta="preto" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#111111 55%,#C99A45)"></span>Preto e dourado barbearia</button>
+<button type="button" data-kit-paleta="verde" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#1B4332 55%,#B7E4C7)"></span>Verde estética</button>
 </div>
 <h4 class="kit-flow-title">2. Suas referências privadas</h4>
 <div class="kit-private"><strong>Suas referências ficam ocultas na plataforma.</strong> Elas aparecem somente no card que você baixar, imprimir ou enviar. Elas ficam só no seu aparelho/navegador.</div>
@@ -718,6 +727,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
   <details name="wallue-faq"><summary>Quais são as regras das fotos?</summary><p>Após análise, a Wallue Conecta aprova ou não as fotos de divulgação. Para serem aprovadas, elas devem seguir as regras: telefone, WhatsApp, e-mail e QR Code não podem aparecer na imagem. O contato só é liberado após o desbloqueio com crédito pré-pago.</p></details>
   <details name="wallue-faq"><summary>O que posso publicar no meu perfil?</summary><p>Você pode incluir suas informações profissionais, fotos dos seus trabalhos e a descrição dos serviços que realiza, sempre respeitando as regras de conteúdo, privacidade e autorização de uso de imagem.</p></details>
   <details name="wallue-faq"><summary>Como levo meu card do Kit Agenda Cheia Automática para o Instagram?</summary><p>1. Crie o card e toque em “Enviar card para o Instagram” (adicional do associado).<br>2. Na tela do celular, escolha o Instagram. A legenda fica copiada para colar.<br>3. Confira o card no Instagram, cole a legenda e confirme a publicação. Se não abrir, baixe a imagem, copie a legenda e poste manualmente.<br>4. Se o Instagram pedir permissão de fotos e vídeos, permita em Configurações do celular &gt; Aplicativos &gt; Instagram &gt; Permissões &gt; Fotos e vídeos.<br>5. Use o Instagram oficial atualizado; o Instagram Lite pode pedir permissão e dificultar escolher a foto.<br>A Wallue Conecta prepara, salva, copia e abre o Instagram, mas quem confirma a postagem é você. Nunca pedimos sua senha e não prometemos publicação automática.</p></details>
+  <details name="wallue-faq"><summary>Posso escolher a cor do meu card no Kit?</summary><p>Sim. No gerador do Kit, escolha a paleta da sua marca: roxo e dourado Wallue, rosa manicure, preto e dourado barbearia ou verde estética. A plataforma continua roxo e dourado Wallue Conecta; muda só a cor do seu card. Nome e foto continuam inteiros, e suas referências só aparecem no card se você autorizar.</p></details>
   <details name="wallue-faq"><summary>Como funcionam as 24 horas grátis do Kit?</summary><p>Você pode aproveitar as 24 horas grátis uma única vez para conhecer o Kit. Depois, pode continuar com o Teste Requinte, de 3 dias por R$ 2,99, ou escolher o plano que combina com você.</p></details>
   <details name="wallue-faq"><summary>Como funciona o selo Mais procurada da semana?</summary><p>A associada destaque ganha selo no perfil por 7 dias, card pronto para postar e destaque na lista do serviço e da região. A divulgação da marca dela nas redes sociais da Wallue Conecta só acontece se ela autorizar, sem precisar mostrar o rosto. O contato continua sendo liberado somente após o desbloqueio com 1 crédito.</p></details>
   <details name="wallue-faq"><summary>A prévia do Kit Estética garante resultado?</summary><p>A prévia é uma ilustração para ajudar na conversa e na escolha. Ela não faz diagnóstico, não promete retirar gordura e não garante resultado igual ao atendimento real.</p></details>
@@ -1847,7 +1857,9 @@ try{
 <script id="wallue-kit-script">
 (function(){
 
-var kitModelo = 'vago', kitFotoImg = null, kitUsadasPrevia = 0, kitTotalPrevia = 30;
+var kitModelo = 'vago', kitFotoImg = null, kitUsadasPrevia = 0, kitTotalPrevia = 30, kitPaleta = 'wallue';
+var KIT_PALETAS = {wallue:{fundo:'#2D0E35',destaque:'#C99A45',texto:'#FFF9F1',realce:'#F6E2A6',foto1:'#4A1B50',foto2:'#7A3B62'},rosa:{fundo:'#7A1F3D',destaque:'#F4A7B9',texto:'#FFF5F7',realce:'#FFD6DE',foto1:'#A4133C',foto2:'#C9184A'},preto:{fundo:'#111111',destaque:'#C99A45',texto:'#FFF9F1',realce:'#F6E2A6',foto1:'#222222',foto2:'#444444'},verde:{fundo:'#1B4332',destaque:'#B7E4C7',texto:'#F4FFF7',realce:'#D8F3DC',foto1:'#2D6A4F',foto2:'#40916C'}};
+function kitPaletaAtual(){ return KIT_PALETAS[kitPaleta] || KIT_PALETAS.wallue; }
 var KIT_TITULOS = {antes:'ANTES E DEPOIS', vago:'HORÁRIO VAGO', voltar:'Seu brilho está fazendo falta', agenda:'AGENDA DA SEMANA', depoimento:'DEPOIMENTO', promocao:'PROMOÇÃO OU COMBO', cuidado:'CUIDADO E MANUTENÇÃO', novo:'NOVO SERVIÇO', data:'DATA COMEMORATIVA'};
 function kitV(id){ return document.getElementById(id).value.trim(); }
 function kitAutorizado(){ return document.getElementById('kitAutorizaReferencias').checked; }
@@ -1963,18 +1975,18 @@ function kitDesenharFotoContida(ctx,fx,fy,fw,fh){
   if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
   ctx.clip();
   var g=ctx.createLinearGradient(fx,fy,fx+fw,fy+fh);
-  g.addColorStop(0,'#4A1B50'); g.addColorStop(1,'#7A3B62');
+  var palFoto=kitPaletaAtual(); g.addColorStop(0,palFoto.foto1); g.addColorStop(1,palFoto.foto2);
   ctx.fillStyle=g; ctx.fillRect(fx,fy,fw,fh);
   if(kitFotoImg){
     var s=Math.min(fw/kitFotoImg.width, fh/kitFotoImg.height);
     var w=kitFotoImg.width*s, h=kitFotoImg.height*s;
     ctx.drawImage(kitFotoImg, fx+(fw-w)/2, fy+(fh-h)/2, w, h);
   } else {
-    ctx.fillStyle='#FFF9F1'; ctx.font='bold 52px system-ui, sans-serif';
+    ctx.fillStyle=palFoto.texto; ctx.font='bold 52px system-ui, sans-serif';
     ctx.fillText('Foto do seu trabalho',540,fy+fh/2);
   }
   ctx.restore();
-  ctx.strokeStyle='#C99A45'; ctx.lineWidth=6;
+  ctx.strokeStyle=palFoto.destaque; ctx.lineWidth=6;
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(fx,fy,fw,fh,36); else ctx.rect(fx,fy,fw,fh);
   ctx.stroke();
@@ -1988,16 +2000,17 @@ function kitIdentidade(nomes,bairro){
 }
 function kitDesenhar(){
   var cv=document.getElementById('kitCanvas'), ctx=cv.getContext('2d');
-  ctx.fillStyle='#2D0E35'; ctx.fillRect(0,0,1080,1350);
-  ctx.fillStyle='#C99A45'; ctx.fillRect(0,0,1080,14);
+  var pal=kitPaletaAtual();
+  ctx.fillStyle=pal.fundo; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle=pal.destaque; ctx.fillRect(0,0,1080,14);
   ctx.textAlign='center';
   var nomes=kitNomes();
   if(kitModelo==='voltar'){
     var tituloVoltar='Seu brilho está fazendo falta', tituloVoltarPx=82;
-    ctx.fillStyle='#FFF9F1';
+    ctx.fillStyle=pal.texto;
     do{ ctx.font='900 '+tituloVoltarPx+'px system-ui, sans-serif'; tituloVoltarPx-=4; }while(ctx.measureText(tituloVoltar).width>960 && tituloVoltarPx>=48);
     ctx.fillText(tituloVoltar,540,150);
-    ctx.fillStyle='#F6E2A6'; ctx.font='bold 46px system-ui, sans-serif';
+    ctx.fillStyle=pal.realce; ctx.font='bold 46px system-ui, sans-serif';
     ctx.fillText('Que tal voltar a se cuidar?',540,222);
     var temCredVoltar=nomes.refs.tem;
     var fxV=70,fyV=270,fwV=940,fhV=temCredVoltar?560:660;
@@ -2005,14 +2018,14 @@ function kitDesenhar(){
     var servV=kitV('kitServico'), bairroV=kitV('kitBairro');
     var yV=fyV+fhV+82;
     if(servV){
-      ctx.fillStyle='#F6E2A6';
+      ctx.fillStyle=pal.realce;
       var servPx=62;
       do{ ctx.font='900 '+servPx+'px system-ui, sans-serif'; servPx-=2; }while(ctx.measureText(servV).width>940 && servPx>=34);
       ctx.fillText(servV,540,yV); yV+=68;
     }
     var identidadeV=kitIdentidade(nomes,bairroV);
     if(identidadeV){
-      ctx.fillStyle='#FFF9F1';
+      ctx.fillStyle=pal.texto;
       var idPx=50;
       do{ ctx.font='bold '+idPx+'px system-ui, sans-serif'; idPx-=2; }while(ctx.measureText(identidadeV).width>940 && idPx>=28);
       ctx.fillText(identidadeV,540,yV); yV+=62;
@@ -2021,7 +2034,7 @@ function kitDesenhar(){
       var credVoltar=[];
       if(nomes.refs.instagram) credVoltar.push('Instagram: '+nomes.refs.instagram);
       if(nomes.refs.whatsapp) credVoltar.push('WhatsApp: '+nomes.refs.whatsapp);
-      ctx.fillStyle='#FFF9F1';
+      ctx.fillStyle=pal.texto;
       credVoltar.forEach(function(linhaCredV){
         var credPxV=44;
         do{ ctx.font='bold '+credPxV+'px system-ui, sans-serif'; credPxV-=2; }while(ctx.measureText(linhaCredV).width>940 && credPxV>=28);
@@ -2042,7 +2055,7 @@ function kitDesenhar(){
   if(nomes.refs.instagram) credLinhas.push('Instagram: '+nomes.refs.instagram);
   if(nomes.refs.whatsapp) credLinhas.push('WhatsApp: '+nomes.refs.whatsapp);
 
-  ctx.fillStyle='#FFF9F1';
+  ctx.fillStyle=pal.texto;
   var titulo=KIT_TITULOS[kitModelo]||'MINHA DIVULGAÇÃO';
   kitFonteQueCabe(ctx,titulo,'900',92,46,960);
   ctx.fillText(titulo,540,132);
@@ -2060,26 +2073,26 @@ function kitDesenhar(){
   var y=fotoY+fotoH+78;
   var linhaServico=(q?q+' · ':'')+serv;
   if(linhaServico){
-    ctx.fillStyle='#F6E2A6';
+    ctx.fillStyle=pal.realce;
     kitFonteQueCabe(ctx,linhaServico,'900',60,32,940);
     ctx.fillText(linhaServico,540,y); y+=72;
   }
   if(detalhe){
-    ctx.fillStyle='#FFF9F1';
+    ctx.fillStyle=pal.texto;
     kitFonteQueCabe(ctx,detalhe,'500',44,28,940);
     ctx.fillText(detalhe,540,y); y+=66;
   }
   var identidade=kitIdentidade(nomes,b);
   if(identidade){
-    ctx.fillStyle='#FFF9F1';
+    ctx.fillStyle=pal.texto;
     kitFonteQueCabe(ctx,identidade,'bold',50,28,940);
     ctx.fillText(identidade,540,y); y+=68;
   }
   var chamada=nomes.refs.whatsapp ? 'Chame no WhatsApp' : (nomes.refs.instagram ? 'Chame no Instagram' : (kitModelo==='antes' ? 'Quer o seu assim também?' : (kitModelo==='depoimento' ? 'Quer viver essa experiência?' : (kitModelo==='cuidado' ? 'Cuide do seu retorno' : (kitModelo==='novo' ? 'Venha conhecer' : 'Garanta seu horário')))));
-  ctx.fillStyle='#F6E2A6';
+  ctx.fillStyle=pal.realce;
   kitFonteQueCabe(ctx,chamada,'900',48,30,940);
   ctx.fillText(chamada,540,y); y+=68;
-  ctx.fillStyle='#FFF9F1';
+  ctx.fillStyle=pal.texto;
   credLinhas.forEach(function(linhaCred){
     kitFonteQueCabe(ctx,linhaCred,'bold',44,28,940);
     ctx.fillText(linhaCred,540,y); y+=60;
@@ -2096,6 +2109,14 @@ document.getElementById('kitModels').addEventListener('click',function(e){
   kitModelo=e.target.getAttribute('data-kit-model');
   var bs=this.querySelectorAll('button');
   for(var i=0;i<bs.length;i++) bs[i].className = bs[i]===e.target ? 'on' : '';
+  kitDesenhar();
+});
+document.getElementById('kitPaletas').addEventListener('click',function(e){
+  var btn=e.target.closest ? e.target.closest('button') : null;
+  if(!btn) return;
+  kitPaleta=btn.getAttribute('data-kit-paleta') || 'wallue';
+  var bs=this.querySelectorAll('button');
+  for(var i=0;i<bs.length;i++){ bs[i].className = bs[i]===btn ? 'on' : ''; bs[i].setAttribute('aria-pressed', bs[i]===btn ? 'true' : 'false'); }
   kitDesenhar();
 });
 function kitSelecionarModelo(modelo,rolar){
