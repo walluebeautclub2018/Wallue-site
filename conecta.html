@@ -435,14 +435,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <div><label for="kitInstagram">Instagram (opcional)</label><input type="text" id="kitInstagram" value="" maxlength="60" autocomplete="off" placeholder="Ex.: @maria.unhas"></div>
 <div><label for="kitWhatsApp">WhatsApp (opcional)</label><input type="tel" id="kitWhatsApp" value="" maxlength="30" autocomplete="tel" placeholder="Ex.: (71) 99999-9999"></div>
 <div><label for="kitServico">Serviço</label><input type="text" id="kitServico" value="Unha em gel" maxlength="60"></div>
-<div><label for="kitQuando">Dia e hora</label><input type="text" id="kitQuando" value="Amanhã, às 14h" maxlength="60"></div>
+<div><label for="kitQuando">Dia e hora (só nos modelos de horário)</label><input type="text" id="kitQuando" value="Amanhã, às 14h" maxlength="60"></div>
 <div><label for="kitBairro">Bairro ou cidade</label><input type="text" id="kitBairro" value="" maxlength="60"></div>
 <div><label for="kitTexto">Detalhe do card (opcional)</label><input type="text" id="kitTexto" value="" maxlength="90" placeholder="Ex.: depoimento, promoção, combo ou data"></div>
 </div>
 <label class="kit-auth" for="kitAutorizaReferencias"><input type="checkbox" id="kitAutorizaReferencias"><span>Autorizo minhas referências aparecerem somente no meu card baixado/enviado. Sei que, depois de enviar, quem receber pode encaminhar ou tirar print.</span></label>
 <h4 class="kit-flow-title">3. Coloque a foto do seu trabalho</h4>
 <div class="kit-photo-field"><label for="kitFoto">Foto do seu trabalho</label><input type="file" id="kitFoto" accept="image/*"></div>
-<p class="kit-small">A imagem abaixo já é a divulgação pronta. Confira antes de baixar ou enviar: cada card final baixado ou compartilhado conta 1 divulgação do mês; só olhar e editar não conta.</p>
+<p class="kit-small">A imagem abaixo é a prévia da sua divulgação. <strong>Na prévia, seu número e seu Instagram não aparecem</strong> — eles só entram no card final baixado ou enviado para a sua rede, se você autorizar acima. Confira antes de baixar ou enviar: cada card final baixado ou compartilhado conta 1 divulgação do mês; só olhar e editar não conta.</p>
 <img class="kit-preview" id="kitPreview" alt="Prévia da sua divulgação deixada pronta">
 <h4 class="kit-flow-title">4. Envie o card para o Instagram</h4>
 <p class="kit-small"><strong>O card é a imagem acima</strong>, com suas informações autorizadas no rodapé. Legenda e mensagem de WhatsApp são só texto de complemento: elas não substituem o card.</p>
@@ -1922,8 +1922,10 @@ function kitAtualizarInstagramLink(mostrar){
   link.textContent=h ? 'Abrir meu Instagram' : 'Abrir Instagram';
   if(mostrar) link.hidden=false;
 }
+function kitGrafiaWallue(v){ return (v||'').replace(/\bwallue\s+conecta\b/gi,'Wallue Conecta'); }
 function kitNomes(){
-  var nome=kitV('kitNome'), refs=kitReferencias();
+  var nome=kitGrafiaWallue(kitV('kitNome')), refs=kitReferencias();
+  refs.empresa=kitGrafiaWallue(refs.empresa);
   return {nome:nome,refs:refs,destaque:(refs.empresa||nome||'Minha divulgação'),assinatura:(nome||refs.empresa||'meu espaço')};
 }
 function kitLegenda(){
@@ -1952,6 +1954,12 @@ function kitMensagemWhatsApp(){
   if(kitModelo==='vago') texto='Oi! Abriu um horário '+(q?q.toLowerCase()+' ':'')+'para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quer que eu reserve para você? 💜';
   else if(kitModelo==='voltar') texto='Oi! Seu brilho está fazendo falta ✨ Que tal voltar a se cuidar? Tenho '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Me chama aqui quando quiser voltar. 💜';
   else if(kitModelo==='agenda') texto='Oi! Minha agenda da semana está aberta para '+serv.toLowerCase()+onde+' com '+n.assinatura+'. '+(q?q+'. ':'')+'Quer reservar seu horário? 💜';
+  else if(kitModelo==='depoimento') texto='Oi! Recebi um depoimento lindo de uma cliente de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quer viver essa experiência também? 💜';
+  else if(kitModelo==='antes') texto='Oi! Olha esse antes e depois de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quer o seu assim também? 💜';
+  else if(kitModelo==='promocao') texto='Oi! Tem promoção ou combo especial de '+serv.toLowerCase()+onde+' com '+n.assinatura+(q?' valendo '+q.toLowerCase():'')+'. Quer garantir? 💜';
+  else if(kitModelo==='cuidado') texto='Oi! Passando para lembrar do seu cuidado e manutenção de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quer agendar seu retorno? 💜';
+  else if(kitModelo==='novo') texto='Oi! Novidade: agora tem '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quer conhecer e agendar? 💜';
+  else if(kitModelo==='data') texto='Oi! Data comemorativa chegando: garanta seu horário de '+serv.toLowerCase()+onde+' com '+n.assinatura+(q?' '+q.toLowerCase():'')+'. 💜';
   else texto='Oi! Preparei uma novidade de '+serv.toLowerCase()+onde+' com '+n.assinatura+'. Quer que eu te conte e reserve um horário? 💜';
   if(n.refs.instagramLink) texto+='\nInstagram: '+n.refs.instagramLink;
   if(n.refs.whatsappLink) texto+='\nWhatsApp: '+n.refs.whatsappLink;
@@ -2024,7 +2032,7 @@ function kitIdentidade(nomes,bairro){
   if(bairro) partes.push(bairro);
   return partes.join(' · ');
 }
-function kitDesenhar(){
+function kitDesenhar(finalAutorizado){
   var cv=document.getElementById('kitCanvas'), ctx=cv.getContext('2d');
   var pal=kitPaletaAtual();
   ctx.fillStyle=pal.fundo; ctx.fillRect(0,0,1080,1350);
@@ -2038,7 +2046,7 @@ function kitDesenhar(){
     ctx.fillText(tituloVoltar,540,150);
     ctx.fillStyle=pal.realce; ctx.font='bold 46px system-ui, sans-serif';
     ctx.fillText('Que tal voltar a se cuidar?',540,222);
-    var temCredVoltar=nomes.refs.tem;
+    var temCredVoltar=!!finalAutorizado && nomes.refs.tem;
     var fxV=70,fyV=270,fwV=940,fhV=temCredVoltar?560:660;
     kitDesenharFotoContida(ctx,fxV,fyV,fwV,fhV);
     var servV=kitV('kitServico'), bairroV=kitV('kitBairro');
@@ -2076,10 +2084,9 @@ function kitDesenhar(){
   }
   var serv=kitTextoLimpo(kitV('kitServico')), q=kitTextoLimpo(kitV('kitQuando')), b=kitTextoLimpo(kitV('kitBairro'));
   var detalhe=kitDetalheUtil(kitV('kitTexto'),nomes);
-  var temCred=nomes.refs.tem;
   var credLinhas=[];
-  if(nomes.refs.instagram) credLinhas.push('Instagram: '+nomes.refs.instagram);
-  if(nomes.refs.whatsapp) credLinhas.push('WhatsApp: '+nomes.refs.whatsapp);
+  if(finalAutorizado && nomes.refs.instagram) credLinhas.push('Instagram: '+nomes.refs.instagram);
+  if(finalAutorizado && nomes.refs.whatsapp) credLinhas.push('WhatsApp: '+nomes.refs.whatsapp);
 
   ctx.fillStyle=pal.texto;
   var titulo=KIT_TITULOS[kitModelo]||'MINHA DIVULGAÇÃO';
@@ -2087,6 +2094,7 @@ function kitDesenhar(){
   ctx.fillText(titulo,540,132);
 
   // Reserva espaço real para todos os textos. Assim o nome nunca fica colado/cortado embaixo.
+  if(kitModelo==='depoimento'&&!detalhe) detalhe='\u201cAmei o resultado e o cuidado!\u201d';
   var linhasAbaixo=1; // serviço/horário
   if(detalhe) linhasAbaixo++;
   if(kitIdentidade(nomes,b)) linhasAbaixo++;
@@ -2097,7 +2105,8 @@ function kitDesenhar(){
   kitDesenharFotoContida(ctx,70,fotoY,940,fotoH);
 
   var y=fotoY+fotoH+78;
-  var linhaServico=(q?q+' · ':'')+serv;
+  var modeloComHorario=(kitModelo==='vago'||kitModelo==='agenda'||kitModelo==='promocao'||kitModelo==='data');
+  var linhaServico=(modeloComHorario&&q?q+' · ':'')+serv;
   if(linhaServico){
     ctx.fillStyle=pal.realce;
     kitFonteQueCabe(ctx,linhaServico,'900',60,32,940);
@@ -2130,9 +2139,11 @@ function kitDesenhar(){
   kitAtualizarInstagramLink();
 }
 (function(){var btn=document.getElementById('openKitButton'),sec=document.getElementById('kit-agenda-cheia');function openKit(scroll,instant){sec.hidden=false;btn.setAttribute('aria-expanded','true');if(scroll)sec.scrollIntoView({behavior:instant?'auto':'smooth',block:'start'});}function closeKit(){sec.hidden=true;btn.setAttribute('aria-expanded','false');}btn.addEventListener('click',function(e){e.preventDefault();if(sec.hidden){history.replaceState(null,'','#kit-agenda-cheia');openKit(true);}else{history.replaceState(null,'',location.pathname+location.search);closeKit();}});document.querySelectorAll('.open-kit-link').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'','#kit-agenda-cheia');openKit(true);});});window.addEventListener('hashchange',function(){if(location.hash==='#kit-agenda-cheia')openKit(true,true);});if(location.hash==='#kit-agenda-cheia'){openKit(true,true);}else if(!location.hash&&!location.search.includes('checkout_token')){sec.hidden=false;btn.setAttribute('aria-expanded','true');if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0);},{once:true});}})();
+var KIT_PLACEHOLDER={antes:'Ex.: resultado de hoje',vago:'Ex.: última vaga da semana',voltar:'Ex.: frase de carinho para ela voltar',agenda:'Ex.: poucos horários nesta semana',depoimento:'Ex.: Você é uma excelente profissional!',promocao:'Ex.: combo especial esta semana',cuidado:'Ex.: hora de manter o cuidado',novo:'Ex.: novidade no espaço',data:'Ex.: Dia das Mães chegando'};
 document.getElementById('kitModels').addEventListener('click',function(e){
   if(e.target.tagName!=='BUTTON') return;
   kitModelo=e.target.getAttribute('data-kit-model');
+  document.getElementById('kitTexto').placeholder=KIT_PLACEHOLDER[kitModelo]||'Detalhe do card (opcional)';
   var bs=this.querySelectorAll('button');
   for(var i=0;i<bs.length;i++) bs[i].className = bs[i]===e.target ? 'on' : '';
   kitDesenhar();
@@ -2147,6 +2158,7 @@ document.getElementById('kitPaletas').addEventListener('click',function(e){
 });
 function kitSelecionarModelo(modelo,rolar){
   kitModelo=modelo;
+  if(typeof KIT_PLACEHOLDER!=='undefined') document.getElementById('kitTexto').placeholder=KIT_PLACEHOLDER[modelo]||'Detalhe do card (opcional)';
   var bs=document.querySelectorAll('#kitModels button');
   for(var i=0;i<bs.length;i++) bs[i].className = bs[i].getAttribute('data-kit-model')===modelo ? 'on' : '';
   kitDesenhar();
@@ -2223,18 +2235,22 @@ document.getElementById('kitCopiarWhatsApp').addEventListener('click',function()
     kitMsg(ok?'Mensagem (texto) copiada. Para enviar o card, toque em “Compartilhar card (imagem)” ou baixe o card e anexe no WhatsApp.':'Toque e segure a mensagem acima para copiar.');
   });
 });
-document.getElementById('kitBaixar').addEventListener('click',function(){
+document.getElementById('kitBaixar').addEventListener('click',function(e){
+  e.preventDefault();
+  kitBaixarImagem();
   kitContarDivulgacao();
-  kitMsg('Baixando o card (imagem)… Se não baixar, toque e segure a imagem acima para salvar.');
+  kitMsg('Baixando o card final (imagem). Na prévia da tela o número não aparece; ele só entra no card baixado/enviado, se você autorizou.');
 });
 function kitBaixarImagem(){
+  kitDesenhar(true);
   var a=document.createElement('a');
-  a.href=document.getElementById('kitPreview').src;
+  a.href=document.getElementById('kitCanvas').toDataURL('image/png');
   a.download='minha-divulgacao.png';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  kitDesenhar();
 }
 function kitCompartilharCard(){
-  kitDesenhar();
+  kitDesenhar(true);
   var cv=document.getElementById('kitCanvas');
   function fallback(){
     kitBaixarImagem();
@@ -2245,6 +2261,7 @@ function kitCompartilharCard(){
   }
   if(!cv.toBlob || !navigator.share){ fallback(); return; }
   cv.toBlob(function(blob){
+    kitDesenhar();
     if(!blob){ fallback(); return; }
     var arquivo=new File([blob],'minha-divulgacao.png',{type:'image/png'});
     var dados={files:[arquivo],text:kitMensagemWhatsApp()};
@@ -2273,13 +2290,14 @@ function kitFallbackInstagram(){
   kitMsg('Não abriu o envio direto neste aparelho: baixei o card e copiei a legenda. Toque em “Abrir Instagram”, crie a postagem, escolha a imagem baixada, cole a legenda e confirme.');
 }
 function kitLevarInstagramDireto(){
-  kitDesenhar();
+  kitDesenhar(true);
   kitAtualizarInstagramLink(true);
   var legenda=kitLegenda();
   kitCopiarTexto(legenda);
   var cv=document.getElementById('kitCanvas');
   if(!cv.toBlob || !navigator.share){ kitFallbackInstagram(); return; }
   cv.toBlob(function(blob){
+    kitDesenhar();
     if(!blob){ kitFallbackInstagram(); return; }
     var arquivo=new File([blob],'minha-divulgacao.png',{type:'image/png'});
     var dados={files:[arquivo],title:'Minha divulgação',text:legenda};
