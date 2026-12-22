@@ -381,6 +381,93 @@ baixar.addEventListener('click',function(){baixar.disabled=true;compartilhar.hid
  .finally(function(){baixar.disabled=false;});});
 compartilhar.addEventListener('click',function(){if(!arquivo)return;navigator.share({files:[arquivo],title:'Meu card animado — Wallue Conecta'}).catch(function(){});});
 })();</script>
+<details class="wc-acc" id="ficha-cuidado"><summary>Ficha de cuidado da cliente — teste grátis por 3 meses</summary><div class="wc-acc-body">
+<div style="max-width:460px;margin:0 auto;text-align:left;background:#fff9f1;border:2px solid #c99a45;border-radius:18px;padding:18px">
+<p class="kit-merchan" style="margin-top:0"><strong>Um link único para você enviar à sua cliente.</strong> Ela conta o que quer, o dia e o horário. Você acompanha manutenção, ajuste e o que ficou guardado para o momento dela — e chama com carinho, sem pressionar.</p>
+<p style="font-weight:700;color:#2d0e35">1. Sua área</p>
+<label for="fichaArea" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Área da profissional</label>
+<select id="fichaArea" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;background:#fff">
+<option value="salao">Salão de beleza</option><option value="manicure">Manicure</option><option value="estetica">Estética</option><option value="barbearia">Barbearia</option><option value="diarista">Diarista / limpeza</option><option value="servicos">Serviços gerais</option><option value="cuidador">Cuidador / Home Care</option><option value="baba">Babá</option>
+</select>
+<p style="margin:14px 0 6px;font-weight:700;color:#2d0e35">Procedimentos mais usados — toque nos que a cliente quer</p>
+<div id="fichaProcedimentos" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<label for="fichaOutro" style="display:block;font-weight:700;color:#2d0e35;margin:14px 0 6px">Outro procedimento que a cliente quer</label>
+<input id="fichaOutro" type="text" placeholder="Escreva aqui, se não estiver na lista" autocomplete="off" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box">
+<p style="font-weight:700;color:#2d0e35;margin-top:18px">2. O que a cliente preenche no link</p>
+<label for="fichaNome" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Nome da cliente</label>
+<input id="fichaNome" type="text" placeholder="Ex.: Maria" autocomplete="off" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;margin-bottom:12px">
+<label for="fichaData" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Data que ela prefere</label>
+<input id="fichaData" type="date" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;margin-bottom:6px">
+<p id="fichaDia" aria-live="polite" style="margin:0 0 12px;color:#4a1b50;font-weight:700"></p>
+<label for="fichaHora" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Horário que ela prefere</label>
+<input id="fichaHora" type="time" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;margin-bottom:12px">
+<label for="fichaDesejo" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">O que ela deseja</label>
+<textarea id="fichaDesejo" rows="2" placeholder="Ex.: quero cuidar do cabelo e voltar a me sentir bem" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;resize:vertical"></textarea>
+<label for="fichaHistorico" style="display:block;font-weight:700;color:#2d0e35;margin:12px 0 6px">Algo importante para a profissional saber</label>
+<textarea id="fichaHistorico" rows="2" placeholder="Ex.: alergia a algum produto, descoloração anterior, rotina da casa ou da criança" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;resize:vertical"></textarea>
+<p style="font-weight:700;color:#2d0e35;margin-top:18px">3. Espaço livre da profissional</p>
+<label for="fichaFeito" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Já feito / em acompanhamento</label>
+<textarea id="fichaFeito" rows="2" placeholder="Ex.: hidratação feita hoje; manutenção em 30 dias" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;resize:vertical"></textarea>
+<label for="fichaGuardado" style="display:block;font-weight:700;color:#2d0e35;margin:12px 0 6px">Guardado para o momento dela</label>
+<textarea id="fichaGuardado" rows="2" placeholder="O que ficou para depois, por prazo ou pelo momento financeiro — sem cobrança" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;resize:vertical"></textarea>
+<label for="fichaLivre" style="display:block;font-weight:700;color:#2d0e35;margin:12px 0 6px">Escreva do seu jeito</label>
+<textarea id="fichaLivre" rows="2" placeholder="Suas anotações, no seu jeito único de cuidar" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;resize:vertical"></textarea>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:16px 0;color:#2d0e35;font-size:15px;line-height:1.4"><input id="fichaAutoriza" type="checkbox" style="width:22px;height:22px;flex:0 0 auto"> <span>A cliente autoriza guardar esta ficha para a profissional escolhida acompanhar o cuidado dela.</span></label>
+<p style="margin:0 0 8px;text-align:center"><button type="button" id="fichaLinkBtn" class="kit-feature-btn" style="width:100%">Copiar link da ficha para enviar à cliente</button></p>
+<p id="fichaStatus" aria-live="polite" style="margin:0 0 12px;color:#4a1b50;text-align:center;font-size:14px"></p>
+<p style="margin:14px 0 6px;font-weight:700;color:#2d0e35">Como a ficha fica</p>
+<div id="fichaResumo" aria-live="polite" style="background:#2d0e35;color:#fff9f1;border-radius:18px;padding:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word"></div>
+<p style="margin:14px 0 6px;font-weight:700;color:#2d0e35">Lembrete carinhoso, pronto para editar</p>
+<textarea id="fichaLembrete" rows="3" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;resize:vertical"></textarea>
+<p style="font-size:14px;color:#4a1b50;line-height:1.5">Teste gratuito por 3 meses dentro da Recepcionista Automática. Só a profissional escolhida vê a ficha, com autorização da cliente. Sem diagnóstico e sem promessa de resultado. O contato continua protegido: só aparece após o desbloqueio com 1 crédito. Nesta demonstração, nada é enviado nem guardado no servidor.</p>
+</div>
+</div></details>
+<script>(function(){
+var areas={
+salao:['Corte','Escova','Hidratação','Coloração','Luzes / mechas','Progressiva / alisamento','Penteado','Tratamento capilar'],
+manicure:['Manicure simples','Pedicure','Unha em gel','Alongamento','Esmaltação','Spa dos pés','Retirada de gel','Nail art'],
+estetica:['Limpeza de pele','Bronzeamento','Depilação','Sobrancelhas','Drenagem','Massagem relaxante','Peeling','Hidratação facial'],
+barbearia:['Corte masculino','Barba','Corte + barba','Degradê','Pigmentação','Sobrancelha','Limpeza de pele','Acabamento'],
+diarista:['Limpeza geral','Limpeza pós-obra','Passar roupa','Organização','Cozinha e banheiros','Limpeza pesada','Faxina completa','Diária semanal'],
+servicos:['Pequenos reparos','Pintura','Encanamento simples','Elétrica simples','Montagem de móveis','Jardinagem','Limpeza de caixa d’água','Manutenção geral'],
+cuidador:['Companhia e rotina','Banho e higiene','Lembrar remédio já organizado','Acompanhar consulta','Alimentação','Mobilidade assistida','Registro do dia','Plantão'],
+baba:['Cuidado diário','Brincar e estimular','Alimentação','Banho e troca','Acompanhar escola','Rotina do sono','Passeio','Plantão']};
+var area=document.getElementById('fichaArea'),box=document.getElementById('fichaProcedimentos'),sel={};
+function render(){box.innerHTML='';sel={};areas[area.value].forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p;b.setAttribute('aria-pressed','false');b.style.cssText='padding:10px 12px;border-radius:999px;border:2px solid #c99a45;background:#fff;color:#2d0e35;font-size:15px;font-weight:700';b.onclick=function(){sel[p]=!sel[p];b.setAttribute('aria-pressed',String(!!sel[p]));b.style.background=sel[p]?'#2d0e35':'#fff';b.style.color=sel[p]?'#f6e2a6':'#2d0e35';atualizar();};box.appendChild(b);});}
+var ids=['fichaOutro','fichaNome','fichaData','fichaHora','fichaDesejo','fichaHistorico','fichaFeito','fichaGuardado','fichaLivre'];
+function v(id){return document.getElementById(id).value.trim();}
+function diaSemana(){var d=v('fichaData');if(!d)return '';var dt=new Date(d+'T12:00:00');return dt.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});}
+function atualizar(){
+document.getElementById('fichaDia').textContent=diaSemana()?('Dia: '+diaSemana()):'';
+var procs=Object.keys(sel).filter(function(k){return sel[k];});if(v('fichaOutro'))procs.push(v('fichaOutro'));
+var nome=v('fichaNome')||'cliente';
+var linhas=['Ficha de cuidado — '+nome,'Área: '+area.options[area.selectedIndex].text,'Procedimento: '+(procs.join(', ')||'a escolher')];
+if(diaSemana()||v('fichaHora'))linhas.push('Quando: '+[diaSemana(),v('fichaHora')].filter(Boolean).join(' às '));
+if(v('fichaDesejo'))linhas.push('Desejo: '+v('fichaDesejo'));
+if(v('fichaHistorico'))linhas.push('Importante saber: '+v('fichaHistorico'));
+if(v('fichaFeito'))linhas.push('Já feito: '+v('fichaFeito'));
+if(v('fichaGuardado'))linhas.push('Guardado para o momento dela: '+v('fichaGuardado'));
+if(v('fichaLivre'))linhas.push('Anotação da profissional: '+v('fichaLivre'));
+linhas.push(document.getElementById('fichaAutoriza').checked?'Autorização da cliente: sim':'Autorização da cliente: aguardando');
+document.getElementById('fichaResumo').textContent=linhas.join('\n');
+var lem=document.getElementById('fichaLembrete');
+if(!lem.dataset.editado){lem.value='Oi, '+nome+' 💜 Lembrei de você. Quando quiser, a gente avalia juntas o próximo cuidado, sem pressa e no seu momento. Você é única, e seu cuidado merece continuar.';}
+}
+area.addEventListener('change',function(){render();atualizar();});
+ids.forEach(function(id){document.getElementById(id).addEventListener('input',atualizar);});
+document.getElementById('fichaAutoriza').addEventListener('change',atualizar);
+document.getElementById('fichaLembrete').addEventListener('input',function(){this.dataset.editado='1';});
+document.getElementById('fichaLinkBtn').addEventListener('click',function(){
+var st=document.getElementById('fichaStatus');
+if(!document.getElementById('fichaAutoriza').checked){st.textContent='Marque a autorização da cliente para gerar o link da ficha.';return;}
+var link=location.origin+location.pathname+'?ficha='+encodeURIComponent(area.value)+'#ficha-cuidado';
+function ok(){st.textContent='Link copiado: '+link;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(ok).catch(function(){st.textContent='Copie o link: '+link;});}
+else{st.textContent='Copie o link: '+link;}
+});
+render();atualizar();
+if(location.hash==='#ficha-cuidado'){var d=document.getElementById('ficha-cuidado');d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'});},300);}
+})();</script>
 <details class="wc-acc"><summary>Como funciona em 3 passos</summary><div class="wc-acc-body"><div class="kit-steps">
 <div class="kit-step"><strong>1. Preencha suas referências</strong>Nome, empresa ou salão, Instagram, WhatsApp, serviço, dia, hora e bairro ou cidade. Elas ficam ocultas na plataforma.</div>
 <div class="kit-step"><strong>2. Coloque a foto</strong>A foto do seu trabalho, direto do seu celular.</div>
