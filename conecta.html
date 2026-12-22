@@ -342,7 +342,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <section class="kit-section" id="kit-agenda-cheia" aria-label="Recepcionista Automática da Wallue Conecta — divulgação pronta no celular, em segundos">
 <p class="kit-kicker">Recepcionista Automática da Wallue Conecta</p>
 <p class="kit-merchan"><strong>Divulgação pronta no celular, em segundos.</strong></p>
-<p style="text-align:center"><button type="button" class="kit-feature-btn" id="kitVejaFunciona" aria-haspopup="dialog" aria-controls="kitVideoModal">▶ Veja como funciona</button></p>
+<p class="kit-merchan" style="margin-top:14px"><strong>Veja como funciona:</strong> escolha o modelo pronto, coloque a foto do seu trabalho, baixe o card ou leve para o seu Instagram e confirme a postagem. Legenda e mensagem já vêm preparadas — você escolhe, clica e envia.</p>
 <h2>Você já imaginou deixar a sua divulgação pronta em poucos cliques?</h2>
 <p class="kit-merchan"><strong>“Abri, já estava pronto, cliquei e enviei.”</strong></p>
 <p class="kit-merchan">Pois é o que a Wallue Conecta está trazendo para você.</p>
@@ -2709,17 +2709,6 @@ document.querySelectorAll('[data-kit-plan]').forEach(function(btn){
 
 })();
 </script>
-<script>(function(){var b=document.getElementById('kitVejaFunciona'),m=document.getElementById('kitVideoModal'),c=document.getElementById('kitVideoClose');if(!b||!m||!c)return;b.addEventListener('click',function(){m.hidden=false;c.focus();});c.addEventListener('click',function(){m.hidden=true;b.focus();});m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;b.focus();}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;b.focus();}});})();</script>
-<div class="kit-video-modal" id="kitVideoModal" hidden role="dialog" aria-modal="true" aria-labelledby="kitVideoTitle">
-<div class="kit-video-box">
-<h3 id="kitVideoTitle">Veja como funciona</h3>
-<p><strong>Conheça o Kit com a Ana.</strong></p>
-<p>A Ana conta a história do Kit: talento sem divulgação fica escondido. Depois mostra o card sendo criado no celular e levado ao Instagram em segundos.</p>
-<p>1. Escolha o modelo pronto.<br>2. Coloque sua foto.<br>3. Baixe ou leve para o Instagram e confirme a postagem.</p>
-<p><strong>Divulgação pronta no celular, em segundos.</strong></p>
-<button type="button" class="kit-video-close" id="kitVideoClose">Entendi, quero testar</button>
-</div>
-</div>
 <script>(function(){var st=document.getElementById('kitSosStatus');document.querySelectorAll('[data-kit-sos-demo]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-kit-sos-demo');if(v==='sos')st.textContent='Seu horário fica em destaque por 48 horas para clientes da região.';else if(v==='sim')st.textContent='Cliente confirmou. Associados são avisados no celular/plataforma.';else st.textContent='Cliente pediu reagendar. Associados são avisados para oferecer outro horário.';});});})();</script>
 
 <script>
