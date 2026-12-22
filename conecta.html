@@ -349,7 +349,26 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p class="kit-merchan"><strong>Crie sua propaganda, seu antes e depois, e leve para o seu Instagram em segundos.</strong> Modelos prontos, legenda e mensagem preparadas para você divulgar com facilidade. <strong>Você pode personalizar de acordo com as paletas de cores existentes.</strong> Premium, para associados e não associados, tem o Instagram direto para levar o card pronto e confirmar a postagem no próprio Instagram.</p>
 <p style="text-align:center"><button type="button" class="kit-feature-btn" id="kitMensagensAnimadasBtn" aria-expanded="false" aria-controls="kitMensagensAnimadas">▶ Mensagens prontas animadas — você pode editar do seu jeito</button></p>
 <div id="kitMensagensAnimadas" hidden style="max-width:420px;margin:14px auto;text-align:center">
-<video id="kitMensagensAnimadasVideo" playsinline muted loop controls preload="none" style="width:100%;border-radius:18px;border:2px solid #c99a45;background:#2d0e35" aria-label="Exemplo de mensagem pronta animada com a Ana no salão"></video>
+<style>
+.wc-rolagem{overflow:hidden;border-radius:18px;border:2px solid #c99a45;background:#2d0e35}
+.wc-rolagem-trilho{display:flex;transition:transform .7s ease}
+.wc-rolagem-slide{min-width:100%;position:relative;aspect-ratio:9/13;background:#2d0e35}
+.wc-rolagem-slide video,.wc-rolagem-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.wc-rolagem-slide img{animation:wcZoom 5s ease forwards}
+@keyframes wcZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.wc-rolagem-balao{position:absolute;left:14px;right:14px;bottom:44px;background:#fff9f1;color:#2d0e35;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:16px;line-height:1.4;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.wc-rolagem-rodape{position:absolute;left:0;right:0;bottom:10px;color:#f6e2a6;font-size:13px;font-weight:700;text-align:center;text-shadow:0 1px 4px #000}
+.wc-rolagem-dots{text-align:center;margin-top:8px}
+.wc-rolagem-dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c99a45;opacity:.35;margin:0 4px}
+.wc-rolagem-dots span.ativo{opacity:1}
+</style><div class="wc-rolagem" aria-label="Exemplos de mensagens prontas animadas em rolagem">
+<div class="wc-rolagem-trilho" id="wcRolagemTrilho">
+<div class="wc-rolagem-slide"><video id="kitMensagensAnimadasVideo" playsinline muted loop controls preload="none" aria-label="Mensagem pronta animada: Ana com a amiga no salão"></video></div>
+<div class="wc-rolagem-slide"><img id="wcRolagemNatureza" alt="Ana na natureza, com o mar ao fundo"><div class="wc-rolagem-balao">Oi, [nome da cliente]! Que tal renovar suas energias? Tenho um horário para você esta semana. 🌿</div><div class="wc-rolagem-rodape">Wallue Conecta • Recepcionista Automática</div></div>
+<div class="wc-rolagem-slide"><img id="wcRolagemMassagem" alt="Ana fazendo massagem no rosto da cliente"><div class="wc-rolagem-balao">Oi, [nome da cliente]! Seu rosto merece esse cuidado. Que tal agendar sua massagem facial?</div><div class="wc-rolagem-rodape">Wallue Conecta • Recepcionista Automática</div></div>
+</div></div>
+<div class="wc-rolagem-dots" id="wcRolagemDots"><span class="ativo"></span><span></span><span></span></div>
+<p class="kit-merchan" style="margin-top:6px">Três referências em rolagem, 5 segundos cada: Ana com a amiga, Ana na natureza e o mar, e Ana na massagem facial. Você pode editar do seu jeito.</p>
 <p class="kit-merchan"><strong>Escolha uma mensagem pronta, edite do seu jeito ou crie a sua</strong> escolhendo um tema-base: natureza e árvore, escritório ou salão e espaço de beleza. Você coloca só as suas informações.</p>
 <div style="text-align:left;background:#fff9f1;border:2px solid #c99a45;border-radius:18px;padding:16px;margin-top:14px">
 <p style="margin:0 0 10px;font-weight:700;color:#2d0e35">Teste aqui: escreva e veja o balão mudar</p>
@@ -410,6 +429,12 @@ baixar.addEventListener('click',function(){baixar.disabled=true;compartilhar.hid
  }).catch(function(){status.textContent='Este aparelho/navegador não conseguiu montar o arquivo animado aqui. Tente no Chrome atualizado.';})
  .finally(function(){baixar.disabled=false;});});
 compartilhar.addEventListener('click',function(){if(!arquivo)return;navigator.share({files:[arquivo],title:'Meu card animado — Wallue Conecta'}).catch(function(){});});
+})();</script>
+<script>(function(){var trilho=document.getElementById('wcRolagemTrilho'),dots=document.getElementById('wcRolagemDots').children,box=document.getElementById('kitMensagensAnimadas'),btn=document.getElementById('kitMensagensAnimadasBtn'),vid=document.getElementById('kitMensagensAnimadasVideo'),atual=0,timer=null,carregado=false;
+function mostrar(i){atual=i;trilho.style.transform='translateX(-'+(i*100)+'%)';for(var k=0;k<dots.length;k++)dots[k].className=k===i?'ativo':'';var img=trilho.children[i].querySelector('img');if(img){img.style.animation='none';void img.offsetWidth;img.style.animation='';}if(i===0&&vid.src){vid.currentTime=0;vid.play().catch(function(){});}}
+function avancar(){mostrar((atual+1)%3);}
+function carregarImg(id,url){fetch(url).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);document.getElementById(id).src=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));}).catch(function(){});}
+btn.addEventListener('click',function(){setTimeout(function(){if(box.hidden){clearInterval(timer);timer=null;return;}if(!carregado){carregado=true;carregarImg('wcRolagemNatureza','/assets-wallue/mensagem-ana-natureza-mar.jpg.b64');carregarImg('wcRolagemMassagem','/assets-wallue/mensagem-ana-massagem-rosto.jpg.b64');}mostrar(0);clearInterval(timer);timer=setInterval(avancar,5000);},50);});
 })();</script>
 <details class="wc-acc" id="ficha-cuidado"><summary>Ficha de cuidado da cliente — teste grátis por 3 meses</summary><div class="wc-acc-body">
 <div style="max-width:460px;margin:0 auto;text-align:left;background:#fff9f1;border:2px solid #c99a45;border-radius:18px;padding:18px">
