@@ -452,33 +452,65 @@ var fotoInput=document.getElementById('kitAnimFoto'),fotoRemover=document.getEle
 function analisarFoto(img){
  var inteiro={sx:0,sy:0,sw:img.naturalWidth,sh:img.naturalHeight,limpouFaixas:false};
  try{
-  var escala=Math.min(240/img.naturalWidth,480/img.naturalHeight,1);
+  var escala=Math.min(300/img.naturalWidth,600/img.naturalHeight,1);
   var w=Math.max(1,Math.round(img.naturalWidth*escala)),h=Math.max(1,Math.round(img.naturalHeight*escala));
   var c=document.createElement('canvas');c.width=w;c.height=h;
   var cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,w,h);
   var dados=cx.getImageData(0,0,w,h).data;
-  function faixaLinha(y){
+  function lum(x,y){var i=(y*w+x)*4;return 0.2126*dados[i]+0.7152*dados[i+1]+0.0722*dados[i+2];}
+  // Linha de faixa de captura: quase toda preta (ícones/texto claros esparsos,
+  // como "Efeitos", não desfazem a faixa) ou quase toda clara.
+  var faixa=[];
+  for(var y=0;y<h;y++){
    var escuros=0,claros=0,soma=0;
-   for(var x=0;x<w;x++){var i=(y*w+x)*4,lum=0.2126*dados[i]+0.7152*dados[i+1]+0.0722*dados[i+2];soma+=lum;if(lum<20)escuros++;if(lum>242)claros++;}
-   return (escuros/w>=0.68&&soma/w<72)||(claros/w>=0.78&&soma/w>218);
+   for(var x=0;x<w;x++){var l=lum(x,y);soma+=l;if(l<38)escuros++;if(l>235)claros++;}
+   faixa.push((escuros/w>=0.52&&soma/w<=95)||(claros/w>=0.72&&soma/w>=205));
   }
+  // Suaviza: uma linha de ícones dentro da faixa preta continua sendo faixa.
+  var janela=Math.max(3,Math.round(h*0.012));if(janela%2===0)janela++;
+  var meia=(janela-1)/2,suave=[];
+  for(var y2=0;y2<h;y2++){
+   var ini=Math.max(0,y2-meia),fim=Math.min(h-1,y2+meia),conta=0;
+   for(var yy=ini;yy<=fim;yy++)if(faixa[yy])conta++;
+   suave.push(conta/(fim-ini+1)>=0.55);
+  }
+  function proporcaoFaixa(a,b){if(b<a)return 0;var n=0;for(var i=a;i<=b;i++)if(suave[i])n++;return n/(b-a+1);}
+  // Foto interna = trecho sustentado sem faixa, entre faixas no topo e/ou na base.
+  var trecho=Math.max(8,Math.round(h*0.035)),topo=-1,base=-1;
+  for(var t=0;t+trecho<=h;t++){
+   if(proporcaoFaixa(t,t+trecho-1)<=0.15){topo=t;break;}
+  }
+  for(var b=h-trecho;b>=0;b--){
+   if(proporcaoFaixa(b,b+trecho-1)<=0.15){base=b+trecho-1;break;}
+  }
+  if(topo<0||base<topo)return inteiro;
+  // Avança/recua até a borda real da foto (o trecho sustentado pode começar
+  // algumas linhas depois da transição faixa -> foto).
+  while(topo>0&&!suave[topo-1])topo--;
+  while(base<h-1&&!suave[base+1])base++;
+  var removeuTopo=topo,removeuBase=h-1-base,alturaUtil=base-topo+1;
+  var faixaTopo=removeuTopo>=h*0.06&&proporcaoFaixa(0,topo-1)>=0.62;
+  var faixaBase=removeuBase>=h*0.06&&proporcaoFaixa(base+1,h-1)>=0.62;
+  var parecePrint=((faixaTopo&&faixaBase)||removeuTopo/h>=0.20||removeuBase/h>=0.20)&&(removeuTopo+removeuBase)/h>=0.10&&alturaUtil/h>=0.24;
+  if(!parecePrint)return inteiro;
+  if(!faixaTopo){topo=0;removeuTopo=0;}
+  if(!faixaBase){base=h-1;removeuBase=0;}
+  alturaUtil=base-topo+1;
+  // Colunas só dentro da foto interna. Antes as faixas pretas de cima/baixo
+  // faziam toda coluna parecer faixa e o recorte era cancelado inteiro.
   function faixaColuna(x){
    var escuros=0,claros=0,soma=0;
-   for(var y=0;y<h;y++){var i=(y*w+x)*4,lum=0.2126*dados[i]+0.7152*dados[i+1]+0.0722*dados[i+2];soma+=lum;if(lum<20)escuros++;if(lum>242)claros++;}
-   return (escuros/h>=0.68&&soma/h<72)||(claros/h>=0.78&&soma/h>218);
+   for(var y3=topo;y3<=base;y3++){var l=lum(x,y3);soma+=l;if(l<38)escuros++;if(l>235)claros++;}
+   return (escuros/alturaUtil>=0.80&&soma/alturaUtil<=72)||(claros/alturaUtil>=0.86&&soma/alturaUtil>=220);
   }
-  var topo=0,base=h-1,esquerda=0,direita=w-1;
-  while(topo<h&&faixaLinha(topo))topo++;
-  while(base>=0&&faixaLinha(base))base--;
-  while(esquerda<w&&faixaColuna(esquerda))esquerda++;
-  while(direita>=0&&faixaColuna(direita))direita--;
-  var alturaUtil=base-topo+1,larguraUtil=direita-esquerda+1;
-  var removeuVertical=(topo+(h-1-base))/h,removeuHorizontal=(esquerda+(w-1-direita))/w;
-  var parecePrint=(removeuVertical>=0.08&&alturaUtil/h>=0.30)||(removeuHorizontal>=0.08&&larguraUtil/w>=0.45);
-  if(!parecePrint||alturaUtil<=0||larguraUtil<=0)return inteiro;
+  var esquerda=0,direita=w-1,limiteColuna=Math.round(w*0.14);
+  while(esquerda<limiteColuna&&faixaColuna(esquerda))esquerda++;
+  while(direita>=w-limiteColuna&&faixaColuna(direita))direita--;
+  if(direita-esquerda+1<w*0.55){esquerda=0;direita=w-1;}
+  var larguraUtil=direita-esquerda+1;
   var sx=Math.round(esquerda/w*img.naturalWidth),sy=Math.round(topo/h*img.naturalHeight);
   var sw=Math.round(larguraUtil/w*img.naturalWidth),sh=Math.round(alturaUtil/h*img.naturalHeight);
-  var respiroX=Math.round(sw*0.004),respiroY=Math.round(sh*0.004);
+  var respiroX=Math.round(sw*0.003),respiroY=Math.round(sh*0.003);
   return {sx:sx+respiroX,sy:sy+respiroY,sw:Math.max(1,sw-respiroX*2),sh:Math.max(1,sh-respiroY*2),limpouFaixas:true};
  }catch(e){return inteiro;}
 }
