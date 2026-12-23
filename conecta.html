@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#32104f">
 <title>Wallue Conecta — Conexões que transformam</title>
+<script>
+/* WALLUE_APP_PUBLICO: false = aplicativo escondido do publico (decisao da Jil em 23/12/2026).
+   Para testar no preview, abrir o link com ?app=teste no final.
+   Quando o aplicativo estiver 100% pronto e testado, trocar false por true. */
+window.WALLUE_APP_PUBLICO=false;
+(function(){try{var teste=new URLSearchParams(location.search).get('app')==='teste';if(window.WALLUE_APP_PUBLICO||teste){document.documentElement.classList.add('wallue-app-visivel');}}catch(e){}})();
+</script>
+<style>[data-wallue-app]{display:none!important}html.wallue-app-visivel [data-wallue-app]{display:revert!important}</style>
 <style>
 :root{--purple:#32104f;--gold:#e4c078;--cream:#fffaf5;--ink:#30243a;--muted:#746b79}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Arial,sans-serif}
@@ -271,7 +279,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <h1 id="cleanHeroTitle">Conectamos talentos a novas oportunidades.</h1>
 <div class="clean-hero-actions">
 <button class="account-create" id="openSignupButton" type="button">Criar conta</button>
-<button class="account-login" id="openLoginButton" type="button">Já é associado? Entrar</button><a class="account-courses" href="#cursos-wallue">Cursos profissionalizantes</a><a class="account-courses" href="#kit-agenda-cheia" id="openKitButton" aria-expanded="true" aria-controls="kit-agenda-cheia">Recepcionista Automática da Wallue Conecta</a><a class="account-courses" href="#kits-previa">Kits Salva-Profissional Automático da Wallue Conecta</a><a class="account-courses" href="#aplicativo-wallue">Nosso aplicativo</a><a class="account-courses" href="#fique-de-olho" style="font-size:20px;padding:18px 26px;background:linear-gradient(135deg,#C99A45,#F6E2A6);color:#2D0E35;border:2px solid #FFF9F1">Fique de Olho</a><a class="account-courses" href="#cursos-empresas">Cursos para sua equipe</a>
+<button class="account-login" id="openLoginButton" type="button">Já é associado? Entrar</button><a class="account-courses" href="#cursos-wallue">Cursos profissionalizantes</a><a class="account-courses" href="#kit-agenda-cheia" id="openKitButton" aria-expanded="true" aria-controls="kit-agenda-cheia">Recepcionista Automática da Wallue Conecta</a><a class="account-courses" href="#kits-previa">Kits Salva-Profissional Automático da Wallue Conecta</a><a class="account-courses" href="#aplicativo-wallue" data-wallue-app>Nosso aplicativo</a><a class="account-courses" href="#fique-de-olho" style="font-size:20px;padding:18px 26px;background:linear-gradient(135deg,#C99A45,#F6E2A6);color:#2D0E35;border:2px solid #FFF9F1">Fique de Olho</a><a class="account-courses" href="#cursos-empresas">Cursos para sua equipe</a>
 </div><div class="hero-topics" aria-label="Resumo rápido"><span>Profissionais e clientes</span><span>Recepcionista Automática</span><span>Kits Salva-Profissional Automático</span><span>Cursos</span><span>Contato protegido</span></div>
 </div>
 <figure class="clean-hero-visual"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana, atendente virtual da Wallue Conecta, sorrindo em blazer roxo com detalhes dourados" width="640" height="795" loading="eager" fetchpriority="high" decoding="async"></figure>
@@ -311,9 +319,19 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .app-panel h4{margin:0 0 8px;color:#4a1b50;font-size:19px}
 .app-panel ul{margin:8px 0;padding-left:20px}
 .app-panel a{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:999px;background:#4a1b50;color:#f6e2a6;font-weight:900;text-decoration:none}
+.app-home-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.app-home-card{background:#fff9f1;color:#2d0e35;border:2px solid #c99a45;border-radius:16px;padding:14px 10px;text-align:center}
+.app-home-card strong{display:block;color:#4a1b50;font-size:22px;line-height:1.15}
+.app-home-card span{font-size:14px;line-height:1.35}
+.app-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app-tabs button{min-height:76px;border-radius:18px;text-align:left;padding:13px 15px;line-height:1.3}
+.app-tabs button small{display:block;font-weight:600;font-size:13px;margin-top:3px}
+.app-back{border:2px solid #4a1b50;background:#fff9f1;color:#4a1b50;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer;margin-bottom:12px}
+.app-panel[hidden],.app-home[hidden]{display:none}
+@media(max-width:560px){.app-home-summary{grid-template-columns:1fr}.app-tabs{grid-template-columns:1fr}.app-demo{padding:16px 13px}.app-tabs button{min-height:68px;font-size:17px}.app-panel{font-size:16px}}
 .app-login{margin:14px auto 0;max-width:760px;text-align:center;background:#ffffff1a;border:1px solid #c99a4577;border-radius:14px;padding:12px;color:#f7ebdd}
 </style>
-<details class="wc-acc" id="aplicativo-wallue"><summary>Nosso aplicativo — por que ele existe</summary><div class="wc-acc-body">
+<details class="wc-acc" id="aplicativo-wallue" data-wallue-app><summary>Nosso aplicativo — por que ele existe</summary><div class="wc-acc-body">
 <p>A <strong>plataforma</strong> é a vitrine: é onde a cliente encontra você. O <strong>aplicativo</strong> é a sua bolsa de trabalho: você abre no celular, com o <strong>mesmo login</strong>, e encontra tudo seu num lugar só.</p>
 <ul>
 <li><strong>Agenda e clientes</strong> — hoje, amanhã, confirmações pendentes e Ficha de Cuidado ligada à agenda.</li>
@@ -324,28 +342,36 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p><strong>Como a plataforma e o aplicativo se falam:</strong> cliente nova que chega pela plataforma entra na sua agenda; curso ou kit contratado abre na sua área; plano e créditos são os mesmos nos dois. Suas informações ficam ocultas na plataforma ou no app — o contato continua protegido, desbloqueado só com 1 crédito.</p>
 <p><strong>Suas fotos, guardadas do jeito certo:</strong> a foto de perfil e as 3 fotos dos seus serviços ficam num armazenamento próprio para fotos, separado do cadastro. Assim a plataforma continua leve mesmo com muitas associadas, e suas fotos aprovadas aparecem no perfil sem pesar no restante. Foto de cliente nos Kits é diferente: fica guardada de forma privada, só para gerar as 3 opções da prévia, e é apagada depois do prazo informado — não vai para a vitrine.</p>
 <div class="app-demo" id="appDemo">
-<h3>Veja como fica no seu celular</h3>
-<p>Demonstração para você conhecer: toque em cada botão e veja o que aparece no seu aplicativo. Os nomes e horários abaixo são só de exemplo.</p>
-<div class="app-tabs" role="tablist" aria-label="Demonstração do aplicativo Wallue Conecta">
-<button type="button" role="tab" aria-selected="true" data-app-tab="agenda">Agenda</button>
-<button type="button" role="tab" aria-selected="false" data-app-tab="clientes">Clientes</button>
-<button type="button" role="tab" aria-selected="false" data-app-tab="ficha">Ficha de Cuidado</button>
-<button type="button" role="tab" aria-selected="false" data-app-tab="recepcionista">Recepcionista</button>
-<button type="button" role="tab" aria-selected="false" data-app-tab="cursos">Cursos</button>
-<button type="button" role="tab" aria-selected="false" data-app-tab="kits">Kits</button>
-<button type="button" role="tab" aria-selected="false" data-app-tab="creditos">Créditos</button>
+<h3>Tela inicial do seu aplicativo</h3>
+<p>Olá! Este é o seu aplicativo na plataforma da Wallue Conecta. Toque em um botão para abrir cada área. Os nomes e horários abaixo são só de exemplo, para você conhecer a tela.</p>
+<div class="app-home" data-app-home>
+<div class="app-home-summary" aria-label="Resumo do seu dia, com exemplos">
+<div class="app-home-card"><strong>Hoje</strong><span>2 atendimentos de exemplo na sua agenda</span></div>
+<div class="app-home-card"><strong>1 confirmação</strong><span>Uma cliente de exemplo ainda precisa confirmar</span></div>
+<div class="app-home-card"><strong>16h livre</strong><span>Horário vago de exemplo para você divulgar</span></div>
 </div>
-<div class="app-panel" data-app-panel="agenda"><h4>📅 Sua agenda do dia</h4><ul><li><strong>09h — Maria (exemplo):</strong> hidratação e escova · confirmado</li><li><strong>14h — Ana Paula (exemplo):</strong> manicure · aguardando confirmação</li><li><strong>Horário vago às 16h</strong> — a Recepcionista deixa o card pronto para divulgar.</li></ul><p>Cliente nova que chega pela plataforma entra aqui, sem você anotar em caderno.</p><a href="#area-profissional">Ver a agenda eletrônica</a></div>
-<div class="app-panel" data-app-panel="clientes" hidden><h4>💜 Suas clientes, organizadas</h4><ul><li>Nome, serviço preferido e último atendimento.</li><li>Quem sumiu aparece para você chamar de volta com carinho, sem pressionar.</li><li>Seu contato continua protegido: só aparece para quem desbloquear com 1 crédito.</li></ul><a href="#area-profissional">Ver a área da profissional</a></div>
-<div class="app-panel" data-app-panel="ficha" hidden><h4>📋 Ficha de Cuidado ligada à agenda</h4><p>Você envia o link, a cliente preenche, escolhe procedimento, dia e horário, e a ficha volta para a sua agenda — com aviso para você não perder ninguém. Só você vê a ficha da sua cliente.</p><a href="#ficha-cuidado">Testar a Ficha de Cuidado</a></div>
-<div class="app-panel" data-app-panel="recepcionista" hidden><h4>✨ Recepcionista Automática</h4><p>“Abri, já estava pronto, cliquei e enviei.” Divulgação pronta em poucos cliques, com legenda e mensagem preparadas.</p><ul><li><strong>Essencial (associados):</strong> R$ 13,99/mês nos 3 primeiros meses, depois R$ 19,99/mês.</li><li><strong>Premium (associados):</strong> R$ 22,99/mês nos 3 primeiros meses, depois R$ 28,99/mês.</li><li>Não associado também pode contratar — o valor aparece antes de contratar.</li></ul><a href="#kit-agenda-cheia">Conhecer a Recepcionista</a></div>
-<div class="app-panel" data-app-panel="cursos" hidden><h4>🎓 Seus cursos guardados</h4><p>Curso contratado abre na sua área, com videoaulas e apostila. O certificado sai só depois de concluir as 5 aulas. Não associado também pode comprar curso.</p><a href="#cursos-wallue">Ver os cursos</a></div>
-<div class="app-panel" data-app-panel="kits" hidden><h4>🪞 Kits Salva-Profissional Automático</h4><p>Mostre 3 opções para a cliente antes de decidir. Kits de <strong>salão de beleza, manicure e barbearia</strong> — pacotes de 10, 30 ou 100 acessos. Quem tem a Recepcionista leva o pacote de 100 acessos por <strong>R$ 44,99</strong>. Não associado também pode contratar.</p><a href="#kits-previa">Ver os Kits</a></div>
-<div class="app-panel" data-app-panel="creditos" hidden><h4>⭐ Créditos e benefícios</h4><ul><li>Saldo de créditos sempre visível, igual na plataforma e no aplicativo.</li><li>1 crédito desbloqueia 1 contato — sem debitar duas vezes.</li><li>Pagamento avulso, sem débito automático: renovação manual, quando você quiser.</li></ul><a href="#valores-wallue">Ver valores organizados</a></div>
+<p>Escolha onde você quer entrar agora:</p>
+</div>
+<div class="app-tabs" aria-label="Áreas do aplicativo Wallue Conecta">
+<button type="button" aria-selected="false" data-app-tab="agenda">Agenda<small>Veja seus atendimentos de hoje e de amanhã</small></button>
+<button type="button" aria-selected="false" data-app-tab="clientes">Clientes<small>Encontre suas clientes e quem precisa voltar</small></button>
+<button type="button" aria-selected="false" data-app-tab="ficha">Ficha de Cuidado<small>Envie o link e receba a ficha na sua agenda</small></button>
+<button type="button" aria-selected="false" data-app-tab="recepcionista">Recepcionista<small>Divulgação pronta para você escolher e enviar</small></button>
+<button type="button" aria-selected="false" data-app-tab="cursos">Cursos<small>Abra os cursos que você contratou</small></button>
+<button type="button" aria-selected="false" data-app-tab="kits">Kits<small>Mostre 3 opções para a cliente comparar</small></button>
+<button type="button" aria-selected="false" data-app-tab="creditos">Créditos<small>Veja seu saldo e seus benefícios</small></button>
+</div>
+<div class="app-panel" data-app-panel="agenda" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>📅 Sua agenda do dia</h4><ul><li><strong>09h — Maria (exemplo):</strong> hidratação e escova · confirmado</li><li><strong>14h — Ana Paula (exemplo):</strong> manicure · aguardando confirmação</li><li><strong>Horário vago às 16h</strong> — a Recepcionista deixa o card pronto para divulgar.</li></ul><p>Cliente nova que chega pela plataforma entra aqui, sem você anotar em caderno.</p><a href="#area-profissional">Ver a agenda eletrônica</a></div>
+<div class="app-panel" data-app-panel="clientes" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>💜 Suas clientes, organizadas</h4><ul><li>Nome, serviço preferido e último atendimento.</li><li>Quem sumiu aparece para você chamar de volta com carinho, sem pressionar.</li><li>Seu contato continua protegido: só aparece para quem desbloquear com 1 crédito.</li></ul><a href="#area-profissional">Ver a área da profissional</a></div>
+<div class="app-panel" data-app-panel="ficha" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>📋 Ficha de Cuidado ligada à agenda</h4><p>Você envia o link, a cliente preenche, escolhe procedimento, dia e horário, e a ficha volta para a sua agenda — com aviso para você não perder ninguém. Só você vê a ficha da sua cliente.</p><a href="#ficha-cuidado">Testar a Ficha de Cuidado</a></div>
+<div class="app-panel" data-app-panel="recepcionista" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>✨ Recepcionista Automática</h4><p>“Abri, já estava pronto, cliquei e enviei.” Divulgação pronta em poucos cliques, com legenda e mensagem preparadas.</p><ul><li>Você escolhe a ideia, confere a mensagem e envia pelo seu celular.</li><li>Horário vago, cliente que sumiu e confirmação de amanhã ficam organizados para você.</li><li>Os planos e valores ficam em “Valores organizados”, para você comparar com calma antes de contratar.</li></ul><a href="#kit-agenda-cheia">Conhecer a Recepcionista</a></div>
+<div class="app-panel" data-app-panel="cursos" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>🎓 Seus cursos guardados</h4><p>Curso contratado abre na sua área, com videoaulas e apostila. O certificado sai só depois de concluir as 5 aulas. Não associado também pode comprar curso.</p><a href="#cursos-wallue">Ver os cursos</a></div>
+<div class="app-panel" data-app-panel="kits" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>🪞 Kits Salva-Profissional Automático</h4><p>Mostre uma prévia ilustrativa com <strong>3 opções</strong> para a cliente comparar e escolher antes de decidir. Kits de <strong>salão de beleza, manicure e barbearia</strong>. A prévia ajuda a escolher, mas não garante que o resultado final ficará igual. Os pacotes e valores ficam em “Valores organizados”.</p><a href="#kits-previa">Ver os Kits</a></div>
+<div class="app-panel" data-app-panel="creditos" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>⭐ Créditos e benefícios</h4><ul><li>Saldo de créditos sempre visível, igual na plataforma e no aplicativo.</li><li>1 crédito desbloqueia 1 contato — sem debitar duas vezes.</li><li>Pagamento avulso, sem débito automático: renovação manual, quando você quiser.</li></ul><a href="#valores-wallue">Ver valores organizados</a></div>
 <p class="app-login"><strong>Um login só:</strong> o mesmo cadastro e a mesma senha da plataforma abrem o seu aplicativo. Nada de decorar outra senha.</p>
 </div>
 <script>
-(function(){var root=document.getElementById('appDemo');if(!root)return;var tabs=root.querySelectorAll('[data-app-tab]');var panels=root.querySelectorAll('[data-app-panel]');tabs.forEach(function(tab){tab.addEventListener('click',function(){tabs.forEach(function(t){t.setAttribute('aria-selected',t===tab?'true':'false');});panels.forEach(function(p){p.hidden=p.getAttribute('data-app-panel')!==tab.getAttribute('data-app-tab');});});});})();
+(function(){var root=document.getElementById('appDemo');if(!root)return;var tabs=root.querySelectorAll('[data-app-tab]');var panels=root.querySelectorAll('[data-app-panel]');var home=root.querySelector('[data-app-home]');function mostrarInicio(){tabs.forEach(function(t){t.setAttribute('aria-selected','false');});panels.forEach(function(p){p.hidden=true;});if(home)home.hidden=false;}tabs.forEach(function(tab){tab.addEventListener('click',function(){tabs.forEach(function(t){t.setAttribute('aria-selected',t===tab?'true':'false');});panels.forEach(function(p){p.hidden=p.getAttribute('data-app-panel')!==tab.getAttribute('data-app-tab');});if(home)home.hidden=true;root.scrollIntoView({behavior:'smooth',block:'start'});});});root.querySelectorAll('[data-app-back]').forEach(function(btn){btn.addEventListener('click',function(){mostrarInicio();root.scrollIntoView({behavior:'smooth',block:'start'});});});try{if(new URLSearchParams(location.search).get('app')==='teste'){var sec=document.getElementById('aplicativo-wallue');if(sec)sec.open=true;}}catch(e){}})();
 </script>
 <p>Associados e não associados podem contratar os benefícios. Veja os valores de cada opção em “Valores organizados” e o motivo de se associar no botão “PORQUE SE ASSOCIAR?”.</p>
 </div></details>
@@ -1407,7 +1433,7 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
  </div>
  <div id="faq-recepcionista" class="feature-panel info-panel" style="text-align:left" hidden><h3>FAQ — Recepcionista Automática</h3>
   <details name="wallue-faq"><summary>Como começo a testar?</summary><p>Associado e não associado têm acesso ao teste. Você tem 24 horas grátis uma única vez. Depois, pode usar o Teste Requinte, de 3 dias por R$ 2,99, ou escolher o plano que combina com você.</p></details>
-  <details name="wallue-faq"><summary>Preciso de outro cadastro para usar o aplicativo?</summary><p>Não. É um aplicativo só, com o mesmo login da plataforma: agenda, clientes, Ficha de Cuidado, Recepcionista Automática, cursos, Kits e créditos ficam na sua área. Associados e não associados podem contratar os benefícios; o associado paga menos. Pagamento avulso, sem débito automático e com renovação manual.</p></details>
+  <details name="wallue-faq" data-wallue-app><summary>Preciso de outro cadastro para usar o aplicativo?</summary><p>Não. É um aplicativo só, com o mesmo login da plataforma: agenda, clientes, Ficha de Cuidado, Recepcionista Automática, cursos, Kits e créditos ficam na sua área. Associados e não associados podem contratar os benefícios; o associado paga menos. Pagamento avulso, sem débito automático e com renovação manual.</p></details>
   <details name="wallue-faq"><summary>Quanto custa a Recepcionista?</summary><p>Essencial para associados: R$ 13,99/mês nos 3 primeiros meses e R$ 19,99/mês depois. Premium para associados: R$ 22,99/mês nos 3 primeiros meses e R$ 28,99/mês depois. Não associado também pode contratar Essencial e Premium. Com a Recepcionista, o pacote de 100 acessos dos Kits Salva-Profissional sai por R$ 44,99 (desconto de R$ 5,00, só no pacote de 100). Pagamento avulso, sem débito automático e com renovação manual.</p></details>
   <details name="wallue-faq"><summary>Quais são as cotas?</summary><p>Essencial: 30 divulgações por mês nos 3 primeiros meses e 60 por mês depois. Premium: 60 ações + 30 mimos por mês, para associados e não associados.</p></details>
   <details name="wallue-faq"><summary>A Recepcionista envia sozinha?</summary><p>Ela deixa card, legenda e mensagem prontos. Você escolhe, confere e envia. Nunca pedimos senha do Instagram ou do WhatsApp.</p></details>
