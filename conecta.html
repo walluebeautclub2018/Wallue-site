@@ -370,7 +370,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </div></div>
 <div class="wc-rolagem-dots" id="wcRolagemDots"><span class="ativo"></span><span></span><span></span></div>
 <p class="kit-merchan" style="margin-top:6px">Três referências em rolagem, 5 segundos cada: Ana com a amiga, Ana na natureza e o mar, e Ana na massagem facial. Você pode editar do seu jeito.</p>
-<p class="kit-merchan"><strong>Como funciona:</strong> 1) escolha o tema entre as 3 referências acima; 2) coloque a sua foto — ela fica só no seu aparelho; 3) escreva o nome da cliente e a mensagem; 4) confira a prévia do card; 5) toque em “Baixar meu card animado”. A animação sai pronta, com o tema escolhido, a sua foto e o seu texto, para você enviar.</p>
+<p class="kit-merchan"><strong>Como funciona:</strong> 1) escolha o tema entre as 3 referências acima; 2) coloque a sua foto — ela aparece grande e inteira, sem faixas de captura de tela, e fica só no seu aparelho; 3) escreva o nome da cliente e a mensagem; 4) confira a prévia do card; 5) toque em “Baixar meu card animado”. A animação sai pronta, com o tema escolhido, a sua foto e o seu texto, para você enviar.</p>
 <div style="text-align:left;background:#fff9f1;border:2px solid #c99a45;border-radius:18px;padding:16px;margin-top:14px">
 <p style="margin:0 0 10px;font-weight:700;color:#2d0e35">Monte o seu card animado</p>
 <p style="margin:0 0 8px;font-weight:700;color:#2d0e35" id="kitAnimTemaTitulo">1. Escolha o tema</p>
@@ -390,12 +390,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <label for="kitAnimMensagem" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Mensagem</label>
 <textarea id="kitAnimMensagem" rows="3" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;resize:vertical">Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?</textarea>
 <p style="margin:14px 0 6px;font-weight:700;color:#2d0e35">4. Confira a prévia do seu card</p>
-<div id="kitAnimPrevia" style="position:relative;overflow:hidden;border-radius:18px;border:2px solid #c99a45;background:#2d0e35;aspect-ratio:9/13;max-width:360px;margin:0 auto">
+<div id="kitAnimPrevia" style="position:relative;overflow:hidden;border-radius:18px;border:2px solid #c99a45;background:#2d0e35;aspect-ratio:9/16;max-width:360px;margin:0 auto">
 <video id="kitAnimPreviaVideo" playsinline muted loop preload="none" aria-label="Prévia do tema escolhido: Ana com a amiga no salão" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
 <img id="kitAnimPreviaTema" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<img id="kitAnimPreviaFoto" alt="Sua foto no card" hidden style="position:absolute;top:12px;right:12px;width:34%;aspect-ratio:4/5;object-fit:contain;background:#fff9f1;border:3px solid #c99a45;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35)">
-<div id="kitAnimBalao" aria-live="polite" style="position:absolute;left:14px;right:14px;bottom:44px;background:#fff9f1;color:#2d0e35;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:16px;line-height:1.4;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:pre-wrap;word-break:break-word">Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?</div>
-<div style="position:absolute;left:0;right:0;bottom:10px;color:#f6e2a6;font-size:13px;font-weight:700;text-align:center;text-shadow:0 1px 4px #000">Wallue Conecta • Conexões que transformam</div>
+<div id="kitAnimPreviaFotoMoldura" hidden role="img" aria-label="Sua foto grande e inteira no card" style="position:absolute;box-sizing:border-box;background:linear-gradient(145deg,#fff9f1,#f6e2a6);border:3px solid #c99a45;outline:1px solid rgba(74,27,80,.55);outline-offset:-7px;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.42);overflow:hidden">
+<canvas id="kitAnimPreviaFoto" aria-hidden="true" style="position:absolute;display:block;border-radius:15px;background:#fff9f1"></canvas>
+</div>
+<div id="kitAnimBalao" aria-live="polite" style="position:absolute;left:24px;right:24px;bottom:75px;background:#4a1b50;color:#fff9f1;border:2px solid #c99a45;border-radius:15px;padding:14px 18px;font-size:20px;font-weight:600;line-height:1.35;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:pre-wrap;word-break:break-word">Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?</div>
+<div style="position:absolute;left:0;right:0;bottom:16px;color:#f6e2a6;text-align:center;text-shadow:0 1px 4px #000;line-height:1.25"><strong style="display:block;font-size:17px">Wallue Conecta</strong><span style="display:block;font-size:13px;color:rgba(246,226,166,.9)">Conexões que transformam</span></div>
 </div>
 <p style="margin:10px 0 0;font-size:14px;color:#4a1b50;text-align:center">Demonstração editável para você ver como fica. Nada é enviado daqui.</p>
 <p style="margin:16px 0 8px;text-align:center"><button type="button" id="kitAnimBaixar" class="kit-feature-btn" style="width:100%">⬇ Baixar meu card animado</button></p>
@@ -407,13 +409,13 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <script>(function(){var btn=document.getElementById('kitMensagensAnimadasBtn'),box=document.getElementById('kitMensagensAnimadas'),vid=document.getElementById('kitMensagensAnimadasVideo'),loaded=false;btn.addEventListener('click',function(){var open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(!open){vid.pause();var pv=document.getElementById('kitAnimPreviaVideo');if(pv)pv.pause();return;}if(loaded){vid.play().catch(function(){});return;}btn.disabled=true;fetch('/assets-wallue/mensagem-animada-ana-salao.mp4.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));loaded=true;var pv=document.getElementById('kitAnimPreviaVideo');if(pv&&!pv.src){pv.src=vid.src;}vid.play().catch(function(){});if(pv&&!pv.hidden)pv.play().catch(function(){});}).catch(function(){box.insertAdjacentHTML('beforeend','<p class="kit-merchan">Não consegui carregar o exemplo agora. Toque de novo em instantes.</p>');}).finally(function(){btn.disabled=false;});});var nome=document.getElementById('kitAnimNome'),msg=document.getElementById('kitAnimMensagem'),balao=document.getElementById('kitAnimBalao');function atualizar(){var n=nome.value.trim();balao.textContent=msg.value.split('[nome]').join(n||'[nome]');}nome.addEventListener('input',atualizar);msg.addEventListener('input',atualizar);atualizar();
 var baixar=document.getElementById('kitAnimBaixar'),compartilhar=document.getElementById('kitAnimCompartilhar'),status=document.getElementById('kitAnimStatus'),arquivo=null;
 
-var temaAtual='salao',fotoImg=null,fotoUrl=null,temaImgs={},temaPromessas={};
+var temaAtual='salao',fotoImg=null,fotoRecorte=null,fotoUrl=null,temaImgs={},temaPromessas={};
 var temas={
  salao:{indice:0,rotulo:'Ana com a amiga no salão',mensagem:'Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?'},
  natureza:{indice:1,rotulo:'Ana na natureza e o mar',url:'/assets-wallue/mensagem-ana-natureza-mar.jpg.b64',slideImg:'wcRolagemNatureza',mensagem:'Oi, [nome]! Que tal renovar suas energias? Tenho um horário para você esta semana. 🌿'},
  massagem:{indice:2,rotulo:'Ana na massagem facial',url:'/assets-wallue/mensagem-ana-massagem-rosto.jpg.b64',slideImg:'wcRolagemMassagem',mensagem:'Oi, [nome]! Seu rosto merece esse cuidado. Que tal agendar sua massagem facial?'}
 };
-var previaVideo=document.getElementById('kitAnimPreviaVideo'),previaTema=document.getElementById('kitAnimPreviaTema'),previaFoto=document.getElementById('kitAnimPreviaFoto');
+var previa=document.getElementById('kitAnimPrevia'),previaVideo=document.getElementById('kitAnimPreviaVideo'),previaTema=document.getElementById('kitAnimPreviaTema'),previaFotoMoldura=document.getElementById('kitAnimPreviaFotoMoldura'),previaFoto=document.getElementById('kitAnimPreviaFoto');
 function carregarTemaImg(chave){
  if(temaImgs[chave])return Promise.resolve(temaImgs[chave]);
  if(temaPromessas[chave])return temaPromessas[chave];
@@ -447,7 +449,65 @@ botoesTema.forEach(function(botao){botao.addEventListener('click',function(){
  status.textContent='Tema escolhido: '+temas[chave].rotulo+'.';
 });});
 var fotoInput=document.getElementById('kitAnimFoto'),fotoRemover=document.getElementById('kitAnimFotoRemover');
-function limparFoto(){fotoImg=null;if(fotoUrl)URL.revokeObjectURL(fotoUrl);fotoUrl=null;previaFoto.hidden=true;previaFoto.removeAttribute('src');fotoRemover.hidden=true;fotoInput.value='';}
+function analisarFoto(img){
+ var inteiro={sx:0,sy:0,sw:img.naturalWidth,sh:img.naturalHeight,limpouFaixas:false};
+ try{
+  var escala=Math.min(240/img.naturalWidth,480/img.naturalHeight,1);
+  var w=Math.max(1,Math.round(img.naturalWidth*escala)),h=Math.max(1,Math.round(img.naturalHeight*escala));
+  var c=document.createElement('canvas');c.width=w;c.height=h;
+  var cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,w,h);
+  var dados=cx.getImageData(0,0,w,h).data;
+  function faixaLinha(y){
+   var escuros=0,claros=0,soma=0;
+   for(var x=0;x<w;x++){var i=(y*w+x)*4,lum=0.2126*dados[i]+0.7152*dados[i+1]+0.0722*dados[i+2];soma+=lum;if(lum<20)escuros++;if(lum>242)claros++;}
+   return (escuros/w>=0.68&&soma/w<72)||(claros/w>=0.78&&soma/w>218);
+  }
+  function faixaColuna(x){
+   var escuros=0,claros=0,soma=0;
+   for(var y=0;y<h;y++){var i=(y*w+x)*4,lum=0.2126*dados[i]+0.7152*dados[i+1]+0.0722*dados[i+2];soma+=lum;if(lum<20)escuros++;if(lum>242)claros++;}
+   return (escuros/h>=0.68&&soma/h<72)||(claros/h>=0.78&&soma/h>218);
+  }
+  var topo=0,base=h-1,esquerda=0,direita=w-1;
+  while(topo<h&&faixaLinha(topo))topo++;
+  while(base>=0&&faixaLinha(base))base--;
+  while(esquerda<w&&faixaColuna(esquerda))esquerda++;
+  while(direita>=0&&faixaColuna(direita))direita--;
+  var alturaUtil=base-topo+1,larguraUtil=direita-esquerda+1;
+  var removeuVertical=(topo+(h-1-base))/h,removeuHorizontal=(esquerda+(w-1-direita))/w;
+  var parecePrint=(removeuVertical>=0.08&&alturaUtil/h>=0.30)||(removeuHorizontal>=0.08&&larguraUtil/w>=0.45);
+  if(!parecePrint||alturaUtil<=0||larguraUtil<=0)return inteiro;
+  var sx=Math.round(esquerda/w*img.naturalWidth),sy=Math.round(topo/h*img.naturalHeight);
+  var sw=Math.round(larguraUtil/w*img.naturalWidth),sh=Math.round(alturaUtil/h*img.naturalHeight);
+  var respiroX=Math.round(sw*0.004),respiroY=Math.round(sh*0.004);
+  return {sx:sx+respiroX,sy:sy+respiroY,sw:Math.max(1,sw-respiroX*2),sh:Math.max(1,sh-respiroY*2),limpouFaixas:true};
+ }catch(e){return inteiro;}
+}
+function geometriaFoto(W,H){
+ var proporcao=fotoRecorte.sw/fotoRecorte.sh;
+ var margem=W*0.018;
+ var larguraMaxima=W*0.48-margem*2,alturaMaxima=H*0.52-margem*2;
+ var fotoW=Math.min(larguraMaxima,alturaMaxima*proporcao),fotoH=fotoW/proporcao;
+ var molduraW=fotoW+margem*2,molduraH=fotoH+margem*2;
+ return {x:W-W*0.05-molduraW,y:H*0.028,molduraW:molduraW,molduraH:molduraH,margem:margem,fotoW:fotoW,fotoH:fotoH};
+}
+function desenharPreviaFoto(){
+ if(!fotoImg||!fotoRecorte)return;
+ var W=previa.clientWidth,H=previa.clientHeight;
+ if(!W||!H)return;
+ var g=geometriaFoto(W,H),densidade=Math.min(window.devicePixelRatio||1,2);
+ previaFotoMoldura.hidden=false;
+ previaFotoMoldura.style.left=g.x+'px';previaFotoMoldura.style.top=g.y+'px';
+ previaFotoMoldura.style.width=g.molduraW+'px';previaFotoMoldura.style.height=g.molduraH+'px';
+ previaFoto.style.left=g.margem+'px';previaFoto.style.top=g.margem+'px';
+ previaFoto.style.width=g.fotoW+'px';previaFoto.style.height=g.fotoH+'px';
+ previaFoto.width=Math.max(1,Math.round(g.fotoW*densidade));
+ previaFoto.height=Math.max(1,Math.round(g.fotoH*densidade));
+ var ctx=previaFoto.getContext('2d');
+ ctx.clearRect(0,0,previaFoto.width,previaFoto.height);
+ ctx.drawImage(fotoImg,fotoRecorte.sx,fotoRecorte.sy,fotoRecorte.sw,fotoRecorte.sh,0,0,previaFoto.width,previaFoto.height);
+}
+window.addEventListener('resize',desenharPreviaFoto);
+function limparFoto(){fotoImg=null;fotoRecorte=null;if(fotoUrl)URL.revokeObjectURL(fotoUrl);fotoUrl=null;previaFotoMoldura.hidden=true;fotoRemover.hidden=true;fotoInput.value='';}
 fotoInput.addEventListener('change',function(){
  var arquivoFoto=fotoInput.files&&fotoInput.files[0];if(!arquivoFoto)return;
  if(arquivoFoto.type.indexOf('image/')!==0){status.textContent='Escolha um arquivo de foto (imagem).';fotoInput.value='';return;}
@@ -455,7 +515,10 @@ fotoInput.addEventListener('change',function(){
  if(fotoUrl)URL.revokeObjectURL(fotoUrl);
  fotoUrl=URL.createObjectURL(arquivoFoto);
  var img=new Image();
- img.onload=function(){fotoImg=img;previaFoto.src=fotoUrl;previaFoto.hidden=false;fotoRemover.hidden=false;status.textContent='Sua foto entrou na prévia. Ela fica só no seu aparelho.';};
+ img.onload=function(){
+  fotoImg=img;fotoRecorte=analisarFoto(img);fotoRemover.hidden=false;desenharPreviaFoto();
+  status.textContent=fotoRecorte.limpouFaixas?'Sua foto entrou grande e inteira, sem as faixas da captura de tela. Ela fica só no seu aparelho.':'Sua foto entrou grande e inteira na prévia. Ela fica só no seu aparelho.';
+ };
  img.onerror=function(){limparFoto();status.textContent='Não consegui abrir esta foto. Tente outra imagem.';};
  img.src=fotoUrl;
 });
@@ -469,16 +532,23 @@ function desenhar(ctx,W,H,t,texto){
  var zoom=1+0.06*Math.min(t/6,1),vw=temaAtual==='salao'?vid.videoWidth:fundo.naturalWidth,vh=temaAtual==='salao'?vid.videoHeight:fundo.naturalHeight,escala=Math.max(W/vw,(H*0.72)/vh)*zoom,dw=vw*escala,dh=vh*escala;
  ctx.drawImage(fundo,(W-dw)/2,0,dw,dh);
  var grad=ctx.createLinearGradient(0,H*0.55,0,H);grad.addColorStop(0,'rgba(45,14,53,0)');grad.addColorStop(0.35,'rgba(45,14,53,0.92)');grad.addColorStop(1,'#2d0e35');ctx.fillStyle=grad;ctx.fillRect(0,H*0.55,W,H*0.45);
- if(fotoImg){
-  var fw=216,fh=270,fx=W-fw-36,fy=36,fr=24;
+ if(fotoImg&&fotoRecorte){
+  var g=geometriaFoto(W,H),fx=g.x,fy=g.y,fw=g.molduraW,fh=g.molduraH,fr=48;
+  function caminhoMoldura(x,y,largura,altura,raio){
+   ctx.beginPath();ctx.moveTo(x+raio,y);ctx.arcTo(x+largura,y,x+largura,y+altura,raio);ctx.arcTo(x+largura,y+altura,x,y+altura,raio);ctx.arcTo(x,y+altura,x,y,raio);ctx.arcTo(x,y,x+largura,y,raio);ctx.closePath();
+  }
   ctx.save();
-  ctx.beginPath();ctx.moveTo(fx+fr,fy);ctx.arcTo(fx+fw,fy,fx+fw,fy+fh,fr);ctx.arcTo(fx+fw,fy+fh,fx,fy+fh,fr);ctx.arcTo(fx,fy+fh,fx,fy,fr);ctx.arcTo(fx,fy,fx+fw,fy,fr);ctx.closePath();
-  ctx.fillStyle='#fff9f1';ctx.fill();ctx.clip();
-  var fe=Math.min(fw/fotoImg.naturalWidth,fh/fotoImg.naturalHeight),fdw=fotoImg.naturalWidth*fe,fdh=fotoImg.naturalHeight*fe;
-  ctx.drawImage(fotoImg,fx+(fw-fdw)/2,fy+(fh-fdh)/2,fdw,fdh);
+  ctx.shadowColor='rgba(0,0,0,0.42)';ctx.shadowBlur=34;ctx.shadowOffsetY=14;
+  var fundoMoldura=ctx.createLinearGradient(fx,fy,fx+fw,fy+fh);
+  fundoMoldura.addColorStop(0,'#fff9f1');fundoMoldura.addColorStop(1,'#f6e2a6');
+  caminhoMoldura(fx,fy,fw,fh,fr);ctx.fillStyle=fundoMoldura;ctx.fill();
   ctx.restore();
-  ctx.strokeStyle='#c99a45';ctx.lineWidth=5;
-  ctx.beginPath();ctx.moveTo(fx+fr,fy);ctx.arcTo(fx+fw,fy,fx+fw,fy+fh,fr);ctx.arcTo(fx+fw,fy+fh,fx,fy+fh,fr);ctx.arcTo(fx,fy+fh,fx,fy,fr);ctx.arcTo(fx,fy,fx+fw,fy,fr);ctx.closePath();ctx.stroke();
+  ctx.save();
+  caminhoMoldura(fx+g.margem,fy+g.margem,g.fotoW,g.fotoH,30);ctx.clip();
+  ctx.drawImage(fotoImg,fotoRecorte.sx,fotoRecorte.sy,fotoRecorte.sw,fotoRecorte.sh,fx+g.margem,fy+g.margem,g.fotoW,g.fotoH);
+  ctx.restore();
+  caminhoMoldura(fx,fy,fw,fh,fr);ctx.strokeStyle='#c99a45';ctx.lineWidth=6;ctx.stroke();
+  caminhoMoldura(fx+7,fy+7,fw-14,fh-14,42);ctx.strokeStyle='rgba(74,27,80,0.55)';ctx.lineWidth=2;ctx.stroke();
  }
  var entrada=Math.min(Math.max((t-0.4)/0.8,0),1),ease=1-Math.pow(1-entrada,3);
  ctx.save();ctx.globalAlpha=ease;
