@@ -354,15 +354,19 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .app-demo .app-accordion>button,.app-demo .app-accordion>button small{color:#4a1b50!important}
 .app-demo .app-accordion>button[aria-expanded="true"],.app-demo .app-accordion>button[aria-expanded="true"] small{color:#2d0e35!important}
 .app-demo .app-login-status button{color:#2d0e35!important}
+.app-top{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 8px}
+.app-top .app-brand{margin:0}
+.app-ana{width:76px;height:76px;flex:0 0 76px;margin:0;border:3px solid #c99a45;border-radius:50%;overflow:hidden;background:#fff9f1;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.app-ana img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 18%}
+@media(max-width:560px){.app-ana{width:68px;height:68px;flex-basis:68px}.app-top{gap:10px}}
 </style>
 <details class="wc-acc" id="aplicativo-wallue" data-wallue-app><summary>Nosso aplicativo — por que ele existe</summary><div class="wc-acc-body">
 <p><strong>Por que existe a plataforma?</strong> A plataforma é a vitrine da Wallue Conecta. É nela que a cliente encontra a profissional, conhece o trabalho dela e pode pedir atendimento.</p>
 <p><strong>Por que existe o aplicativo?</strong> O aplicativo é a agenda de bolso automática da associada. Ele recebe o auxílio da plataforma para fazer a integração necessária e ajuda a associada a organizar o dia e fazer suas divulgações com o auxílio da plataforma.</p>
 <p>Em resumo: a plataforma mostra o talento para a cliente. O aplicativo ajuda a associada a cuidar da agenda, das clientes e da divulgação, tudo no celular e com o mesmo login.</p>
 <div class="app-demo" id="appDemo">
-<div class="app-brand" aria-label="Wallue Conecta"><span class="app-brand-mark">WC</span><span>WALLUE CONECTA</span></div>
-<h3>Tela inicial do seu aplicativo</h3>
-<p class="app-intro">Olá! Este é o seu aplicativo na plataforma da Wallue Conecta. Toque em um botão e a informação abre logo abaixo dele. Os nomes e horários abaixo são só de exemplo, para você conhecer a tela.</p>
+<div class="app-top"><div class="app-brand" aria-label="Wallue Conecta"><span class="app-brand-mark">WC</span><span>WALLUE CONECTA</span></div><figure class="app-ana"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana, atendente virtual da Wallue Conecta" width="640" height="795" loading="lazy" decoding="async"></figure></div>
+<h3>Seu aplicativo</h3>
 <div class="app-login-status" data-app-login-status aria-live="polite"><strong>Mesmo login em teste:</strong> <span data-app-login-text>estou conferindo se você já entrou na plataforma.</span><br><button type="button" data-app-login-button>Entrar com o mesmo login</button></div>
 <div class="app-home" data-app-home>
 <div class="app-home-summary" aria-label="Resumo do seu dia, com exemplos">
