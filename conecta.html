@@ -298,6 +298,20 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 <p>Profissional, salão e empresa: <strong>R$ 16,99 por 30 dias</strong>. Cliente e quem busca oportunidades: <strong>R$ 4,99 por 30 dias</strong>.</p>
 </div></details>
 <details class="wc-acc"><summary>Áreas da Wallue Conecta</summary><div class="wc-acc-body"><ul><li><strong>Beleza</strong> — salão, manicure, sobrancelhas, barbearia, estética, bronzeamento e podologia.</li><li><strong>Serviços gerais</strong> — profissionais e empresas para o dia a dia e pós-obra.</li><li><strong>Diarista e limpeza</strong> — cuidado com a casa, com confiança.</li><li><strong>Cuidador de idosos</strong> — acompanhamento com respeito e atenção.</li><li><strong>Home Care</strong> — técnico de enfermagem dentro da formação e habilitação.</li><li><strong>Babá</strong> — cuidado com as crianças com carinho e responsabilidade.</li><li><strong>Kits Salva-Profissional Automático</strong> — veja 3 opções antes de decidir.</li><li><strong>Cursos profissionalizantes</strong> para começar e se valorizar.</li><li><strong>Recepcionista Automática</strong> para deixar divulgação e rotina prontas.</li></ul></div></details>
+<style id="wallue-app-demo-style">
+.app-demo{margin:16px 0;padding:18px;border:2px solid #c99a45;border-radius:20px;background:linear-gradient(150deg,#2d0e35,#4a1b50);color:#fff9f1}
+.app-demo h3{margin:0 0 6px;color:#f6e2a6;font-family:Georgia,serif;font-size:24px;text-align:center}
+.app-demo>p{text-align:center;color:#f7ebdd}
+.app-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.app-tabs button{border:2px solid #c99a45;border-radius:999px;background:#fff9f1;color:#4a1b50;padding:10px 14px;font-weight:900;cursor:pointer;font-size:15px}
+.app-tabs button[aria-selected="true"]{background:#c99a45;color:#2d0e35}
+.app-tabs button:focus-visible,.app-panel a:focus-visible{outline:3px solid #f6e2a6;outline-offset:2px}
+.app-panel{background:#fff9f1;color:#2d0e35;border-radius:16px;padding:16px;line-height:1.55}
+.app-panel h4{margin:0 0 8px;color:#4a1b50;font-size:19px}
+.app-panel ul{margin:8px 0;padding-left:20px}
+.app-panel a{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:999px;background:#4a1b50;color:#f6e2a6;font-weight:900;text-decoration:none}
+.app-login{margin:14px auto 0;max-width:760px;text-align:center;background:#ffffff1a;border:1px solid #c99a4577;border-radius:14px;padding:12px;color:#f7ebdd}
+</style>
 <details class="wc-acc" id="aplicativo-wallue"><summary>Nosso aplicativo — por que ele existe</summary><div class="wc-acc-body">
 <p>A <strong>plataforma</strong> é a vitrine: é onde a cliente encontra você. O <strong>aplicativo</strong> é a sua bolsa de trabalho: você abre no celular, com o <strong>mesmo login</strong>, e encontra tudo seu num lugar só.</p>
 <ul>
@@ -308,6 +322,30 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </ul>
 <p><strong>Como a plataforma e o aplicativo se falam:</strong> cliente nova que chega pela plataforma entra na sua agenda; curso ou kit contratado abre na sua área; plano e créditos são os mesmos nos dois. Suas informações ficam ocultas na plataforma ou no app — o contato continua protegido, desbloqueado só com 1 crédito.</p>
 <p><strong>Suas fotos, guardadas do jeito certo:</strong> a foto de perfil e as 3 fotos dos seus serviços ficam num armazenamento próprio para fotos, separado do cadastro. Assim a plataforma continua leve mesmo com muitas associadas, e suas fotos aprovadas aparecem no perfil sem pesar no restante. Foto de cliente nos Kits é diferente: fica guardada de forma privada, só para gerar as 3 opções da prévia, e é apagada depois do prazo informado — não vai para a vitrine.</p>
+<div class="app-demo" id="appDemo">
+<h3>Veja como fica no seu celular</h3>
+<p>Demonstração para você conhecer: toque em cada botão e veja o que aparece no seu aplicativo. Os nomes e horários abaixo são só de exemplo.</p>
+<div class="app-tabs" role="tablist" aria-label="Demonstração do aplicativo Wallue Conecta">
+<button type="button" role="tab" aria-selected="true" data-app-tab="agenda">Agenda</button>
+<button type="button" role="tab" aria-selected="false" data-app-tab="clientes">Clientes</button>
+<button type="button" role="tab" aria-selected="false" data-app-tab="ficha">Ficha de Cuidado</button>
+<button type="button" role="tab" aria-selected="false" data-app-tab="recepcionista">Recepcionista</button>
+<button type="button" role="tab" aria-selected="false" data-app-tab="cursos">Cursos</button>
+<button type="button" role="tab" aria-selected="false" data-app-tab="kits">Kits</button>
+<button type="button" role="tab" aria-selected="false" data-app-tab="creditos">Créditos</button>
+</div>
+<div class="app-panel" data-app-panel="agenda"><h4>📅 Sua agenda do dia</h4><ul><li><strong>09h — Maria (exemplo):</strong> hidratação e escova · confirmado</li><li><strong>14h — Ana Paula (exemplo):</strong> manicure · aguardando confirmação</li><li><strong>Horário vago às 16h</strong> — a Recepcionista deixa o card pronto para divulgar.</li></ul><p>Cliente nova que chega pela plataforma entra aqui, sem você anotar em caderno.</p><a href="#area-profissional">Ver a agenda eletrônica</a></div>
+<div class="app-panel" data-app-panel="clientes" hidden><h4>💜 Suas clientes, organizadas</h4><ul><li>Nome, serviço preferido e último atendimento.</li><li>Quem sumiu aparece para você chamar de volta com carinho, sem pressionar.</li><li>Seu contato continua protegido: só aparece para quem desbloquear com 1 crédito.</li></ul><a href="#area-profissional">Ver a área da profissional</a></div>
+<div class="app-panel" data-app-panel="ficha" hidden><h4>📋 Ficha de Cuidado ligada à agenda</h4><p>Você envia o link, a cliente preenche, escolhe procedimento, dia e horário, e a ficha volta para a sua agenda — com aviso para você não perder ninguém. Só você vê a ficha da sua cliente.</p><a href="#ficha-cuidado">Testar a Ficha de Cuidado</a></div>
+<div class="app-panel" data-app-panel="recepcionista" hidden><h4>✨ Recepcionista Automática</h4><p>“Abri, já estava pronto, cliquei e enviei.” Divulgação pronta em poucos cliques, com legenda e mensagem preparadas.</p><ul><li><strong>Essencial (associados):</strong> R$ 13,99/mês nos 3 primeiros meses, depois R$ 19,99/mês.</li><li><strong>Premium (associados):</strong> R$ 22,99/mês nos 3 primeiros meses, depois R$ 28,99/mês.</li><li>Não associado também pode contratar — o valor aparece antes de contratar.</li></ul><a href="#kit-agenda-cheia">Conhecer a Recepcionista</a></div>
+<div class="app-panel" data-app-panel="cursos" hidden><h4>🎓 Seus cursos guardados</h4><p>Curso contratado abre na sua área, com videoaulas e apostila. O certificado sai só depois de concluir as 5 aulas. Não associado também pode comprar curso.</p><a href="#cursos-wallue">Ver os cursos</a></div>
+<div class="app-panel" data-app-panel="kits" hidden><h4>🪞 Kits Salva-Profissional Automático</h4><p>Mostre 3 opções para a cliente antes de decidir. Kits de <strong>salão de beleza, manicure e barbearia</strong> — pacotes de 10, 30 ou 100 acessos. Quem tem a Recepcionista leva o pacote de 100 acessos por <strong>R$ 44,99</strong>. Não associado também pode contratar.</p><a href="#kits-previa">Ver os Kits</a></div>
+<div class="app-panel" data-app-panel="creditos" hidden><h4>⭐ Créditos e benefícios</h4><ul><li>Saldo de créditos sempre visível, igual na plataforma e no aplicativo.</li><li>1 crédito desbloqueia 1 contato — sem debitar duas vezes.</li><li>Pagamento avulso, sem débito automático: renovação manual, quando você quiser.</li></ul><a href="#valores-wallue">Ver valores organizados</a></div>
+<p class="app-login"><strong>Um login só:</strong> o mesmo cadastro e a mesma senha da plataforma abrem o seu aplicativo. Nada de decorar outra senha.</p>
+</div>
+<script>
+(function(){var root=document.getElementById('appDemo');if(!root)return;var tabs=root.querySelectorAll('[data-app-tab]');var panels=root.querySelectorAll('[data-app-panel]');tabs.forEach(function(tab){tab.addEventListener('click',function(){tabs.forEach(function(t){t.setAttribute('aria-selected',t===tab?'true':'false');});panels.forEach(function(p){p.hidden=p.getAttribute('data-app-panel')!==tab.getAttribute('data-app-tab');});});});})();
+</script>
 <p>Associados e não associados podem contratar os benefícios. Veja os valores de cada opção em “Valores organizados” e o motivo de se associar no botão “PORQUE SE ASSOCIAR?”.</p>
 </div></details>
 </div>
@@ -1267,6 +1305,7 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
  </div>
  <div id="faq-recepcionista" class="feature-panel info-panel" style="text-align:left" hidden><h3>FAQ — Recepcionista Automática</h3>
   <details name="wallue-faq"><summary>Como começo a testar?</summary><p>Você tem 24 horas grátis uma única vez. Depois, pode usar o Teste Requinte, de 3 dias por R$ 2,99, ou escolher o plano que combina com você.</p></details>
+  <details name="wallue-faq"><summary>Preciso de outro cadastro para usar o aplicativo?</summary><p>Não. É um aplicativo só, com o mesmo login da plataforma: agenda, clientes, Ficha de Cuidado, Recepcionista Automática, cursos, Kits e créditos ficam na sua área. Associados e não associados podem contratar os benefícios; o associado paga menos. Pagamento avulso, sem débito automático e com renovação manual.</p></details>
   <details name="wallue-faq"><summary>Quanto custa a Recepcionista?</summary><p>Essencial para associados: R$ 13,99/mês nos 3 primeiros meses e R$ 19,99/mês depois. Premium para associados: R$ 22,99/mês nos 3 primeiros meses e R$ 28,99/mês depois. Não associado também pode contratar Essencial e Premium. Com a Recepcionista, o pacote de 100 acessos dos Kits Salva-Profissional sai por R$ 44,99 (desconto de R$ 5,00, só no pacote de 100). Pagamento avulso, sem débito automático e com renovação manual.</p></details>
   <details name="wallue-faq"><summary>Quais são as cotas?</summary><p>Essencial: 30 divulgações por mês nos 3 primeiros meses e 60 por mês depois. Premium: 60 ações + 30 mimos por mês, para associados e não associados.</p></details>
   <details name="wallue-faq"><summary>A Recepcionista envia sozinha?</summary><p>Ela deixa card, legenda e mensagem prontos. Você escolhe, confere e envia. Nunca pedimos senha do Instagram ou do WhatsApp.</p></details>
