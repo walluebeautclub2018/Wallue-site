@@ -370,32 +370,116 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 </div></div>
 <div class="wc-rolagem-dots" id="wcRolagemDots"><span class="ativo"></span><span></span><span></span></div>
 <p class="kit-merchan" style="margin-top:6px">Três referências em rolagem, 5 segundos cada: Ana com a amiga, Ana na natureza e o mar, e Ana na massagem facial. Você pode editar do seu jeito.</p>
-<p class="kit-merchan"><strong>Como funciona:</strong> 1) veja as 3 referências acima; 2) escreva o nome da cliente e a mensagem nos campos abaixo; 3) confira o balão; 4) toque em “Baixar meu card animado”. A animação aparece pronta, com a cena e o seu texto, para você enviar.</p>
+<p class="kit-merchan"><strong>Como funciona:</strong> 1) escolha o tema entre as 3 referências acima; 2) coloque a sua foto — ela fica só no seu aparelho; 3) escreva o nome da cliente e a mensagem; 4) confira a prévia do card; 5) toque em “Baixar meu card animado”. A animação sai pronta, com o tema escolhido, a sua foto e o seu texto, para você enviar.</p>
 <div style="text-align:left;background:#fff9f1;border:2px solid #c99a45;border-radius:18px;padding:16px;margin-top:14px">
-<p style="margin:0 0 10px;font-weight:700;color:#2d0e35">Teste aqui: escreva e veja o balão mudar</p>
+<p style="margin:0 0 10px;font-weight:700;color:#2d0e35">Monte o seu card animado</p>
+<p style="margin:0 0 8px;font-weight:700;color:#2d0e35" id="kitAnimTemaTitulo">1. Escolha o tema</p>
+<div role="group" aria-labelledby="kitAnimTemaTitulo" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+<button type="button" class="kit-anim-tema" data-tema="salao" aria-pressed="true" style="width:100%;padding:12px;border:2px solid #c99a45;border-radius:12px;font-size:16px;font-weight:700;background:#2d0e35;color:#fff9f1;cursor:pointer">Ana com a amiga no salão</button>
+<button type="button" class="kit-anim-tema" data-tema="natureza" aria-pressed="false" style="width:100%;padding:12px;border:2px solid #c99a45;border-radius:12px;font-size:16px;font-weight:700;background:#fff;color:#2d0e35;cursor:pointer">Ana na natureza e o mar</button>
+<button type="button" class="kit-anim-tema" data-tema="massagem" aria-pressed="false" style="width:100%;padding:12px;border:2px solid #c99a45;border-radius:12px;font-size:16px;font-weight:700;background:#fff;color:#2d0e35;cursor:pointer">Ana na massagem facial</button>
+</div>
+<p style="margin:0 0 8px;font-weight:700;color:#2d0e35">2. Coloque a sua foto</p>
+<label for="kitAnimFoto" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Sua foto (fica só no seu aparelho)</label>
+<input id="kitAnimFoto" type="file" accept="image/*" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;margin-bottom:8px;background:#fff;box-sizing:border-box">
+<p style="margin:0 0 8px"><button type="button" id="kitAnimFotoRemover" hidden style="padding:10px 14px;border:1px solid #c99a45;border-radius:12px;font-size:15px;font-weight:700;background:#fff;color:#2d0e35;cursor:pointer">Tirar minha foto</button></p>
+<p style="margin:0 0 14px;font-size:14px;color:#4a1b50">Sua foto não é enviada para a Wallue Conecta nesta demonstração: ela aparece só na prévia e no card que você baixar. Depois de enviar o card, quem receber pode encaminhar ou tirar print.</p>
+<p style="margin:0 0 10px;font-weight:700;color:#2d0e35">3. Escreva o nome e a mensagem</p>
 <label for="kitAnimNome" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Nome da cliente</label>
 <input id="kitAnimNome" type="text" placeholder="Ex.: Maria" autocomplete="off" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;margin-bottom:12px">
 <label for="kitAnimMensagem" style="display:block;font-weight:700;color:#2d0e35;margin-bottom:6px">Mensagem</label>
 <textarea id="kitAnimMensagem" rows="3" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;resize:vertical">Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?</textarea>
-<p style="margin:14px 0 6px;font-weight:700;color:#2d0e35">Prévia do balão</p>
-<div id="kitAnimBalao" aria-live="polite" style="background:#2d0e35;color:#fff9f1;border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:17px;line-height:1.45;white-space:pre-wrap;word-break:break-word">Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?</div>
-<p style="margin:10px 0 0;font-size:14px;color:#4a1b50">Demonstração editável para você ver como fica. Nada é enviado daqui.</p>
+<p style="margin:14px 0 6px;font-weight:700;color:#2d0e35">4. Confira a prévia do seu card</p>
+<div id="kitAnimPrevia" style="position:relative;overflow:hidden;border-radius:18px;border:2px solid #c99a45;background:#2d0e35;aspect-ratio:9/13;max-width:360px;margin:0 auto">
+<video id="kitAnimPreviaVideo" playsinline muted loop preload="none" aria-label="Prévia do tema escolhido: Ana com a amiga no salão" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+<img id="kitAnimPreviaTema" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img id="kitAnimPreviaFoto" alt="Sua foto no card" hidden style="position:absolute;top:12px;right:12px;width:34%;aspect-ratio:4/5;object-fit:contain;background:#fff9f1;border:3px solid #c99a45;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35)">
+<div id="kitAnimBalao" aria-live="polite" style="position:absolute;left:14px;right:14px;bottom:44px;background:#fff9f1;color:#2d0e35;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:16px;line-height:1.4;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:pre-wrap;word-break:break-word">Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?</div>
+<div style="position:absolute;left:0;right:0;bottom:10px;color:#f6e2a6;font-size:13px;font-weight:700;text-align:center;text-shadow:0 1px 4px #000">Wallue Conecta • Conexões que transformam</div>
+</div>
+<p style="margin:10px 0 0;font-size:14px;color:#4a1b50;text-align:center">Demonstração editável para você ver como fica. Nada é enviado daqui.</p>
 <p style="margin:16px 0 8px;text-align:center"><button type="button" id="kitAnimBaixar" class="kit-feature-btn" style="width:100%">⬇ Baixar meu card animado</button></p>
 <p style="margin:0 0 8px;text-align:center"><button type="button" id="kitAnimCompartilhar" class="kit-feature-btn" style="width:100%" hidden>Compartilhar meu card animado</button></p>
 <p id="kitAnimStatus" aria-live="polite" style="margin:0;font-size:14px;color:#4a1b50;text-align:center"></p>
-<p style="margin:8px 0 0;font-size:13px;color:#4a1b50">O arquivo é montado no seu aparelho, com a cena da Ana e o seu texto. Em alguns celulares ele sai em formato WebM, que WhatsApp e Instagram podem não aceitar; quando o aparelho permite, sai em MP4. Sem número de contato neste card.</p>
+<p style="margin:8px 0 0;font-size:13px;color:#4a1b50">5. Baixe: o arquivo é montado no seu aparelho, com o tema escolhido, a sua foto (se você colocou) e o seu texto. Em alguns celulares ele sai em formato WebM, que WhatsApp e Instagram podem não aceitar; quando o aparelho permite, sai em MP4. Sem número de contato neste card.</p>
 </div>
 </div>
-<script>(function(){var btn=document.getElementById('kitMensagensAnimadasBtn'),box=document.getElementById('kitMensagensAnimadas'),vid=document.getElementById('kitMensagensAnimadasVideo'),loaded=false;btn.addEventListener('click',function(){var open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(!open){vid.pause();return;}if(loaded){vid.play().catch(function(){});return;}btn.disabled=true;fetch('/assets-wallue/mensagem-animada-ana-salao.mp4.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));loaded=true;vid.play().catch(function(){});}).catch(function(){box.insertAdjacentHTML('beforeend','<p class="kit-merchan">Não consegui carregar o exemplo agora. Toque de novo em instantes.</p>');}).finally(function(){btn.disabled=false;});});var nome=document.getElementById('kitAnimNome'),msg=document.getElementById('kitAnimMensagem'),balao=document.getElementById('kitAnimBalao');function atualizar(){var n=nome.value.trim();balao.textContent=msg.value.split('[nome]').join(n||'[nome]');}nome.addEventListener('input',atualizar);msg.addEventListener('input',atualizar);atualizar();
+<script>(function(){var btn=document.getElementById('kitMensagensAnimadasBtn'),box=document.getElementById('kitMensagensAnimadas'),vid=document.getElementById('kitMensagensAnimadasVideo'),loaded=false;btn.addEventListener('click',function(){var open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(!open){vid.pause();var pv=document.getElementById('kitAnimPreviaVideo');if(pv)pv.pause();return;}if(loaded){vid.play().catch(function(){});return;}btn.disabled=true;fetch('/assets-wallue/mensagem-animada-ana-salao.mp4.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));loaded=true;var pv=document.getElementById('kitAnimPreviaVideo');if(pv&&!pv.src){pv.src=vid.src;}vid.play().catch(function(){});if(pv&&!pv.hidden)pv.play().catch(function(){});}).catch(function(){box.insertAdjacentHTML('beforeend','<p class="kit-merchan">Não consegui carregar o exemplo agora. Toque de novo em instantes.</p>');}).finally(function(){btn.disabled=false;});});var nome=document.getElementById('kitAnimNome'),msg=document.getElementById('kitAnimMensagem'),balao=document.getElementById('kitAnimBalao');function atualizar(){var n=nome.value.trim();balao.textContent=msg.value.split('[nome]').join(n||'[nome]');}nome.addEventListener('input',atualizar);msg.addEventListener('input',atualizar);atualizar();
 var baixar=document.getElementById('kitAnimBaixar'),compartilhar=document.getElementById('kitAnimCompartilhar'),status=document.getElementById('kitAnimStatus'),arquivo=null;
+
+var temaAtual='salao',fotoImg=null,fotoUrl=null,temaImgs={},temaPromessas={};
+var temas={
+ salao:{indice:0,rotulo:'Ana com a amiga no salão',mensagem:'Oi, [nome]! Tenho um horário vago esta semana. Quer garantir o seu?'},
+ natureza:{indice:1,rotulo:'Ana na natureza e o mar',url:'/assets-wallue/mensagem-ana-natureza-mar.jpg.b64',slideImg:'wcRolagemNatureza',mensagem:'Oi, [nome]! Que tal renovar suas energias? Tenho um horário para você esta semana. 🌿'},
+ massagem:{indice:2,rotulo:'Ana na massagem facial',url:'/assets-wallue/mensagem-ana-massagem-rosto.jpg.b64',slideImg:'wcRolagemMassagem',mensagem:'Oi, [nome]! Seu rosto merece esse cuidado. Que tal agendar sua massagem facial?'}
+};
+var previaVideo=document.getElementById('kitAnimPreviaVideo'),previaTema=document.getElementById('kitAnimPreviaTema'),previaFoto=document.getElementById('kitAnimPreviaFoto');
+function carregarTemaImg(chave){
+ if(temaImgs[chave])return Promise.resolve(temaImgs[chave]);
+ if(temaPromessas[chave])return temaPromessas[chave];
+ var slide=document.getElementById(temas[chave].slideImg);
+ var fonte=(slide&&slide.src&&slide.src.indexOf('blob:')===0)?Promise.resolve(slide.src)
+  :fetch(temas[chave].url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));});
+ temaPromessas[chave]=fonte.then(function(src){return new Promise(function(res,rej){var img=new Image();img.onload=function(){temaImgs[chave]=img;res(img);};img.onerror=rej;img.src=src;});});
+ return temaPromessas[chave];
+}
+function atualizarPreviaTema(){
+ if(temaAtual==='salao'){
+  previaTema.hidden=true;previaVideo.hidden=false;
+  previaVideo.setAttribute('aria-label','Prévia do tema escolhido: '+temas.salao.rotulo);
+  if(vid.src&&previaVideo.src!==vid.src)previaVideo.src=vid.src;
+  if(previaVideo.src)previaVideo.play().catch(function(){});
+  return;
+ }
+ previaVideo.pause();previaVideo.hidden=true;previaTema.hidden=false;
+ previaTema.alt='Prévia do tema escolhido: '+temas[temaAtual].rotulo;
+ carregarTemaImg(temaAtual).then(function(img){if(temas[temaAtual])previaTema.src=img.src;}).catch(function(){status.textContent='Não consegui carregar este tema agora. Toque de novo em instantes.';});
+}
+var botoesTema=document.querySelectorAll('.kit-anim-tema');
+botoesTema.forEach(function(botao){botao.addEventListener('click',function(){
+ var chave=botao.getAttribute('data-tema');if(!temas[chave])return;
+ var mensagensPadrao=Object.keys(temas).map(function(k){return temas[k].mensagem;});
+ if(mensagensPadrao.indexOf(msg.value)>=0){msg.value=temas[chave].mensagem;}
+ temaAtual=chave;window.__wcTemaIndice=temas[chave].indice;
+ botoesTema.forEach(function(b){var ativo=b===botao;b.setAttribute('aria-pressed',String(ativo));b.style.background=ativo?'#2d0e35':'#fff';b.style.color=ativo?'#fff9f1':'#2d0e35';});
+ if(window.__wcMostrarTema)window.__wcMostrarTema(temas[chave].indice);
+ atualizar();atualizarPreviaTema();
+ status.textContent='Tema escolhido: '+temas[chave].rotulo+'.';
+});});
+var fotoInput=document.getElementById('kitAnimFoto'),fotoRemover=document.getElementById('kitAnimFotoRemover');
+function limparFoto(){fotoImg=null;if(fotoUrl)URL.revokeObjectURL(fotoUrl);fotoUrl=null;previaFoto.hidden=true;previaFoto.removeAttribute('src');fotoRemover.hidden=true;fotoInput.value='';}
+fotoInput.addEventListener('change',function(){
+ var arquivoFoto=fotoInput.files&&fotoInput.files[0];if(!arquivoFoto)return;
+ if(arquivoFoto.type.indexOf('image/')!==0){status.textContent='Escolha um arquivo de foto (imagem).';fotoInput.value='';return;}
+ if(arquivoFoto.size>20*1024*1024){status.textContent='Esta foto é muito grande. Escolha uma foto menor, de até 20 MB.';fotoInput.value='';return;}
+ if(fotoUrl)URL.revokeObjectURL(fotoUrl);
+ fotoUrl=URL.createObjectURL(arquivoFoto);
+ var img=new Image();
+ img.onload=function(){fotoImg=img;previaFoto.src=fotoUrl;previaFoto.hidden=false;fotoRemover.hidden=false;status.textContent='Sua foto entrou na prévia. Ela fica só no seu aparelho.';};
+ img.onerror=function(){limparFoto();status.textContent='Não consegui abrir esta foto. Tente outra imagem.';};
+ img.src=fotoUrl;
+});
+fotoRemover.addEventListener('click',function(){limparFoto();status.textContent='Sua foto foi tirada do card.';});
 function textoFinal(){var n=nome.value.trim();return msg.value.split('[nome]').join(n||'cliente');}
 function esperarVideo(){return new Promise(function(res,rej){if(vid.readyState>=2&&vid.videoWidth){res();return;}var t=setTimeout(function(){rej(new Error('video'));},15000);vid.addEventListener('loadeddata',function h(){clearTimeout(t);vid.removeEventListener('loadeddata',h);res();});if(!loaded){btn.click();}});}
 function quebrar(ctx,texto,largura){var palavras=texto.split(/\s+/),linhas=[],atual='';palavras.forEach(function(w){var teste=atual?atual+' '+w:w;if(ctx.measureText(teste).width>largura&&atual){linhas.push(atual);atual=w;}else atual=teste;});if(atual)linhas.push(atual);return linhas.slice(0,6);}
 function desenhar(ctx,W,H,t,texto){
  ctx.fillStyle='#2d0e35';ctx.fillRect(0,0,W,H);
- var zoom=1+0.06*Math.min(t/6,1),vw=vid.videoWidth,vh=vid.videoHeight,escala=Math.max(W/vw,(H*0.72)/vh)*zoom,dw=vw*escala,dh=vh*escala;
- ctx.drawImage(vid,(W-dw)/2,0,dw,dh);
+ var fundo=temaAtual==='salao'?vid:temaImgs[temaAtual];
+ var zoom=1+0.06*Math.min(t/6,1),vw=temaAtual==='salao'?vid.videoWidth:fundo.naturalWidth,vh=temaAtual==='salao'?vid.videoHeight:fundo.naturalHeight,escala=Math.max(W/vw,(H*0.72)/vh)*zoom,dw=vw*escala,dh=vh*escala;
+ ctx.drawImage(fundo,(W-dw)/2,0,dw,dh);
  var grad=ctx.createLinearGradient(0,H*0.55,0,H);grad.addColorStop(0,'rgba(45,14,53,0)');grad.addColorStop(0.35,'rgba(45,14,53,0.92)');grad.addColorStop(1,'#2d0e35');ctx.fillStyle=grad;ctx.fillRect(0,H*0.55,W,H*0.45);
+ if(fotoImg){
+  var fw=216,fh=270,fx=W-fw-36,fy=36,fr=24;
+  ctx.save();
+  ctx.beginPath();ctx.moveTo(fx+fr,fy);ctx.arcTo(fx+fw,fy,fx+fw,fy+fh,fr);ctx.arcTo(fx+fw,fy+fh,fx,fy+fh,fr);ctx.arcTo(fx,fy+fh,fx,fy,fr);ctx.arcTo(fx,fy,fx+fw,fy,fr);ctx.closePath();
+  ctx.fillStyle='#fff9f1';ctx.fill();ctx.clip();
+  var fe=Math.min(fw/fotoImg.naturalWidth,fh/fotoImg.naturalHeight),fdw=fotoImg.naturalWidth*fe,fdh=fotoImg.naturalHeight*fe;
+  ctx.drawImage(fotoImg,fx+(fw-fdw)/2,fy+(fh-fdh)/2,fdw,fdh);
+  ctx.restore();
+  ctx.strokeStyle='#c99a45';ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(fx+fr,fy);ctx.arcTo(fx+fw,fy,fx+fw,fy+fh,fr);ctx.arcTo(fx+fw,fy+fh,fx,fy+fh,fr);ctx.arcTo(fx,fy+fh,fx,fy,fr);ctx.arcTo(fx,fy,fx+fw,fy,fr);ctx.closePath();ctx.stroke();
+ }
  var entrada=Math.min(Math.max((t-0.4)/0.8,0),1),ease=1-Math.pow(1-entrada,3);
  ctx.save();ctx.globalAlpha=ease;
  ctx.font='600 40px Arial, sans-serif';var linhas=quebrar(ctx,texto,W-170),lh=54,bh=linhas.length*lh+56,bx=48,bw=W-96,by=H-150-bh+(1-ease)*60;
@@ -407,7 +491,8 @@ function desenhar(ctx,W,H,t,texto){
  ctx.fillStyle='#f6e2a6';ctx.font='700 34px Arial, sans-serif';ctx.textAlign='center';ctx.fillText('Wallue Conecta',W/2,H-92);ctx.textAlign='left';
  ctx.fillStyle='rgba(246,226,166,0.85)';ctx.font='400 26px Arial, sans-serif';ctx.textAlign='center';ctx.fillText('Conexões que transformam',W/2,H-52);ctx.textAlign='left';
 }
-function gerar(){return esperarVideo().then(function(){return new Promise(function(res,rej){
+function esperarFundo(){return temaAtual==='salao'?esperarVideo():carregarTemaImg(temaAtual);}
+function gerar(){return esperarFundo().then(function(){return new Promise(function(res,rej){
  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){rej(new Error('sem-suporte'));return;}
  var W=720,H=1280,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;var ctx=canvas.getContext('2d');
  var tipos=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'],mime='';
@@ -417,7 +502,7 @@ function gerar(){return esperarVideo().then(function(){return new Promise(functi
  rec.onstop=function(){var tipo=(rec.mimeType||mime||'video/webm').split(';')[0],ext=tipo.indexOf('mp4')>=0?'mp4':'webm';
   res(new File([new Blob(pedacos,{type:tipo})],'card-animado-wallue-conecta.'+ext,{type:tipo}));};
  var texto=textoFinal(),inicio=performance.now(),dur=6000;
- vid.currentTime=0;vid.play().catch(function(){});
+ if(temaAtual==='salao'){vid.currentTime=0;vid.play().catch(function(){});}
  rec.start(250);
  (function quadro(){var t=(performance.now()-inicio)/1000;desenhar(ctx,W,H,t,texto);
   status.textContent='Montando seu card animado… '+Math.min(Math.round(t/dur*1000),100)+'%';
@@ -434,8 +519,9 @@ compartilhar.addEventListener('click',function(){if(!arquivo)return;navigator.sh
 <script>(function(){var trilho=document.getElementById('wcRolagemTrilho'),dots=document.getElementById('wcRolagemDots').children,box=document.getElementById('kitMensagensAnimadas'),btn=document.getElementById('kitMensagensAnimadasBtn'),vid=document.getElementById('kitMensagensAnimadasVideo'),atual=0,timer=null,carregado=false;
 function mostrar(i){atual=i;trilho.style.transform='translateX(-'+(i*100)+'%)';for(var k=0;k<dots.length;k++)dots[k].className=k===i?'ativo':'';var img=trilho.children[i].querySelector('img');if(img){img.style.animation='none';void img.offsetWidth;img.style.animation='';}if(i===0&&vid.src){vid.currentTime=0;vid.play().catch(function(){});}}
 function avancar(){mostrar((atual+1)%3);}
+window.__wcMostrarTema=function(i){mostrar(i);clearInterval(timer);timer=null;};
 function carregarImg(id,url){fetch(url).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);document.getElementById(id).src=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));}).catch(function(){});}
-btn.addEventListener('click',function(){setTimeout(function(){if(box.hidden){clearInterval(timer);timer=null;return;}if(!carregado){carregado=true;carregarImg('wcRolagemNatureza','/assets-wallue/mensagem-ana-natureza-mar.jpg.b64');carregarImg('wcRolagemMassagem','/assets-wallue/mensagem-ana-massagem-rosto.jpg.b64');}mostrar(0);clearInterval(timer);timer=setInterval(avancar,5000);},50);});
+btn.addEventListener('click',function(){setTimeout(function(){if(box.hidden){clearInterval(timer);timer=null;return;}if(!carregado){carregado=true;carregarImg('wcRolagemNatureza','/assets-wallue/mensagem-ana-natureza-mar.jpg.b64');carregarImg('wcRolagemMassagem','/assets-wallue/mensagem-ana-massagem-rosto.jpg.b64');}if(window.__wcTemaIndice!=null){mostrar(window.__wcTemaIndice);clearInterval(timer);timer=null;}else{mostrar(0);clearInterval(timer);timer=setInterval(avancar,5000);}},50);});
 })();</script>
 <details class="wc-acc" id="ficha-cuidado"><summary>Ficha de cuidado da cliente — teste grátis por 3 meses</summary><div class="wc-acc-body">
 <div style="max-width:460px;margin:0 auto;text-align:left;background:#fff9f1;border:2px solid #c99a45;border-radius:18px;padding:18px">
@@ -1029,7 +1115,7 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
   <details name="wallue-faq"><summary>Como levo meu card da Recepcionista Automática da Wallue Conecta para o Instagram?</summary><p>1. Crie o card e toque em “Enviar card para o Instagram” (Premium, para associados e não associados).<br>2. Na tela do celular, escolha o Instagram. A legenda fica copiada para colar.<br>3. Confira o card no Instagram, cole a legenda e confirme a publicação. Se não abrir, baixe a imagem, copie a legenda e poste manualmente.<br>4. Se o Instagram pedir permissão de fotos e vídeos, permita em Configurações do celular &gt; Aplicativos &gt; Instagram &gt; Permissões &gt; Fotos e vídeos.<br>5. Use o Instagram oficial atualizado; o Instagram Lite pode pedir permissão e dificultar escolher a foto.<br>A Wallue Conecta prepara, salva, copia e abre o Instagram, mas quem confirma a postagem é você. Nunca pedimos sua senha e não prometemos publicação automática.</p></details>
   <details name="wallue-faq"><summary>Posso escolher a cor do meu card na Recepcionista?</summary><p>Sim. No gerador da Recepcionista, escolha uma das paletas de cores existentes: roxo e dourado Wallue, rosa manicure, preto e dourado barbearia ou verde estética. A plataforma continua roxo e dourado Wallue Conecta; muda só a cor do seu card. Nome e foto continuam inteiros, e suas referências só aparecem no card se você autorizar.</p></details>
   <details name="wallue-faq"><summary>Como funcionam as 24 horas grátis da Recepcionista?</summary><p>Você pode aproveitar as 24 horas grátis uma única vez para conhecer a Recepcionista. Depois, pode continuar com o Teste Requinte, de 3 dias por R$ 2,99, ou escolher o plano que combina com você.</p></details>
-  <details name="wallue-faq"><summary>A Recepcionista envia tudo sozinha?</summary><p>Ela deixa card, legenda e mensagem prontos para você conferir e enviar. Instagram e WhatsApp abrem no seu celular, sem pedir senha, e quem confirma é você. Lembrete Semanal e mensagens para clientes só vão para quem autorizar, com opção de cancelar.</p></details><details name="wallue-faq"><summary>As mensagens prontas animadas já estão liberadas?</summary><p>O vídeo na Recepcionista é um exemplo para você ver como fica. Você poderá escolher uma mensagem pronta, editar do seu jeito ou criar a sua a partir de um tema-base, como natureza e árvore, escritório ou salão e espaço de beleza, colocando só as suas informações. Nesta demonstração, você edita nome e mensagem, vê o balão e pode baixar o card animado no seu aparelho. Nada é enviado sozinho e seu contato não aparece neste card.</p></details>
+  <details name="wallue-faq"><summary>A Recepcionista envia tudo sozinha?</summary><p>Ela deixa card, legenda e mensagem prontos para você conferir e enviar. Instagram e WhatsApp abrem no seu celular, sem pedir senha, e quem confirma é você. Lembrete Semanal e mensagens para clientes só vão para quem autorizar, com opção de cancelar.</p></details><details name="wallue-faq"><summary>As mensagens prontas animadas já estão liberadas?</summary><p>O vídeo na Recepcionista é um exemplo para você ver como fica. Você poderá escolher uma mensagem pronta, editar do seu jeito ou criar a sua a partir de um tema-base, como natureza e árvore, escritório ou salão e espaço de beleza, colocando só as suas informações. Nesta demonstração, você escolhe o tema entre as referências, coloca a sua foto (que fica só no seu aparelho), edita nome e mensagem, confere a prévia e pode baixar o card animado. Nada é enviado sozinho e seu contato não aparece neste card.</p></details>
   <details name="wallue-faq"><summary>Como funciona o selo Mais procurada da semana?</summary><p>A associada destaque ganha selo no perfil por 7 dias, card pronto para postar e destaque na lista do serviço e da região. A divulgação da marca dela nas redes sociais da Wallue Conecta só acontece se ela autorizar, sem precisar mostrar o rosto. O contato continua sendo liberado somente após o desbloqueio com 1 crédito.</p></details>
   <details name="wallue-faq"><summary>Como funcionam mimos, horário vago e confirmação no Premium?</summary><p>Mensagens preparadas são enviadas somente para quem aceitou receber, com opção de cancelar. No Horário vago, o contato é liberado após o desbloqueio com 1 crédito.</p></details>
   <details name="wallue-faq"><summary>O que o profissional ou salão pode fazer ao se associar?</summary><p>Criar o perfil, apresentar serviços e publicar foto de perfil + até 3 imagens de serviços, após análise da Wallue Conecta.</p></details>
