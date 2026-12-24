@@ -323,7 +323,7 @@ body.retro-modal-open{overflow:hidden}
 <div class="clean-hero-actions">
 <button class="account-create" id="openSignupButton" type="button">Criar conta</button>
 <button class="account-login" id="openLoginButton" type="button">Já é associado? Entrar</button><a class="account-courses" href="#cursos-wallue">Cursos profissionalizantes</a><a class="account-courses" href="#kit-agenda-cheia" id="openKitButton" aria-expanded="true" aria-controls="kit-agenda-cheia">Recepcionista Automática da Wallue Conecta</a><a class="account-courses" href="#aplicativo-wallue" data-wallue-app>Nosso aplicativo</a><a class="account-courses" href="#fique-de-olho" style="font-size:20px;padding:18px 26px;background:linear-gradient(135deg,#C99A45,#F6E2A6);color:#2D0E35;border:2px solid #FFF9F1">Fique de Olho</a><a class="account-courses" href="#cursos-empresas">Cursos para sua equipe</a>
-</div><div class="hero-topics" aria-label="Resumo rápido"><span>Profissionais e clientes</span><span>Recepcionista Automática</span><span>Cursos</span><span>Contato protegido</span></div>
+</div>
 </div>
 <figure class="clean-hero-visual"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana, atendente virtual da Wallue Conecta, sorrindo em blazer roxo com detalhes dourados" width="640" height="795" loading="eager" fetchpriority="high" decoding="async"></figure>
 </section>
@@ -405,7 +405,7 @@ body.retro-modal-open{overflow:hidden}
 <details class="wc-acc" id="aplicativo-wallue" data-wallue-app><summary>Nosso aplicativo — por que ele existe</summary><div class="wc-acc-body">
 <p><strong>Por que existe a plataforma?</strong> A plataforma é a vitrine da Wallue Conecta. É nela que a cliente encontra a profissional, conhece o trabalho dela e pode pedir atendimento.</p>
 <p><strong>Por que existe o aplicativo?</strong> O aplicativo é a agenda de bolso automática do associado. Ele recebe o auxílio da plataforma para fazer a integração necessária e ajuda o associado a organizar o dia e fazer suas divulgações com o auxílio da plataforma.</p>
-<p>Em resumo: a plataforma mostra o talento para a cliente. O aplicativo ajuda o associado a cuidar da agenda, dos clientes e da divulgação, tudo no celular.</p>
+
 <div class="app-demo" id="appDemo">
 <div class="app-top"><div class="app-brand" aria-label="Wallue Conecta"><span class="app-brand-mark">WC</span><span>WALLUE CONECTA</span></div><figure class="app-ana"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana, atendente virtual da Wallue Conecta" width="640" height="795" loading="lazy" decoding="async"></figure></div>
 <h3>Seu aplicativo</h3>
@@ -430,7 +430,7 @@ body.retro-modal-open{overflow:hidden}
 <button type="button" aria-expanded="false" aria-controls="app-panel-cursos" class="app-tabs-button" data-app-tab="cursos">Cursos<small>Abra os cursos que você contratou</small></button>
 <div class="app-panel" id="app-panel-cursos" data-app-panel="cursos" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>🎓 Seus cursos guardados</h4><p>Curso contratado abre na sua área, com videoaulas e apostila. O certificado sai só depois de concluir as 5 aulas.</p><a href="#cursos-wallue">Ver os cursos</a></div>
 <button type="button" aria-expanded="false" aria-controls="app-panel-creditos" class="app-tabs-button" data-app-tab="creditos">Créditos<small>Veja seu saldo e seus benefícios</small></button>
-<div class="app-panel" id="app-panel-creditos" data-app-panel="creditos" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>⭐ Créditos e benefícios</h4><ul><li>Saldo de créditos sempre visível, igual na plataforma e no aplicativo.</li><li>1 crédito desbloqueia 1 contato — sem debitar duas vezes.</li><li>Pagamento avulso, sem débito automático: renovação manual, quando você quiser.</li></ul><a href="#valores-wallue">Ver valores organizados</a></div>
+<div class="app-panel" id="app-panel-creditos" data-app-panel="creditos" hidden><button type="button" class="app-back" data-app-back>← Voltar para a tela inicial</button><h4>⭐ Créditos e benefícios</h4><ul><li>Saldo de créditos sempre visível, igual na plataforma e no aplicativo.</li><li>1 crédito desbloqueia 1 contato — sem debitar duas vezes.</li></ul><a href="#valores-wallue">Ver valores organizados</a></div>
 </div>
 <p class="app-login"><strong>O associado tem o seu próprio aplicativo na plataforma da Wallue Conecta, com o mesmo login.</strong></p>
 </div>
@@ -467,10 +467,10 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 </div>
 <div class="merch-panel" id="merch-panel-funciona" role="tabpanel" hidden>
 <h3>Regras e funcionamento das conexões</h3>
-<p><strong>Planos e pagamento:</strong> veja os valores em “Valores organizados”. Você paga por 30 dias e renova quando quiser, sem débito automático.</p>
+<p><strong>Planos e pagamento:</strong> veja os valores em “Valores organizados”.</p>
 <p><strong>Créditos para conectar:</strong> servem para liberar contato com autorização. Valores e bonificação ficam em “Valores organizados”.</p>
 
-<p><strong>Contato protegido:</strong> telefone e WhatsApp não ficam expostos na vitrine.</p>
+
 <p><strong>Fotos:</strong> 1 de perfil e 3 dos seus serviços, após análise. Regras completas no FAQ.</p>
 <div class="feature-item"><h4>Para profissionais autônomos, técnico de enfermagem e Home Care</h4><p>Cadastre-se, mostre sua área e escolha onde atender, sempre dentro da sua formação.</p></div>
 <div class="feature-item"><h4>Para profissionais donos de salão de beleza e barbearias</h4><p>Mostre seus trabalhos e facilite para a cliente voltar.</p></div>
@@ -505,8 +505,6 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <p>Mais o curso Captação de clientes:<br><strong>mais R$ 1,99.</strong></p>
 <p>Total de hoje:<br><strong>R$ 18,98.</strong></p>
 <p>Você se associa, estuda e mostra seu talento com mais confiança.</p>
-<p>Todo dia, um benefício pode entrar: outro curso ou um valor especial, uma campanha nova. Confira sempre o benefício que está na tela, fica de olho na plataforma.</p>
-<p><strong>WALLUE conecta, conexões que transformam.</strong></p>
 <p><button type="button" class="bd-cta" onclick="document.getElementById('openSignupButton').click()">Quero me associar e levar o curso</button></p>
 <p><a href="#cursos-wallue">Ver o curso Captação de clientes</a></p>
 </div>
@@ -555,14 +553,14 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <p>O combo é você escolher os cursos da sua equipe. Você pode escolher, por exemplo, <strong>Serviços Gerais e Intensivo de Primeiros Socorros</strong>. Ou <strong>Diarista profissional e Intensivo de Primeiros Socorros</strong>. São cursos parecidos, mas com técnicas diferentes. Vale levar esse conhecimento para o seu time.</p>
 <p>Quando o pacote é maior, cada acesso sai por menos. E escolhendo os combos de cursos, você economiza no bolso e ganha na qualidade da prestação de serviços.</p>
 <details class="ec-brinde">
-<summary>Brinde para sua equipe: Pacote de Cuidados Pessoais<span>Quem cuida de todos também merece cuidado.</span><small>Toque para ver o brinde</small></summary>
+<summary>Brinde para sua equipe: Boas Práticas, Consciência e Responsabilidade<span>Quem cuida de todos também merece cuidado.</span><small>Toque para ver o brinde</small></summary>
 <div class="ec-brinde-body">
-<p><strong>Curso brinde: Boas Práticas e Consciência — a responsabilidade de cada um.</strong></p>
+<p><strong>Curso brinde: Boas Práticas, Consciência e Responsabilidade.</strong></p>
 <p>Para funcionárias de <strong>Serviços Gerais</strong> e <strong>Diarista profissional</strong>. Informações simples sobre cuidar de si, se arrumar, descansar, se alimentar melhor e lembrar que cuidar de si também faz bem para a família e para o trabalho.</p>
 <p>A apresentação da funcionária todos os dias no trabalho é o <strong>cartão de visita da empresa</strong>. Bons cuidados, como se pentear adequadamente, fazer as unhas, ter bons modos na fala e tratar bem o cliente, trazem satisfação. Isso ajuda a proteger o contrato da empresa e o emprego da funcionária. <strong>Bons modos são um presente real para todos.</strong></p>
 <p>Quando a empresa continua no contrato, prestando serviços, ela continua dando oportunidades para a colaboradora. Por isso, cada funcionária também ajuda a manter o contrato da empresa em ótimo estado. Quando cada uma faz a sua parte com cuidado, o cliente fica satisfeito, a empresa mantém o contrato e as oportunidades continuam para todas.</p>
 <p>Às vezes, a funcionária pensa que a empresa é rica e ganha muito, enquanto ela ganha pouco. Mas, sem contrato, a empresa não consegue continuar dando empregos. Por isso, é importante cuidar bem do contrato, e esse cuidado também passa por cada colaboradora: ela é o cartão de visita e, no atendimento, fala pela empresa. A Wallue Conecta quer trazer essa consciência com respeito, para a empresa ver o compromisso de valorizar e orientar bem a equipe.</p>
-<p>Este pacote é um <strong>brinde do pacote para empresas</strong>, para valorizar quem cuida da empresa todos os dias.</p>
+<p>É um <strong>brinde para empresas</strong>, para valorizar quem cuida da empresa todos os dias.</p>
 </div>
 </details>
 <h3>Cadastro prévio da empresa</h3>
@@ -584,20 +582,9 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <p hidden style="margin:12px 0 0">Demonstração: nesta tela, nada é enviado nem guardado. No uso real, a empresa confirma o cadastro, compra os acessos e cada colaborador ativa a própria conta pelo convite.</p>
 </div>
 <h3>Pacotes para empresas</h3>
-<ul class="ec-lines">
-<li><strong>1 a 10 acessos: R$ 4,99 cada</strong>Para começar com poucos colaboradores.</li>
-<li><strong>20 acessos: R$ 89,90</strong>Sai por R$ 4,50 por acesso.</li>
-<li><strong>50 acessos: R$ 199,90</strong>Sai por R$ 4,00 por acesso.</li>
-<li><strong>100 acessos: R$ 349,90</strong>Sai por R$ 3,50 por acesso.</li>
-<li><strong>200 acessos: R$ 649,90</strong>Sai por R$ 3,25 por acesso.</li>
-</ul>
-<h3>Exemplo claro</h3>
-<p>Associação da empresa: R$ 16,99 por 30 dias.</p>
-<p>1 colaborador em 1 curso: mais R$ 4,99.</p>
-<p><strong>Total para começar: R$ 21,98.</strong></p>
-<p>10 colaboradores em 1 curso: 10 acessos por R$ 49,90.</p>
-<p>10 colaboradores em 2 cursos: pacote de 20 acessos por R$ 89,90.</p>
-<p class="ec-note">Cada colaborador entra com a própria conta, vinculada ao CNPJ da empresa. O certificado sai somente depois que ele concluir o curso inteiro. Pagamento avulso, sem débito automático.</p>
+<p>Tem pacote de <strong>1 a 200 acessos</strong>. Quanto maior o pacote, menor o preço de cada acesso. A associação da empresa é separada.</p>
+<p><strong>Exemplo para começar:</strong> associação da empresa mais 1 colaborador em 1 curso = <strong>R$ 21,98</strong> no total.</p>
+<p>Veja todos os pacotes em <a href="#valores-wallue">“Valores organizados”</a>, num lugar só, para comparar com calma.</p>
 <p><button type="button" class="ec-cta" onclick="document.getElementById('openSignupButton').click()">Associar empresa e comprar acessos</button></p>
 </div>
 </div>
@@ -608,7 +595,7 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <p style="text-align:center"><button type="button" class="wc-merch-btn" aria-expanded="false">Ver como funciona a Recepcionista</button></p>
 <div class="wc-merch-acc" hidden>
 <details class="wc-acc"><summary>Por que contratar a Recepcionista Automática?</summary><div class="wc-acc-body">
-<p>Ela organiza o seu dia e deixa a divulgação pronta. Você escolhe, clica e envia.</p>
+<p>Ela organiza o seu dia e deixa a divulgação pronta.</p>
 <ul>
 <li><strong>Agenda:</strong> seus horários organizados, sem depender só da memória.</li>
 <li><strong>Lembrete de horário vago:</strong> você avisa a cliente certa e tenta preencher o espaço livre.</li>
@@ -622,7 +609,7 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 </div></details>
 
 
-<p class="kit-merchan" style="margin-top:14px"><strong>Veja como funciona:</strong> escolha o modelo pronto, coloque a foto do seu trabalho, baixe o card ou leve para o seu Instagram e confirme a postagem. Legenda e mensagem já vêm preparadas — você escolhe, clica e envia.</p>
+<p class="kit-merchan" style="margin-top:14px"><strong>Veja como funciona:</strong> escolha o modelo pronto, coloque a foto do seu trabalho, baixe o card ou leve para o seu Instagram e confirme a postagem. Legenda e mensagem já vêm preparadas.</p>
 <h2>Você já imaginou deixar a sua divulgação pronta em poucos cliques?</h2>
 <p class="kit-merchan"><strong>“Abri, já estava pronto, cliquei e enviei.”</strong></p>
 <p class="kit-merchan">Pois é o que a Wallue Conecta está trazendo para você.</p>
@@ -1020,7 +1007,7 @@ if(location.hash==='#ficha-cuidado'){var d=document.getElementById('ficha-cuidad
 <p style="font-weight:700;color:#2d0e35;margin-top:18px">3. Sua agenda — clientes e cuidados</p>
 <div id="agendaLista" aria-live="polite"></div>
 <p style="margin:12px 0 0;text-align:center"><button type="button" id="agendaLimpar" style="padding:10px 14px;border-radius:999px;border:2px solid #c99a45;background:#fff;color:#2d0e35;font-size:15px;font-weight:700">Limpar demonstração</button></p>
-<p style="font-size:14px;color:#4a1b50;line-height:1.5">Demonstração nesta tela: nenhum WhatsApp é enviado de verdade e nada fica guardado no servidor ainda. O WhatsApp da cliente fica só na sua área, nunca na busca nem no perfil público. Ficha de Cuidado grátis por 30 dias. Depois, se quiser continuar, acréscimo de R$ 4,99 na sua Recepcionista.</p>
+<p style="font-size:14px;color:#4a1b50;line-height:1.5">Demonstração nesta tela: nenhum WhatsApp é enviado de verdade e nada fica guardado no servidor ainda. O WhatsApp da cliente fica só na sua área, nunca na busca nem no perfil público.</p>
 </div>
 </div></details>
 <script>(function(){
@@ -1078,7 +1065,7 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 <div class="kit-step"><strong>2. Coloque a foto</strong>A foto do seu trabalho, direto do seu celular.</div>
 <div class="kit-step"><strong>3. Baixe ou leve direto</strong><br><strong>Sem Instagram direto:</strong> baixe e poste manualmente suas divulgações.<br><strong>Com Instagram direto (Premium, associado ou não associado):</strong> toque em “Enviar card para o Instagram”, escolha o Instagram na tela do celular e confirme a postagem. A legenda fica copiada para colar, sem pedir sua senha.</div>
 </div>
-<p class="kit-merchan"><strong>Modelos prontos criados pela Wallue Conecta:</strong> Antes e depois, Horário vago, Agenda da semana, Depoimento de cliente, Promoção ou combo, Cuidado e manutenção, Novo serviço e Data comemorativa. <strong>Chamar cliente de volta:</strong> card carinhoso pronto para postar ou enviar.</p>
+<p>Os modelos ficam no gerador abaixo: você toca, coloca sua foto e confirma.</p>
 </div></details>
 <details class="wc-acc"><summary>Calendário da semana e motivos para voltar</summary><div class="wc-acc-body"><div class="kit-return" aria-label="Recepcionista Automática da Wallue Conecta para voltar toda semana">
 <h3>Um motivo para voltar toda semana</h3>
@@ -1100,20 +1087,18 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 <p><strong>Modelos novos todo mês</strong> para variar suas divulgações.</p>
 <div class="kit-week-note" id="kitWeekNote" role="status"><strong>Toque em um dia:</strong> a explicação do modelo aparece aqui e ele já fica escolhido abaixo para você criar.</div><div class="kit-return-links"><a href="#kit-generator">Criar minha divulgação</a></div>
 </div></div></details>
-<details class="wc-acc"><summary>Suas referências e contato direto</summary><div class="wc-acc-body"><p class="kit-merchan"><strong>Suas informações ficam ocultas na plataforma ou no app.</strong> Elas aparecem somente no card que você autorizar, baixar, imprimir ou enviar para a sua rede. Associado aparece na busca e recebe contato direto dentro da Wallue Conecta.</p>
+<details class="wc-acc"><summary>Suas referências e contato direto</summary><div class="wc-acc-body"><p class="kit-merchan"><strong>Suas informações ficam ocultas na plataforma.</strong> Só aparecem no card que você autorizar e enviar para a sua rede.</p>
 </div></details>
 <details class="wc-acc"><summary>Essencial e Premium</summary><div class="wc-acc-body"><div class="kit-monte" aria-label="Monte seu Recepcionista Automática da Wallue Conecta">
-<h3>Essencial e Premium</h3>
 <p>Essencial é a entrada simples. Premium completo reúne a rotina inteira num só lugar, para associados e não associados.</p>
 <div class="kit-tiers">
 <div class="kit-tier"><h4>Recepcionista Essencial</h4><ul><li>Modelos prontos de divulgação</li><li>Calendário da semana</li><li>Aba “Horário vago em 1 toque” — abriu um horário, divulgue agora</li><li>Aba “Cliente sumida” — “Seu brilho está fazendo falta”</li><li>Legenda e mensagem prontas</li><li>Instagram/WhatsApp em 1 toque, com sua confirmação</li></ul><p><strong>Não associados:</strong> também podem contratar. Veja os valores em “Ver valores e comprar”.</p><p><strong>Quantas divulgações por mês?</strong><br>Associados: 30 nos 3 primeiros meses; depois, 60.</p><p><strong>Comece testando:</strong> 24 horas grátis ou Teste Requinte por 3 dias, para associado e não associado.</p><button type="button" data-kit-open-values="Recepcionista Essencial">Ver valores e comprar</button></div>
 <div class="kit-tier premium"><h4>Recepcionista Premium</h4><ul><li>Tudo da Recepcionista Essencial</li><li>Instagram direto + 5 cards bônus</li><li>Modelos novos todo mês</li><li>Aba “Mimos no Premium” e aniversário da cliente</li><li>Aba “Cliente sumida” — “Seu brilho está fazendo falta”</li><li>Aba “Confirmação de amanhã” e aba “Horário vago em 1 toque”</li><li>60 ações + 30 mimos/mês</li></ul><p><strong>Associados e não associados.</strong> Veja os valores em “Ver valores e comprar”.</p><button type="button" data-kit-open-values="Recepcionista Premium">Ver valores e comprar</button></div>
 </div>
-<p class="kit-monte-summary" role="status"><strong>Essencial</strong> é a entrada simples. <strong>Premium completo é para associados e não associados</strong>.</p>
+
 </div>
 </div></details>
 <details class="wc-acc"><summary>Mimos no Premium</summary><div class="wc-acc-body"><div class="kit-mimos" aria-label="Mimos no Premium">
-<h3>Mimos no Premium</h3>
 <p><strong>Um carinho de manhã, todos os dias.</strong> Card pequeno com fundo de natureza e frase que lembra o resultado do seu cuidado na cliente.</p>
 <div class="kit-mimos-cards" aria-label="Duas opções de card do dia">
 <div class="kit-mimo-card sun"><small>Opção 1 · Resultado do cuidado</small><strong>Seu brilho voltou. Cuidar de você faz diferença.</strong><span>Com carinho, [sua credencial]</span></div>
@@ -1124,7 +1109,6 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 </div>
 </div></details>
 <details class="wc-acc"><summary>Horário vago e confirmação no Premium</summary><div class="wc-acc-body"><div class="kit-sos" aria-label="Horário vago e confirmação automática">
-<h3>Horário vago e confirmação no Premium</h3>
 <p><strong>Abriu um buraco na agenda?</strong> O associado informa dia, hora e serviço e o horário fica em destaque por 48 horas para clientes da região.</p>
 <div class="kit-sos-grid">
 <div class="kit-sos-card"><h4>🚨 Horário vago</h4><p>Desistência de última hora não precisa virar prejuízo. Exemplos:</p><div class="kit-sos-slot"><span>Hoje · 15h</span><span>Unha em gel</span></div><div class="kit-sos-slot"><span>Amanhã · 10h</span><span>Escova</span></div><p>A divulgação fica pronta para clientes da região aproveitarem.</p><div class="kit-sos-actions"><button type="button" data-kit-sos-demo="sos">Tenho um horário vago</button></div></div>
@@ -1136,8 +1120,8 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 </div></details>
 <details class="wc-acc" id="kitValoresOrganizados"><summary>Valores organizados da Recepcionista Automática</summary><div class="wc-acc-body"><div class="kit-prices-organized" aria-label="Valores da Recepcionista Automática da Wallue Conecta">
 <div class="kit-value-block featured"><h3>Comece testando</h3><p>Conheça a divulgação pronta e decida se gostou.</p><p class="kit-value-lines"><span><strong>24 horas grátis</strong> para associados e não associados</span><span><strong>Teste Requinte:</strong> 3 dias por R$ 4,99 para associados e não associados</span></p><div class="kit-teste-lock"><p><strong>Ative suas 24 horas grátis</strong><br>Conheça a Recepcionista e crie sua primeira divulgação.</p><label for="kitTesteEmail">Seu e-mail</label><input type="email" id="kitTesteEmail" autocomplete="email" placeholder="voce@email.com"><label for="kitTesteWhatsApp">Seu WhatsApp</label><input type="tel" id="kitTesteWhatsApp" autocomplete="tel" placeholder="(71) 99999-9999"><button type="button" id="kitAtivarTesteGratis">Ativar 24 horas grátis</button><p class="kit-teste-status" id="kitTesteStatus" role="status"></p></div><button type="button" data-kit-plan="Teste Requinte|3 dias por R$ 4,99 para associados e não associados">Quero o Teste Requinte</button></div>
-<div class="kit-value-block"><h3>Recepcionista Essencial</h3><p>Modelos prontos, calendário da semana, aba “Horário vago em 1 toque”, aba “Cliente sumida”, legenda e mensagem prontas.</p><p class="kit-value-lines"><span><strong>Associados:</strong> R$ 13,99/mês nos 3 primeiros meses · 30 divulgações/mês</span><span><strong>Associados — depois:</strong> R$ 19,99/mês · 60 divulgações/mês</span><span><strong>Não associados:</strong> valor apresentado antes de contratar</span></p><button type="button" data-kit-plan="Recepcionista Essencial|24 horas grátis ou Teste Requinte 3 dias por R$ 4,99|Associados: R$ 13,99/mês nos 3 primeiros meses · 30 divulgações/mês|Associados — depois: R$ 19,99/mês · 60 divulgações/mês|Não associados: valor apresentado antes de contratar">Quero o Recepcionista Essencial</button></div>
-<div class="kit-value-block"><h3>Recepcionista Premium — associados e não associados</h3><p>Tudo do Essencial, com Instagram direto, 5 cards bônus, modelos novos, aba “Mimos no Premium”, aniversário da cliente, aba “Cliente sumida” e aba “Confirmação de amanhã”.</p><p class="kit-value-lines"><span><strong>Associados — 3 primeiros meses:</strong> R$ 22,99/mês · 60 ações + 30 mimos/mês</span><span><strong>Associados — depois:</strong> R$ 28,99/mês · 60 ações + 30 mimos/mês</span><span><strong>Não associados:</strong> valor apresentado antes de contratar</span></p><button type="button" data-kit-plan="Recepcionista Premium — associados e não associados|3 primeiros meses: R$ 22,99/mês · 60 ações + 30 mimos/mês|Depois: R$ 28,99/mês · 60 ações + 30 mimos/mês|Instagram direto + 5 cards bônus">Quero o Recepcionista Premium</button></div>
+<div class="kit-value-block"><h3>Recepcionista Essencial</h3><p class="kit-value-lines"><span><strong>Associados:</strong> R$ 13,99/mês nos 3 primeiros meses · 30 divulgações/mês</span><span><strong>Associados — depois:</strong> R$ 19,99/mês · 60 divulgações/mês</span><span><strong>Não associados:</strong> valor apresentado antes de contratar</span></p><button type="button" data-kit-plan="Recepcionista Essencial|24 horas grátis ou Teste Requinte 3 dias por R$ 4,99|Associados: R$ 13,99/mês nos 3 primeiros meses · 30 divulgações/mês|Associados — depois: R$ 19,99/mês · 60 divulgações/mês|Não associados: valor apresentado antes de contratar">Quero o Recepcionista Essencial</button></div>
+<div class="kit-value-block"><h3>Recepcionista Premium — associados e não associados</h3><p class="kit-value-lines"><span><strong>Associados — 3 primeiros meses:</strong> R$ 22,99/mês · 60 ações + 30 mimos/mês</span><span><strong>Associados — depois:</strong> R$ 28,99/mês · 60 ações + 30 mimos/mês</span><span><strong>Não associados:</strong> valor apresentado antes de contratar</span></p><button type="button" data-kit-plan="Recepcionista Premium — associados e não associados|3 primeiros meses: R$ 22,99/mês · 60 ações + 30 mimos/mês|Depois: R$ 28,99/mês · 60 ações + 30 mimos/mês|Instagram direto + 5 cards bônus">Quero o Recepcionista Premium</button></div>
 <p class="kit-value-note">Pagamento avulso, sem débito automático e com renovação manual. A liberação acontece após a confirmação do pagamento.</p>
 </div>
 </div></details>
@@ -1152,7 +1136,7 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 <p><strong>7. Instagram direto:</strong> Premium, para associados e não associados, tem Instagram direto e +5 cards bônus. Toque em “Enviar card para o Instagram”, escolha o Instagram na tela do celular e confirme a postagem; a legenda fica copiada para colar. Se não abrir, baixe o card, copie a legenda e poste manualmente. Não pedimos senha do Instagram.</p>
 </div>
 </div></details>
-<p class="kit-note">Pagamento avulso, sem débito automático e com renovação manual. A liberação acontece após a confirmação do pagamento. Confira suas referências antes de baixar ou enviar: depois de enviado, o card pode ser encaminhado ou printado.</p>
+<p class="kit-note">Confira suas referências antes de baixar ou enviar: depois de enviado, o card pode ser encaminhado ou printado.</p>
 <p class="kit-message" id="kitPlanMessage" hidden role="status"></p>
 <details class="wc-acc kit-generator-wrap"><summary>Já tenho a Recepcionista — criar meu card</summary><div class="wc-acc-body"><div class="kit-generator" id="kit-generator">
 <h3>Crie sua divulgação</h3>
@@ -1327,7 +1311,7 @@ btn.addEventListener('click',function(){
 </section>
 <section class="wallue-gallery" id="areas-talentos" aria-label="Áreas e talentos da Wallue Conecta">
 <h2>Áreas e talentos que se conectam</h2>
-<p class="wallue-gallery-intro">Deslize e veja as áreas da Wallue Conecta.</p>
+
 <div class="wallue-gallery-track" aria-label="Galeria de áreas da Wallue Conecta">
 <figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/talento.webp.b64" alt="Arte Wallue Conecta com a Ana e a frase Seu talento merece ser visto" width="720" height="950" loading="lazy" decoding="async"><figcaption>Seu talento merece ser visto</figcaption></figure>
 <figure class="wallue-gallery-card"><img data-wallue-b64="/assets-wallue/esteticista.webp.b64" alt="Arte Wallue Conecta sobre esteticistas e novos clientes e oportunidades" width="720" height="720" loading="lazy" decoding="async"><figcaption>Beleza e estética</figcaption></figure>
@@ -1535,7 +1519,7 @@ btn.addEventListener('click',function(){
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Créditos para desbloquear contatos — como funciona e valores</summary><div class="wc-acc-body"><p>1 crédito libera 1 contato.<br>1 crédito: R$ 2,29.<br>15 créditos: R$ 16,99.<br>20 créditos: R$ 25,90.</p></div></details>
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Presente de Natal — como funciona</summary><div class="wc-acc-body"><p>Compre 20 créditos.<br>Ganhe mais 20 de bônus.<br>Use até 31/01/2027.<br>Não acumula.</p></div></details>
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Fique de Olho — benefício do dia</summary><div class="wc-acc-body"><p>Associando-se hoje:<br>Mais R$ 1,99.<br>Leva o curso do dia.<br>Exemplo de hoje: Captação de clientes.<br>Profissional, salão ou empresa: total R$ 18,98.</p><p><a href="#fique-de-olho">Ver o benefício de hoje</a>.</p></div></details>
-<details class="wc-acc valores-acc" name="valores-wallue"><summary>Cursos para empresas — pacotes de acessos</summary><div class="wc-acc-body"><p>1 acesso é 1 colaborador fazendo 1 curso.<br>Exemplo: 3 colaboradores fazendo 1 curso usam 3 acessos.<br>10 colaboradores fazendo 2 cursos usam 20 acessos.<br>Pacote maior: cada acesso sai por menos.<br>1 a 10 acessos: R$ 4,99 cada.<br>20 acessos: R$ 89,90.<br>50 acessos: R$ 199,90.<br>100 acessos: R$ 349,90.<br>200 acessos: R$ 649,90.<br>Associação da empresa: R$ 16,99 por 30 dias.</p><p><a href="#cursos-empresas">Ver cursos para sua equipe</a>.</p></div></details><details class="wc-acc valores-acc" name="valores-wallue"><summary>Recepcionista Automática — como funciona e preços</summary><div class="wc-acc-body"><p>Divulgação pronta.<br>Você escolhe, clica e envia.</p><p><strong>Planos.</strong><br>Requinte.<br>Essencial.<br>Premium.</p><p><strong>Teste grátis:</strong> 24 horas para degustação do cliente, uma única vez.<br>Associado e não associado têm acesso ao teste.</p><p><strong>Requinte:</strong><br>3 dias.<br>R$ 4,99.</p><p><strong>Essencial associado:</strong><br>R$ 13,99/mês nos 3 primeiros meses.<br>Depois, R$ 19,99/mês.</p><p><strong>Premium associado:</strong><br>R$ 22,99/mês nos 3 primeiros meses.<br>Depois, R$ 28,99/mês.</p><p><strong>Ficha de Cuidado:</strong><br>Grátis por 30 dias.<br>Depois, se quiser continuar: mais R$ 4,99.</p><p><a href="#kit-agenda-cheia">Ver valores da Recepcionista</a>.</p></div></details>
+<details class="wc-acc valores-acc" name="valores-wallue"><summary>Cursos para empresas — pacotes de acessos</summary><div class="wc-acc-body"><p>1 acesso é 1 colaborador fazendo 1 curso. Pacote maior: cada acesso sai por menos.<br>1 a 10 acessos: R$ 4,99 cada.<br>20 acessos: R$ 89,90 (R$ 4,50 por acesso).<br>50 acessos: R$ 199,90 (R$ 4,00 por acesso).<br>100 acessos: R$ 349,90 (R$ 3,50 por acesso).<br>200 acessos: R$ 649,90 (R$ 3,25 por acesso).<br>Associação da empresa: R$ 16,99 por 30 dias.</p><p><a href="#cursos-empresas">Ver cursos para sua equipe</a>.</p></div></details><details class="wc-acc valores-acc" name="valores-wallue"><summary>Recepcionista Automática — como funciona e preços</summary><div class="wc-acc-body"><p><strong>Teste grátis:</strong> 24 horas para degustação do cliente, uma única vez.<br>Associado e não associado têm acesso ao teste.</p><p><strong>Requinte:</strong><br>3 dias.<br>R$ 4,99.</p><p><strong>Essencial associado:</strong><br>R$ 13,99/mês nos 3 primeiros meses.<br>Depois, R$ 19,99/mês.</p><p><strong>Premium associado:</strong><br>R$ 22,99/mês nos 3 primeiros meses.<br>Depois, R$ 28,99/mês.</p><p><strong>Ficha de Cuidado:</strong><br>Grátis por 30 dias.<br>Depois, se quiser continuar: mais R$ 4,99.</p><p><a href="#kit-agenda-cheia">Ver valores da Recepcionista</a>.</p></div></details>
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Cursos profissionalizantes — como funciona e valores</summary><div class="wc-acc-body"><p>Escolha o curso.<br>Veja o valor antes de comprar.<br>Só o Intensivo de Primeiros Socorros: R$ 9,99, com checklist prático de bônus.<br>Comprando Cuidador completo, Babá ou Home Care, acrescente o Intensivo por + R$ 5,99.</p><p><a href="#cursos-wallue">Ver cursos e valores</a>.</p></div></details>
 </div>
 <script>(()=>{const itens=document.querySelectorAll('#valores-wallue .valores-acc');itens.forEach(item=>item.addEventListener('toggle',()=>{if(!item.open)return;itens.forEach(outro=>{if(outro!==item)outro.open=false;});}));})();</script>
