@@ -554,6 +554,24 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <p>Este pacote é um <strong>brinde do pacote para empresas</strong>, para valorizar quem cuida de todos os dias.</p>
 </div>
 </details>
+<h3>Cadastro prévio da empresa</h3>
+<p>Primeiro, a empresa faz o cadastro com o <strong>CNPJ</strong>, diz <strong>quantos colaboradores</strong> vão estudar e escolhe <strong>quais cursos</strong> quer liberar para a equipe.</p>
+<p>Cada colaborador terá a <strong>própria conta na plataforma, vinculada ao CNPJ da empresa</strong>. O link externo é só o convite para ele ativar a conta dele. Assim, o curso, o progresso e o certificado ficam no nome de cada colaborador.</p>
+<div style="background:#FFF9F1;border:2px solid #E8D7B8;border-radius:18px;padding:18px;margin:16px 0">
+<p style="margin-top:0"><strong>Veja como fica o cadastro prévio:</strong></p>
+<label style="display:block;font-weight:700;margin-bottom:6px">Nome da empresa</label>
+<input type="text" placeholder="Ex.: Limpeza Boa Ltda" autocomplete="off" style="width:100%;padding:12px;border:1px solid #C99A45;border-radius:12px;font-size:16px;box-sizing:border-box;margin-bottom:12px">
+<label style="display:block;font-weight:700;margin-bottom:6px">CNPJ da empresa</label>
+<input type="text" inputmode="numeric" placeholder="00.000.000/0000-00" autocomplete="off" style="width:100%;padding:12px;border:1px solid #C99A45;border-radius:12px;font-size:16px;box-sizing:border-box;margin-bottom:12px">
+<label style="display:block;font-weight:700;margin-bottom:6px">Quantos colaboradores vão estudar?</label>
+<input type="number" min="1" placeholder="Ex.: 10" style="width:100%;padding:12px;border:1px solid #C99A45;border-radius:12px;font-size:16px;box-sizing:border-box;margin-bottom:12px">
+<p style="font-weight:700;margin:0 0 8px">Quais cursos liberar para a equipe?</p>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-bottom:8px"><input type="checkbox" style="width:22px;height:22px;flex:0 0 auto"> <span>Serviços Gerais</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-bottom:8px"><input type="checkbox" style="width:22px;height:22px;flex:0 0 auto"> <span>Diarista profissional</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-bottom:12px"><input type="checkbox" style="width:22px;height:22px;flex:0 0 auto"> <span>Intensivo de Primeiros Socorros</span></label>
+<button type="button" class="ec-cta" onclick="this.nextElementSibling.hidden=false">Ver como fica</button>
+<p hidden style="margin:12px 0 0">Demonstração: nesta tela, nada é enviado nem guardado. No uso real, a empresa confirma o cadastro, compra os acessos e cada colaborador ativa a própria conta pelo convite.</p>
+</div>
 <h3>Pacotes para empresa associada</h3>
 <ul class="ec-lines">
 <li><strong>1 a 10 acessos: R$ 4,99 cada</strong>Para começar com poucos colaboradores.</li>
@@ -568,7 +586,7 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <p><strong>Total para começar: R$ 21,98.</strong></p>
 <p>10 colaboradores em 1 curso: 10 acessos por R$ 49,90.</p>
 <p>10 colaboradores em 2 cursos: pacote de 20 acessos por R$ 89,90.</p>
-<p class="ec-note">Cada colaborador entra com o próprio cadastro. O certificado sai somente depois que ele concluir o curso. Pagamento avulso, sem débito automático.</p>
+<p class="ec-note">Cada colaborador entra com a própria conta, vinculada ao CNPJ da empresa. O certificado sai somente depois que ele concluir o curso inteiro. Pagamento avulso, sem débito automático.</p>
 <p><button type="button" class="ec-cta" onclick="document.getElementById('openSignupButton').click()">Associar empresa e comprar acessos</button></p>
 </div>
 </div>
@@ -578,6 +596,20 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <p class="kit-merchan"><strong>Você já conhece a novidade da Wallue Conecta? Chegou a Recepcionista Automática: sua divulgação pronta em poucos cliques. Você escolhe, clica e envia.</strong></p>
 <p style="text-align:center"><button type="button" class="wc-merch-btn" aria-expanded="false">Ver como funciona a Recepcionista</button></p>
 <div class="wc-merch-acc" hidden>
+<details class="wc-acc"><summary>Por que contratar a Recepcionista Automática?</summary><div class="wc-acc-body">
+<p>Ela organiza o seu dia e deixa a divulgação pronta. Você escolhe, clica e envia.</p>
+<ul>
+<li><strong>Agenda:</strong> seus horários organizados, sem depender só da memória.</li>
+<li><strong>Lembrete de horário vago:</strong> você avisa a cliente certa e tenta preencher o espaço livre.</li>
+<li><strong>Informações do dia:</strong> o que você precisa ver hoje, num lugar só.</li>
+<li><strong>Checklist:</strong> uma listinha simples do que fazer, para não esquecer nada.</li>
+<li><strong>Divulgação pronta:</strong> card, legenda e mensagem preparados para você enviar.</li>
+<li><strong>Ficha de Cuidado:</strong> a cliente preenche pelo link e a ficha volta para você acompanhar com carinho.</li>
+<li><strong>Cliente sumida e mimos:</strong> mensagens prontas para chamar de volta, conforme o seu plano.</li>
+</ul>
+<p>Os valores de cada plano ficam em “Valores organizados”, para você comparar com calma.</p>
+</div></details>
+
 
 <p class="kit-merchan" style="margin-top:14px"><strong>Veja como funciona:</strong> escolha o modelo pronto, coloque a foto do seu trabalho, baixe o card ou leve para o seu Instagram e confirme a postagem. Legenda e mensagem já vêm preparadas — você escolhe, clica e envia.</p>
 <h2>Você já imaginou deixar a sua divulgação pronta em poucos cliques?</h2>
@@ -861,7 +893,7 @@ window.__wcMostrarTema=function(i){mostrar(i);clearInterval(timer);timer=null;};
 function carregarImg(id,url){fetch(url).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);document.getElementById(id).src=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));}).catch(function(){});}
 btn.addEventListener('click',function(){setTimeout(function(){if(box.hidden){clearInterval(timer);timer=null;return;}if(!carregado){carregado=true;carregarImg('wcRolagemNatureza','/assets-wallue/mensagem-ana-natureza-mar.jpg.b64');carregarImg('wcRolagemMassagem','/assets-wallue/mensagem-ana-massagem-rosto.jpg.b64');}if(window.__wcTemaIndice!=null){mostrar(window.__wcTemaIndice);clearInterval(timer);timer=null;}else{mostrar(0);clearInterval(timer);timer=setInterval(avancar,5000);}},50);});
 })();</script>
-<details class="wc-acc" id="ficha-cuidado"><summary>Ficha de cuidado da cliente — teste grátis por 3 meses</summary><div class="wc-acc-body">
+<details class="wc-acc" id="ficha-cuidado"><summary>Ficha de cuidado da cliente — grátis por 30 dias</summary><div class="wc-acc-body">
 <div style="max-width:460px;margin:0 auto;text-align:left;background:#fff9f1;border:2px solid #c99a45;border-radius:18px;padding:18px">
 <p class="kit-merchan" style="margin-top:0"><strong>Um link único para você enviar à sua cliente.</strong> Ela conta o que quer, o dia e o horário. Você acompanha manutenção, ajuste e o que ficou guardado para o momento dela — e chama com carinho, sem pressionar.</p>
 <p style="font-weight:700;color:#2d0e35">1. Sua área</p>
@@ -899,7 +931,7 @@ btn.addEventListener('click',function(){setTimeout(function(){if(box.hidden){cle
 <div id="fichaResumo" aria-live="polite" style="background:#2d0e35;color:#fff9f1;border-radius:18px;padding:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word"></div>
 <p style="margin:14px 0 6px;font-weight:700;color:#2d0e35">Lembrete carinhoso, pronto para editar</p>
 <textarea id="fichaLembrete" rows="3" style="width:100%;padding:12px;border:1px solid #c99a45;border-radius:12px;font-size:16px;box-sizing:border-box;resize:vertical"></textarea>
-<p style="font-size:14px;color:#4a1b50;line-height:1.5">Teste gratuito por 3 meses dentro da Recepcionista Automática. Só a profissional escolhida vê a ficha, com autorização da cliente. Sem diagnóstico e sem promessa de resultado. Nesta demonstração, nada é enviado nem guardado no servidor.</p>
+<p style="font-size:14px;color:#4a1b50;line-height:1.5">Grátis por 30 dias dentro da Recepcionista Automática. Depois, se você quiser continuar com a Ficha na sua Recepcionista, o acréscimo é de R$ 4,99. Só a profissional escolhida vê a ficha, com autorização da cliente. Sem diagnóstico e sem promessa de resultado. Nesta demonstração, nada é enviado nem guardado no servidor.</p>
 </div>
 </div></details>
 <script>(function(){
@@ -977,7 +1009,7 @@ if(location.hash==='#ficha-cuidado'){var d=document.getElementById('ficha-cuidad
 <p style="font-weight:700;color:#2d0e35;margin-top:18px">3. Sua agenda — clientes e cuidados</p>
 <div id="agendaLista" aria-live="polite"></div>
 <p style="margin:12px 0 0;text-align:center"><button type="button" id="agendaLimpar" style="padding:10px 14px;border-radius:999px;border:2px solid #c99a45;background:#fff;color:#2d0e35;font-size:15px;font-weight:700">Limpar demonstração</button></p>
-<p style="font-size:14px;color:#4a1b50;line-height:1.5">Demonstração nesta tela: nenhum WhatsApp é enviado de verdade e nada fica guardado no servidor ainda. O WhatsApp da cliente fica só na sua área, nunca na busca nem no perfil público. Teste gratuito por 3 meses dentro da Recepcionista Automática.</p>
+<p style="font-size:14px;color:#4a1b50;line-height:1.5">Demonstração nesta tela: nenhum WhatsApp é enviado de verdade e nada fica guardado no servidor ainda. O WhatsApp da cliente fica só na sua área, nunca na busca nem no perfil público. Ficha de Cuidado grátis por 30 dias. Depois, se quiser continuar, acréscimo de R$ 4,99 na sua Recepcionista.</p>
 </div>
 </div></details>
 <script>(function(){
@@ -1183,7 +1215,7 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 <div class="wc-entrada" id="entrada-ja-sabe">
 <button class="wc-entrada-btn" id="entradaJaSabeBtn" type="button" aria-expanded="false" aria-controls="entradaJaSabePanel">Ana pergunta e você responde da Wallue Conecta<small>São 8 perguntinhas da vida real. Exemplo: Diarista profissional.</small></button>
 <div class="wc-entrada-panel" id="entradaJaSabePanel" hidden>
-<div class="wc-entrada-head"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana da Wallue Conecta"><div><h3>Ana pergunta e você responde da Wallue Conecta</h3><p>Não é prova para reprovar ninguém. É para reconhecer o que você já sabe e mostrar o que vale reforçar.</p></div></div>
+<div class="wc-entrada-head"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana da Wallue Conecta"><div><h3>Ana pergunta e você responde da Wallue Conecta</h3><p>Não é prova para reprovar ninguém. É para reconhecer o que você já sabe e mostrar o que vale reforçar. As perguntinhas cuidam da sua segurança e foram montadas buscando orientações de fontes oficiais brasileiras. O resultado é só orientação de estudo: não trava nenhuma aula e não envergonha quem está começando.</p></div></div>
 <div id="entradaJaSabeQuiz" aria-live="polite"></div>
 </div>
 </div>
@@ -1192,14 +1224,14 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 var btn=document.getElementById('entradaJaSabeBtn'),panel=document.getElementById('entradaJaSabePanel'),quiz=document.getElementById('entradaJaSabeQuiz');
 if(!btn||!panel||!quiz)return;
 var perguntas=[
-{t:'A cliente pediu para limpar o banheiro, mas o produto certo acabou. O que você faz?',a:'Aviso a cliente e só uso um produto certo para aquele lugar.',b:'Misturo os produtos que tiverem na casa para ficar mais forte.',c:'Uso qualquer produto, porque banheiro é tudo igual.',s:'produtos e comunicação',seg:false},
-{t:'Você não conhece o piso da casa e ele parece delicado. O que você faz?',a:'Pergunto à cliente e testo com cuidado em um cantinho.',b:'Passo o produto mais forte para limpar rápido.',c:'Esfrego com força até sair toda a sujeira.',s:'cuidado com pisos e superfícies',seg:true},
-{t:'No meio do serviço, a cliente pede uma tarefa que não estava combinada. O que você faz?',a:'Converso antes sobre tempo e valor, com respeito.',b:'Faço correndo, mesmo atrasando o restante.',c:'Recuso sem explicar nada.',s:'combinado, tempo e orçamento',seg:false},
-{t:'Sem querer, você quebra um objeto da cliente. O que você faz?',a:'Aviso na hora, peço desculpas e combino como resolver.',b:'Escondo o objeto para ela não perceber.',c:'Digo que já estava quebrado.',s:'confiança e responsabilidade',seg:false},
-{t:'O ônibus atrasou e você vai chegar depois do horário. O que você faz?',a:'Aviso antes, explico e combino o novo horário.',b:'Chego sem avisar, quando der.',c:'Não vou e deixo para falar outro dia.',s:'pontualidade e aviso',seg:false},
-{t:'Um produto tem cheiro muito forte e você começa a se sentir mal. O que você faz?',a:'Paro, ventilo o lugar, saio dali e peço ajuda se precisar.',b:'Continuo trabalhando para terminar logo.',c:'Misturo outro produto para tirar o cheiro.',s:'segurança com produtos',seg:true},
-{t:'A casa tem muitos cômodos e pouco tempo. Como você começa?',a:'Combino as prioridades com a cliente e sigo uma ordem.',b:'Começo por qualquer lugar e vou mudando toda hora.',c:'Limpo só onde a sujeira aparece mais.',s:'ordem e prioridade do serviço',seg:false},
-{t:'Você terminou o serviço. Qual é o melhor fechamento?',a:'Confiro com a cliente, agradeço e deixo o retorno combinado se ela quiser.',b:'Saio rápido, sem conferir nada.',c:'Pressiono a cliente para marcar de novo.',s:'conferência e fidelização',seg:false}
+{t:'A cliente pede para misturar água sanitária com outro produto para limpar mais forte. O que você faz?',a:'Não misturo. Explico com respeito que misturar produto pode fazer mal e uso um produto só, do jeito certo.',b:'Misturo, porque quanto mais forte, melhor limpa.',c:'Misturo só um pouquinho, sem avisar.',s:'nunca misturar produtos de limpeza',seg:true},
+{t:'Você achou um produto sem conhecer. Qual é o primeiro cuidado?',a:'Leio o rótulo, uso luva e pergunto à cliente antes de usar.',b:'Uso direto, porque produto de limpeza é tudo igual.',c:'Cheira forte, então deve limpar bem.',s:'ler o rótulo e usar luva',seg:true},
+{t:'Um produto tem cheiro muito forte e você começa a se sentir mal. O que você faz?',a:'Paro, ventilo o lugar, saio dali e peço ajuda se precisar.',b:'Continuo trabalhando para terminar logo.',c:'Misturo outro produto para tirar o cheiro.',s:'parar e sair do lugar quando o produto faz mal',seg:true},
+{t:'Na casa, um produto de limpeza está guardado numa garrafa de refrigerante. O que você faz?',a:'Não uso assim. Aviso a cliente que produto precisa ficar na embalagem original, longe de criança.',b:'Uso do mesmo jeito, porque eu sei o que é.',c:'Passo para outra garrafa de bebida e guardo.',s:'produto só na embalagem original, longe de criança',seg:true},
+{t:'Você não conhece o piso da casa e ele parece delicado. O que você faz?',a:'Pergunto à cliente e testo com cuidado em um cantinho.',b:'Passo o produto mais forte para limpar rápido.',c:'Esfrego com força até sair toda a sujeira.',s:'cuidado com pisos e superfícies',seg:false},
+{t:'Para limpar uma janela alta, só tem uma cadeira bamba. O que você faz?',a:'Não arrisco. Combino com a cliente um jeito seguro ou deixo essa parte para outro momento.',b:'Subo na cadeira mesmo, segurando na parede.',c:'Peço para a criança segurar a cadeira.',s:'não arriscar em altura sem segurança',seg:true},
+{t:'Tem criança pequena na casa e os produtos estão no chão, ao alcance dela. O que você faz?',a:'Guardo os produtos fechados, fora do alcance da criança, e aviso a responsável.',b:'Deixo onde está, porque a criança está acostumada.',c:'Escondo atrás da porta, no chão mesmo.',s:'guardar produto longe de criança',seg:true},
+{t:'A mesma casa chama você mais de 2 dias por semana, toda semana. O que vale fazer?',a:'Conversar e deixar o combinado registrado, porque trabalho contínuo na mesma casa tem direitos e regras próprias.',b:'Aceitar tudo sem conversar, para não perder o serviço.',c:'Trabalhar sem horário combinado e sem registro nenhum.',s:'combinado registrado e direitos do trabalho doméstico',seg:false}
 ];
 var atual=0,acertos=[],reforcar=[],segurancaReforcar=false;
 function limpar(){quiz.innerHTML='';}
@@ -1235,7 +1267,7 @@ function mostrarResultado(){
  if(reforcar.length)lista('Vale reforçar no curso:',reforcar);
  else{var ok=document.createElement('p');ok.textContent='Você escolheu bem nas situações de hoje. Mesmo assim, a revisão de segurança continua importante.';box.appendChild(ok);}
  var nota=document.createElement('div');nota.className='wc-entrada-note';
- nota.textContent=(segurancaReforcar?'A parte de segurança precisa de reforço e nunca é pulada. ':'A parte de segurança nunca é pulada. ')+'Você pode começar do início ou fazer a revisão rápida dos pontos que precisam de reforço. O certificado sai só depois de concluir o curso inteiro.';
+ nota.textContent=(segurancaReforcar?'A parte de segurança precisa de reforço e nunca é pulada. ':'A parte de segurança nunca é pulada. ')+'Este resultado é só orientação de estudo. Ele não trava nenhuma aula. Você pode começar do início ou fazer a revisão rápida dos pontos que precisam de reforço. O certificado sai só depois de concluir o curso inteiro.';
  box.appendChild(nota);
  var again=document.createElement('button');again.type='button';again.className='wc-entrada-restart';again.textContent='Responder de novo';
  again.addEventListener('click',function(){atual=0;acertos=[];reforcar=[];segurancaReforcar=false;mostrarPergunta();});
@@ -1490,7 +1522,7 @@ btn.addEventListener('click',function(){
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Créditos para desbloquear contatos — como funciona e valores</summary><div class="wc-acc-body"><p>1 crédito libera 1 contato.<br>1 crédito: R$ 2,29.<br>15 créditos: R$ 16,99.<br>20 créditos: R$ 25,90.</p></div></details>
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Presente de Natal — como funciona</summary><div class="wc-acc-body"><p>Compre 20 créditos.<br>Ganhe mais 20 de bônus.<br>Use até 31/01/2027.<br>Não acumula.</p></div></details>
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Fique de Olho — benefício do dia</summary><div class="wc-acc-body"><p>Associando-se hoje:<br>Mais R$ 1,99.<br>Leva o curso do dia.<br>Exemplo de hoje: Captação de clientes.<br>Profissional, salão ou empresa: total R$ 18,98.</p><p><a href="#fique-de-olho">Ver o benefício de hoje</a>.</p></div></details>
-<details class="wc-acc valores-acc" name="valores-wallue"><summary>Cursos para empresas — pacotes de acessos</summary><div class="wc-acc-body"><p>1 acesso é 1 colaborador fazendo 1 curso.<br>Exemplo: 3 colaboradores fazendo 1 curso usam 3 acessos.<br>10 colaboradores fazendo 2 cursos usam 20 acessos.<br>Pacote maior: cada acesso sai por menos.<br>1 a 10 acessos: R$ 4,99 cada.<br>20 acessos: R$ 89,90.<br>50 acessos: R$ 199,90.<br>100 acessos: R$ 349,90.<br>200 acessos: R$ 649,90.<br>Empresa associada: R$ 16,99 por 30 dias.</p><p><a href="#cursos-empresas">Ver cursos para sua equipe</a>.</p></div></details><details class="wc-acc valores-acc" name="valores-wallue"><summary>Recepcionista Automática — como funciona e preços</summary><div class="wc-acc-body"><p>Divulgação pronta.<br>Você escolhe, clica e envia.</p><p><strong>Planos.</strong><br>Requinte.<br>Essencial.<br>Premium.</p><p><strong>Teste grátis:</strong> 24 horas para degustação do cliente, uma única vez.<br>Associado e não associado têm acesso ao teste.</p><p><strong>Requinte:</strong><br>3 dias.<br>R$ 2,99.</p><p><strong>Essencial associado:</strong><br>R$ 13,99/mês nos 3 primeiros meses.<br>Depois, R$ 19,99/mês.</p><p><strong>Premium associado:</strong><br>R$ 22,99/mês nos 3 primeiros meses.<br>Depois, R$ 28,99/mês.</p><p><a href="#kit-agenda-cheia">Ver valores da Recepcionista</a>.</p></div></details>
+<details class="wc-acc valores-acc" name="valores-wallue"><summary>Cursos para empresas — pacotes de acessos</summary><div class="wc-acc-body"><p>1 acesso é 1 colaborador fazendo 1 curso.<br>Exemplo: 3 colaboradores fazendo 1 curso usam 3 acessos.<br>10 colaboradores fazendo 2 cursos usam 20 acessos.<br>Pacote maior: cada acesso sai por menos.<br>1 a 10 acessos: R$ 4,99 cada.<br>20 acessos: R$ 89,90.<br>50 acessos: R$ 199,90.<br>100 acessos: R$ 349,90.<br>200 acessos: R$ 649,90.<br>Empresa associada: R$ 16,99 por 30 dias.</p><p><a href="#cursos-empresas">Ver cursos para sua equipe</a>.</p></div></details><details class="wc-acc valores-acc" name="valores-wallue"><summary>Recepcionista Automática — como funciona e preços</summary><div class="wc-acc-body"><p>Divulgação pronta.<br>Você escolhe, clica e envia.</p><p><strong>Planos.</strong><br>Requinte.<br>Essencial.<br>Premium.</p><p><strong>Teste grátis:</strong> 24 horas para degustação do cliente, uma única vez.<br>Associado e não associado têm acesso ao teste.</p><p><strong>Requinte:</strong><br>3 dias.<br>R$ 2,99.</p><p><strong>Essencial associado:</strong><br>R$ 13,99/mês nos 3 primeiros meses.<br>Depois, R$ 19,99/mês.</p><p><strong>Premium associado:</strong><br>R$ 22,99/mês nos 3 primeiros meses.<br>Depois, R$ 28,99/mês.</p><p><strong>Ficha de Cuidado:</strong><br>Grátis por 30 dias.<br>Depois, se quiser continuar: mais R$ 4,99.</p><p><a href="#kit-agenda-cheia">Ver valores da Recepcionista</a>.</p></div></details>
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Cursos profissionalizantes — como funciona e valores</summary><div class="wc-acc-body"><p>Escolha o curso.<br>Veja o valor antes de comprar.<br>Só o Intensivo de Primeiros Socorros: R$ 9,99, com checklist prático de bônus.<br>Comprando Cuidador completo, Babá ou Home Care, acrescente o Intensivo por + R$ 5,99.</p><p><a href="#cursos-wallue">Ver cursos e valores</a>.</p></div></details>
 </div>
 <script>(()=>{const itens=document.querySelectorAll('#valores-wallue .valores-acc');itens.forEach(item=>item.addEventListener('toggle',()=>{if(!item.open)return;itens.forEach(outro=>{if(outro!==item)outro.open=false;});}));})();</script>
@@ -1561,6 +1593,7 @@ btn.addEventListener('click',function(){
   <details name="wallue-faq"><summary>Como começo a testar?</summary><p>Associado e não associado têm acesso ao teste. Você tem 24 horas grátis uma única vez. Depois, pode usar o Teste Requinte, de 3 dias por R$ 2,99, ou escolher o plano que combina com você.</p></details>
   <details name="wallue-faq" data-wallue-app><summary>Preciso de outro cadastro para usar o aplicativo?</summary><p>Não. É um aplicativo só, com o mesmo login da plataforma: agenda, clientes, Ficha de Cuidado, Recepcionista Automática, cursos e créditos ficam na sua área. Associados e não associados podem contratar os benefícios; o associado paga menos. Pagamento avulso, sem débito automático e com renovação manual.</p></details>
   <details name="wallue-faq"><summary>Quanto custa a Recepcionista?</summary><p>Essencial para associados: R$ 13,99/mês nos 3 primeiros meses e R$ 19,99/mês depois. Premium para associados: R$ 22,99/mês nos 3 primeiros meses e R$ 28,99/mês depois. Não associado também pode contratar Essencial e Premium. Pagamento avulso, sem débito automático e com renovação manual.</p></details>
+  <details name="wallue-faq"><summary>A Ficha de Cuidado é grátis?</summary><p>Sim, por 30 dias dentro da Recepcionista Automática. Depois desse prazo, se a profissional quiser continuar com a Ficha na Recepcionista dela, o acréscimo é de R$ 4,99. Pagamento avulso, sem débito automático.</p></details>
   <details name="wallue-faq"><summary>Quais são as cotas?</summary><p>Essencial: 30 divulgações por mês nos 3 primeiros meses e 60 por mês depois. Premium: 60 ações + 30 mimos por mês, para associados e não associados.</p></details>
   <details name="wallue-faq"><summary>A Recepcionista envia sozinha?</summary><p>Ela deixa card, legenda e mensagem prontos. Você escolhe, confere e envia. Nunca pedimos senha do Instagram ou do WhatsApp.</p></details>
   <details name="wallue-faq"><summary>O botão de contato direto libera WhatsApp grátis?</summary><p>Não. O contato continua sendo desbloqueado com 1 crédito, para associados e não associados.</p></details>
