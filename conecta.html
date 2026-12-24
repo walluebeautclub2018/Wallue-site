@@ -269,7 +269,29 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,selec
 .hero-topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.hero-topics span{padding:7px 11px;border:1px solid #c99a45;border-radius:999px;background:#fff9f1;color:#4a1b50;font-weight:800;font-size:13px}
 .wallue-gallery-card img{aspect-ratio:580/514;object-fit:cover;background:linear-gradient(150deg,#2d0e35,#4a1b50);color:transparent;font-size:0}
 .kit-generator-wrap{max-width:980px;margin:18px auto}
-</style></head>
+</style>
+<style>
+.wc-entrada{max-width:900px;margin:18px auto 24px;text-align:left}
+.wc-entrada-btn{width:100%;border:2px solid #C99A45;border-radius:18px;background:linear-gradient(135deg,#2D0E35,#4A1B50);color:#FFF9F1;padding:18px;font:700 19px/1.35 Arial,sans-serif;cursor:pointer}
+.wc-entrada-btn small{display:block;margin-top:5px;color:#F6E2A6;font-size:15px;font-weight:400}
+.wc-entrada-panel{margin-top:10px;border:1px solid #e7d6b8;border-radius:18px;background:#FFF9F1;color:#2D0E35;padding:20px}
+.wc-entrada-panel[hidden]{display:none}
+.wc-entrada-head{display:flex;gap:14px;align-items:center}
+.wc-entrada-head img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:3px solid #C99A45;flex:0 0 auto}
+.wc-entrada-head h3{margin:0 0 4px;color:#2D0E35;font-size:23px}
+.wc-entrada-head p{margin:0;color:#4A1B50}
+.wc-entrada-progress{margin:18px 0 8px;color:#4A1B50;font-weight:700}
+.wc-entrada-q{font-size:20px;font-weight:700;line-height:1.4;margin:8px 0 14px}
+.wc-entrada-options{display:grid;gap:10px}
+.wc-entrada-option{width:100%;text-align:left;border:1px solid #d9c5e2;border-radius:14px;background:#fff;color:#2D0E35;padding:15px 16px;font:16px/1.45 Arial,sans-serif;cursor:pointer}
+.wc-entrada-option:focus-visible,.wc-entrada-btn:focus-visible,.wc-entrada-restart:focus-visible{outline:3px solid #C99A45;outline-offset:2px}
+.wc-entrada-result h4{margin:18px 0 8px;color:#2D0E35;font-size:20px}
+.wc-entrada-result ul{margin:8px 0;padding-left:22px}
+.wc-entrada-note{background:#f7ebdd;border-left:5px solid #C99A45;border-radius:10px;padding:13px 15px;margin-top:16px}
+.wc-entrada-restart{margin-top:16px;border:0;border-radius:999px;background:#4A1B50;color:#FFF9F1;padding:13px 20px;font:700 16px Arial,sans-serif;cursor:pointer}
+@media(max-width:600px){.wc-entrada-panel{padding:17px 15px}.wc-entrada-head{align-items:flex-start}.wc-entrada-head img{width:60px;height:60px}.wc-entrada-btn{font-size:18px}}
+</style>
+</head>
 <body>
 <header><strong>WALLUE CONECTA</strong><span>Conexões que transformam</span></header>
 <main>
@@ -1149,6 +1171,76 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 <h2>Cursos profissionalizantes</h2>
 <p class="merch-intro">Cursos práticos para aprender no celular e valorizar seu trabalho.</p>
 <p>Você recebe 5 videoaulas, PDF completo, checklist, modelos para copiar, material bônus e certificado de conclusão.</p>
+
+<div class="wc-entrada" id="entrada-ja-sabe">
+<button class="wc-entrada-btn" id="entradaJaSabeBtn" type="button" aria-expanded="false" aria-controls="entradaJaSabePanel">Entrada pelo que ela já sabe<small>A Ana faz 8 perguntinhas da vida real. Exemplo: Diarista profissional.</small></button>
+<div class="wc-entrada-panel" id="entradaJaSabePanel" hidden>
+<div class="wc-entrada-head"><img data-wallue-b64="/assets-wallue/ana-abertura.webp.b64" alt="Ana da Wallue Conecta"><div><h3>A Ana pergunta, você escolhe</h3><p>Não é prova para reprovar ninguém. É para reconhecer o que você já sabe e mostrar o que vale reforçar.</p></div></div>
+<div id="entradaJaSabeQuiz" aria-live="polite"></div>
+</div>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('entradaJaSabeBtn'),panel=document.getElementById('entradaJaSabePanel'),quiz=document.getElementById('entradaJaSabeQuiz');
+if(!btn||!panel||!quiz)return;
+var perguntas=[
+{t:'A cliente pediu para limpar o banheiro, mas o produto certo acabou. O que você faz?',a:'Aviso a cliente e só uso um produto certo para aquele lugar.',b:'Misturo os produtos que tiverem na casa para ficar mais forte.',c:'Uso qualquer produto, porque banheiro é tudo igual.',s:'produtos e comunicação',seg:false},
+{t:'Você não conhece o piso da casa e ele parece delicado. O que você faz?',a:'Pergunto à cliente e testo com cuidado em um cantinho.',b:'Passo o produto mais forte para limpar rápido.',c:'Esfrego com força até sair toda a sujeira.',s:'cuidado com pisos e superfícies',seg:true},
+{t:'No meio do serviço, a cliente pede uma tarefa que não estava combinada. O que você faz?',a:'Converso antes sobre tempo e valor, com respeito.',b:'Faço correndo, mesmo atrasando o restante.',c:'Recuso sem explicar nada.',s:'combinado, tempo e orçamento',seg:false},
+{t:'Sem querer, você quebra um objeto da cliente. O que você faz?',a:'Aviso na hora, peço desculpas e combino como resolver.',b:'Escondo o objeto para ela não perceber.',c:'Digo que já estava quebrado.',s:'confiança e responsabilidade',seg:false},
+{t:'O ônibus atrasou e você vai chegar depois do horário. O que você faz?',a:'Aviso antes, explico e combino o novo horário.',b:'Chego sem avisar, quando der.',c:'Não vou e deixo para falar outro dia.',s:'pontualidade e aviso',seg:false},
+{t:'Um produto tem cheiro muito forte e você começa a se sentir mal. O que você faz?',a:'Paro, ventilo o lugar, saio dali e peço ajuda se precisar.',b:'Continuo trabalhando para terminar logo.',c:'Misturo outro produto para tirar o cheiro.',s:'segurança com produtos',seg:true},
+{t:'A casa tem muitos cômodos e pouco tempo. Como você começa?',a:'Combino as prioridades com a cliente e sigo uma ordem.',b:'Começo por qualquer lugar e vou mudando toda hora.',c:'Limpo só onde a sujeira aparece mais.',s:'ordem e prioridade do serviço',seg:false},
+{t:'Você terminou o serviço. Qual é o melhor fechamento?',a:'Confiro com a cliente, agradeço e deixo o retorno combinado se ela quiser.',b:'Saio rápido, sem conferir nada.',c:'Pressiono a cliente para marcar de novo.',s:'conferência e fidelização',seg:false}
+];
+var atual=0,acertos=[],reforcar=[],segurancaReforcar=false;
+function limpar(){quiz.innerHTML='';}
+function mostrarPergunta(){
+ limpar();
+ var q=perguntas[atual];
+ var prog=document.createElement('p');prog.className='wc-entrada-progress';prog.textContent='Pergunta '+(atual+1)+' de 8';quiz.appendChild(prog);
+ var titulo=document.createElement('p');titulo.className='wc-entrada-q';titulo.textContent=q.t;quiz.appendChild(titulo);
+ var box=document.createElement('div');box.className='wc-entrada-options';
+ [q.a,q.b,q.c].forEach(function(texto,i){
+  var op=document.createElement('button');op.type='button';op.className='wc-entrada-option';op.textContent=texto;
+  op.addEventListener('click',function(){
+   if(i===0){if(acertos.indexOf(q.s)<0)acertos.push(q.s);}
+   else{if(reforcar.indexOf(q.s)<0)reforcar.push(q.s);if(q.seg)segurancaReforcar=true;}
+   atual++;if(atual<perguntas.length)mostrarPergunta();else mostrarResultado();
+  });
+  box.appendChild(op);
+ });
+ quiz.appendChild(box);
+}
+function lista(titulo,itens){
+ var h=document.createElement('h4');h.textContent=titulo;quiz.appendChild(h);
+ var ul=document.createElement('ul');
+ itens.forEach(function(item){var li=document.createElement('li');li.textContent=item;ul.appendChild(li);});
+ quiz.appendChild(ul);
+}
+function mostrarResultado(){
+ limpar();
+ var box=document.createElement('div');box.className='wc-entrada-result';quiz.appendChild(box);
+ var titulo=document.createElement('p');titulo.className='wc-entrada-q';titulo.textContent='Você já sabe isto. Precisa reforçar aquilo.';box.appendChild(titulo);
+ var intro=document.createElement('p');intro.textContent='Obrigada por responder. Seu saber tem valor. O curso ajuda a organizar esse saber e completar o que falta.';box.appendChild(intro);
+ if(acertos.length)lista('Você já sabe:',acertos);
+ if(reforcar.length)lista('Vale reforçar no curso:',reforcar);
+ else{var ok=document.createElement('p');ok.textContent='Você escolheu bem nas situações de hoje. Mesmo assim, a revisão de segurança continua importante.';box.appendChild(ok);}
+ var nota=document.createElement('div');nota.className='wc-entrada-note';
+ nota.textContent=(segurancaReforcar?'A parte de segurança precisa de reforço e nunca é pulada. ':'A parte de segurança nunca é pulada. ')+'Você pode começar do início ou fazer a revisão rápida dos pontos que precisam de reforço. O certificado sai só depois de concluir o curso inteiro.';
+ box.appendChild(nota);
+ var again=document.createElement('button');again.type='button';again.className='wc-entrada-restart';again.textContent='Responder de novo';
+ again.addEventListener('click',function(){atual=0;acertos=[];reforcar=[];segurancaReforcar=false;mostrarPergunta();});
+ box.appendChild(again);
+}
+btn.addEventListener('click',function(){
+ var abrir=panel.hidden;
+ panel.hidden=!abrir;btn.setAttribute('aria-expanded',abrir?'true':'false');
+ if(abrir&&!quiz.innerHTML)mostrarPergunta();
+});
+})();
+</script>
+
 <div class="course-grid" aria-label="Escolha um curso profissionalizante">
 <div class="course-item"><a class="course-card" href="#curso-captacao-clientes" aria-expanded="false" aria-controls="curso-captacao-clientes"><img data-wallue-b64="/assets-wallue/curso-captacao-clientes-v2.webp.b64" alt="Wallue Conecta — Captação de clientes: Ana apresentando celular e agenda a uma cliente" width="720" height="1075" loading="lazy" decoding="async"><span class="course-card-body"><h3>Captação de clientes</h3><p>Confiança, fotos, preço, WhatsApp, fidelização e indicação.</p><span class="course-price-lines"><span class="course-card-price">Associados: R$ 12,99</span><span class="course-card-price nonmember">Não associados: R$ 16,99</span></span><span class="course-card-action">Ver curso</span></span></a><div class="feature-item course-detail" hidden id="curso-captacao-clientes"><h3>Captação de clientes para profissionais</h3><p>Perfil que passa confiança, fotos que vendem, preço sem desvalorizar, atendimento no WhatsApp, fidelização e indicação.</p><details><summary><strong>Bônus para associados e não associados</strong></summary><p>5 cards para divulgação, planilha-checklist preenchida com lembretes de extrema importância para o seu dia a dia — sua agendinha de trabalho com a identidade da Wallue Conecta. Você pode baixar, imprimir e encadernar essa planilha de lembretes, tipo uma agendinha, para manter com você como material de apoio no dia a dia. Também inclui modelos premium, condição especial na Recepcionista Automática e prioridade em novidades.</p></details><div class="course-buy-actions" aria-label="Comprar curso"><button type="button" class="course-buy-button " data-price-kind="associado" data-course-code="captacao-clientes" data-course-title="Captação de clientes" data-price-label="Associados — R$ 12,99">Comprar — Associados: R$ 12,99</button><button type="button" class="course-buy-button secondary-buy" data-price-kind="nao_associado" data-course-code="captacao-clientes" data-course-title="Captação de clientes" data-price-label="Não associados — R$ 16,99">Comprar — Não associados: R$ 16,99</button></div><p class="course-buy-message" hidden role="status"></p><p class="merch-note"><strong>Antes de pagar:</strong> curso livre e introdutório, sem registro do MEC. Acesso liberado após a confirmação do pagamento; videoaulas por 12 meses na plataforma, sem download; PDF baixável; certificado após concluir as 5 aulas.</p></div></div>
 <div class="course-item"><a class="course-card" href="#curso-diarista-profissional" aria-expanded="false" aria-controls="curso-diarista-profissional"><img data-wallue-b64="/assets-wallue/curso-diarista-profissional-v3.webp.b64" alt="Wallue Conecta — Diarista profissional: Ana apresentando uma casa organizada" width="720" height="1075" loading="lazy" decoding="async"><span class="course-card-body"><h3>Diarista profissional</h3><p>Organização, produtos, orçamento, segurança e fidelização.</p><span class="course-price-lines"><span class="course-card-price">Associados: R$ 12,99</span><span class="course-card-price nonmember">Não associados: R$ 16,99</span></span><span class="course-card-action">Ver curso</span></span></a><div class="feature-item course-detail" hidden id="curso-diarista-profissional"><h3>Diarista profissional</h3><p>Organização por ambientes, produtos e superfícies, pontualidade e comunicação, orçamento e segurança, confiança e fidelização.</p><details><summary><strong>Bônus para associados e não associados</strong></summary><p>5 cards para divulgação.</p><p>Planilha baixável com ideias de produtos de limpeza, como e onde usar.</p><p>Planilha modelo de referência organizacional da profissão, com lembretes da rotina diária.</p><p>Você pode baixar, imprimir e encadernar essa planilha de lembretes, tipo uma agendinha, para manter com você como material de apoio no dia a dia.</p></details><div class="course-buy-actions" aria-label="Comprar curso"><button type="button" class="course-buy-button " data-price-kind="associado" data-course-code="diarista-profissional" data-course-title="Diarista profissional" data-price-label="Associados — R$ 12,99">Comprar — Associados: R$ 12,99</button><button type="button" class="course-buy-button secondary-buy" data-price-kind="nao_associado" data-course-code="diarista-profissional" data-course-title="Diarista profissional" data-price-label="Não associados — R$ 16,99">Comprar — Não associados: R$ 16,99</button></div><p class="course-buy-message" hidden role="status"></p><p class="merch-note"><strong>Antes de pagar:</strong> curso livre e introdutório, sem registro do MEC. Acesso liberado após a confirmação do pagamento; videoaulas por 12 meses na plataforma, sem download; PDF baixável; certificado após concluir as 5 aulas.</p></div></div>
