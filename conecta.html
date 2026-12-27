@@ -3316,5 +3316,66 @@ t.addEventListener('pointerup',function(e){var quick=Date.now()-downAt<350;var m
 ['pointercancel','touchcancel','mouseleave'].forEach(function(e){t.addEventListener(e,resumeLater,{passive:true});});
 t.addEventListener('focusout',function(){if(!isOpen())resumeLater();});
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(timer){clearTimeout(timer);timer=null;}t.style.animationPlayState='paused';}else if(!holding&&!isOpen())resumeLater();});
-})();</script><style>.wc-novo-acc{max-width:860px;margin:10px auto;background:#FFF9F1;border:1px solid #C99A45;border-radius:18px}.wc-novo-acc>summary{color:#2456a6;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.wc-novo-acc>summary:after{color:#2456a6}.wc-novo-btn{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;max-width:860px;margin:0 auto;background:#FFF9F1;color:#2456a6;border:1px solid #C99A45;border-radius:18px;padding:17px 20px;font-size:18px;font-weight:900;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;box-sizing:border-box}.wc-novo-btn:after{content:'＋';color:#2456a6;font-size:24px;line-height:1;text-decoration:none}.wc-novo-btn[aria-expanded="true"]:after{content:'−'}@media(max-width:700px){.wc-novo-btn{font-size:16px;padding:15px 16px}}</style></body>
+})();</script><style>.wc-novo-acc{max-width:860px;margin:10px auto;background:#FFF9F1;border:1px solid #C99A45;border-radius:18px}.wc-novo-acc>summary{color:#2456a6;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.wc-novo-acc>summary:after{color:#2456a6}.wc-novo-btn{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;max-width:860px;margin:0 auto;background:#FFF9F1;color:#2456a6;border:1px solid #C99A45;border-radius:18px;padding:17px 20px;font-size:18px;font-weight:900;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;box-sizing:border-box}.wc-novo-btn:after{content:'＋';color:#2456a6;font-size:24px;line-height:1;text-decoration:none}.wc-novo-btn[aria-expanded="true"]:after{content:'−'}@media(max-width:700px){.wc-novo-btn{font-size:16px;padding:15px 16px}}</style>
+<style id="retro-arrastar-css">
+.retro-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none;padding:4px 2px 10px;margin-top:14px;cursor:grab}
+.retro-viewport::-webkit-scrollbar{display:none}
+.retro-viewport.dragging{cursor:grabbing;scroll-snap-type:none}
+.retro-track{animation:none!important;transform:none!important;width:max-content;margin-top:0}
+.retro-card{scroll-snap-align:start}
+.retro-card .ba img{object-fit:contain!important;background:#f3e7d7;-webkit-user-drag:none;user-select:none}
+.retro-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.retro-arrow{width:48px;height:48px;border-radius:50%;border:2px solid #C99A45;background:#FFF9F1;color:#2D0E35;font:900 24px Arial,sans-serif;cursor:pointer}
+.retro-dots{display:flex;gap:8px}
+.retro-dot{width:11px;height:11px;border-radius:50%;border:1px solid #C99A45;background:transparent;padding:0;cursor:pointer}
+.retro-dot.on{background:#F6E2A6}
+</style>
+<script id="retro-arrastar-js">(function(){
+var track=document.querySelector('.retro-track');if(!track)return;
+var hint=document.querySelector('.retro-hint');if(hint)hint.textContent='Passe o dedo para o lado para ver as fotos. Toque no ANTES ou no DEPOIS para abrir aquela foto bem grande.';
+var vp=document.createElement('div');vp.className='retro-viewport';vp.setAttribute('aria-label','Carrossel de fotos antes e depois, deslize para o lado');
+track.parentNode.insertBefore(vp,track);vp.appendChild(track);
+var cards=[].slice.call(track.querySelectorAll('.retro-card'));var unique=Math.max(1,Math.floor(cards.length/2));
+var nav=document.createElement('div');nav.className='retro-nav';
+var prev=document.createElement('button');prev.type='button';prev.className='retro-arrow';prev.textContent='‹';prev.setAttribute('aria-label','Foto anterior');
+var dots=document.createElement('div');dots.className='retro-dots';
+var next=document.createElement('button');next.type='button';next.className='retro-arrow';next.textContent='›';next.setAttribute('aria-label','Próxima foto');
+for(var i=0;i<unique;i++){var d=document.createElement('button');d.type='button';d.className='retro-dot';d.setAttribute('aria-label','Ir para a foto '+(i+1));(function(idx){d.addEventListener('click',function(){go(idx);pauseAuto();});})(i);dots.appendChild(d);}
+nav.appendChild(prev);nav.appendChild(dots);nav.appendChild(next);vp.parentNode.insertBefore(nav,vp.nextSibling);
+function step(){return cards[0]?cards[0].offsetWidth+16:300;}
+function idx(){return Math.round(vp.scrollLeft/step())%unique;}
+function paint(){var k=idx();[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===k);});}
+function go(k){vp.scrollTo({left:k*step(),behavior:'smooth'});}
+prev.addEventListener('click',function(){var k=idx()-1;if(k<0)k=unique-1;go(k);pauseAuto();});
+next.addEventListener('click',function(){go((idx()+1)%unique);pauseAuto();});
+vp.addEventListener('scroll',function(){window.requestAnimationFrame(paint);},{passive:true});
+var auto=null,resume=null;
+function startAuto(){if(auto||document.hidden)return;auto=setInterval(function(){var box=document.getElementById('retro-lightbox');if(box&&box.classList.contains('open'))return;var k=idx()+1;if(k>=unique){vp.scrollTo({left:0,behavior:'smooth'});}else go(k);},4200);}
+function stopAuto(){if(auto){clearInterval(auto);auto=null;}}
+function pauseAuto(){stopAuto();if(resume)clearTimeout(resume);resume=setTimeout(startAuto,6000);}
+['pointerdown','touchstart','wheel'].forEach(function(ev){vp.addEventListener(ev,pauseAuto,{passive:true});});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopAuto();else pauseAuto();});
+/* arrastar com mouse; no celular a rolagem nativa do dedo já funciona */
+var dragging=false,startX=0,startScroll=0,moved=0;
+vp.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){dragging=true;moved=0;startX=e.clientX;startScroll=vp.scrollLeft;vp.classList.add('dragging');}});
+vp.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));vp.scrollLeft=startScroll-dx;});
+['pointerup','pointercancel'].forEach(function(ev){vp.addEventListener(ev,function(){dragging=false;vp.classList.remove('dragging');setTimeout(function(){moved=0;},50);});});
+/* toque limpo no ANTES/DEPOIS abre grande; arrastar não abre */
+var downX=0,downY=0,downT=0;
+track.addEventListener('pointerdown',function(e){downX=e.clientX;downY=e.clientY;downT=Date.now();},{passive:true});
+track.addEventListener('click',function(e){
+ var fig=e.target.closest?e.target.closest('.ba figure'):null;var btn=e.target.closest?e.target.closest('.retro-open'):null;
+ if(!fig&&!btn)return;
+ if(moved>8)return;var lb=document.getElementById('retro-lightbox');if(lb&&lb.classList.contains('open'))return;
+ var card=e.target.closest('.retro-card');if(!card)return;
+ /* o clique sintético após deslizar no celular é descartado pelo navegador; aqui só toque parado */
+ e.preventDefault();e.stopPropagation();
+ var target=fig||card.querySelector('.ba figure');if(!target)return;
+ /* reaproveita o lightbox existente simulando toque parado na figura */
+ target.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:downX,clientY:downY}));
+ target.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,clientX:downX,clientY:downY}));
+},true);
+paint();startAuto();
+})();</script>
+</body>
 </html><script async data-explicit-opt-in="true" data-deployment-id="dpl_2NM6LHnt9cJBU51ckGr1p5b9qXv1" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
