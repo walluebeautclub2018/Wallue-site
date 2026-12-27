@@ -1162,7 +1162,14 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <h2>Wallue Conecta para Empresas</h2>
 <p class="ec-merchan" style="margin-bottom:10px">Cursos para sua equipe</p>
 <p class="ec-merchan">Empresários, é de extrema necessidade levar informação para os seus colaboradores. <strong>Equipe preparada trabalha melhor e valoriza a sua empresa.</strong></p>
-<p><button type="button" class="wc-merch-btn" aria-expanded="false">Ver pacotes para empresas</button></p>
+<p><button type="button" class="wc-merch-btn" aria-expanded="false">Como funciona para empresas</button></p>
+<details class="wc-acc" id="pacoteAcessosEmpresas" style="background:#FFF9F1;max-width:none;margin:12px 0"><summary>Pacote de acessos — ver valores</summary><div class="wc-acc-body">
+<p><strong>Simples assim:</strong> 1 acesso = 1 colaborador fazendo 1 curso.</p>
+<p>Tem pacote de <strong>1 a 200 acessos</strong>. Quanto maior o pacote, menor o preço de cada acesso.</p>
+<p>1 a 10 acessos: <strong>R$ 4,99 cada</strong>.<br>20 acessos: <strong>R$ 89,90</strong> (R$ 4,50 por acesso).<br>50 acessos: <strong>R$ 199,90</strong> (R$ 4,00 por acesso).<br>100 acessos: <strong>R$ 349,90</strong> (R$ 3,50 por acesso).<br>200 acessos: <strong>R$ 649,90</strong> (R$ 3,25 por acesso).<br>Associação da empresa: <strong>R$ 16,99 por 30 dias</strong>.</p>
+<p><strong>Exemplo para começar:</strong><br>Associação da empresa: <strong>R$ 16,99</strong><br>1 colaborador em 1 curso: <strong>R$ 4,99</strong><br><strong>Total: R$ 21,98.</strong></p>
+<p><button type="button" class="ec-cta" onclick="document.getElementById('openSignupButton').click()">Associar empresa e comprar acessos</button></p>
+</div></details>
 <div class="ec-panel" hidden>
 <h3>Como funciona</h3>
 <p><strong>1 acesso é 1 colaborador fazendo 1 curso.</strong></p>
@@ -1199,13 +1206,6 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <button type="button" class="ec-cta" onclick="this.nextElementSibling.hidden=false">Ver como fica</button>
 <p hidden style="margin:12px 0 0">Demonstração: nesta tela, nada é enviado nem guardado. No uso real, a empresa confirma o cadastro, compra os acessos e cada colaborador ativa a própria conta pelo convite.</p>
 </div>
-<h3>Pacotes para empresas</h3>
-<p><strong>Simples assim:</strong> 1 acesso = 1 colaborador fazendo 1 curso.</p>
-<p>Tem pacote de <strong>1 a 200 acessos</strong>. Quanto maior o pacote, menor o preço de cada acesso.</p>
-<p><strong>Exemplo para começar:</strong><br>Associação da empresa: <strong>R$ 16,99</strong><br>1 colaborador em 1 curso: <strong>R$ 4,99</strong><br><strong>Total: R$ 21,98.</strong></p>
-<p>Quer comparar todos os pacotes com calma, num lugar só?</p>
-<p style="text-align:center"><a class="ec-valores-btn" href="#valores-wallue" style="display:block;background:#FFF9F1;color:#2D0E35;border:2px solid #C99A45;border-radius:999px;padding:14px 20px;font-weight:900;text-decoration:none">Valores organizados</a></p>
-<p><button type="button" class="ec-cta" onclick="document.getElementById('openSignupButton').click()">Associar empresa e comprar acessos</button></p>
 </div>
 </div>
 </div>
@@ -1260,6 +1260,12 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <h2>Cursos profissionalizantes</h2>
 <p class="merch-intro">Escolha um curso e aprenda no celular.</p>
 <p>Você recebe 5 videoaulas, PDF completo, checklist, modelos para copiar, material bônus e certificado de conclusão.</p>
+<div style="max-width:860px;margin:18px auto;padding:20px;background:#FFF9F1;border:2px solid #C99A45;border-radius:24px;color:#2D0E35;text-align:left">
+<p style="margin-top:0"><strong>Para você:</strong> escolha o curso e aprenda no celular, no seu ritmo. O valor de cada curso fica no card dele, para associados e não associados.</p>
+<p><strong>Para sua empresa:</strong> treine sua equipe com os mesmos cursos. <strong>1 acesso = 1 colaborador fazendo 1 curso.</strong> Por exemplo: 10 colaboradores fazendo 1 curso usam 10 acessos.</p>
+<p style="text-align:center;margin-bottom:0"><button type="button" id="cursosVerPacotesEmpresas" style="display:block;width:100%;background:#FFF9F1;color:#2D0E35;border:2px solid #C99A45;border-radius:999px;padding:14px 20px;font-weight:900;font-size:17px;cursor:pointer">Wallue Conecta para Empresas — ver pacotes</button></p>
+</div>
+<script>(()=>{const b=document.getElementById('cursosVerPacotesEmpresas');if(!b)return;b.addEventListener('click',()=>{const card=document.getElementById('empresasCursosCard'),pac=document.getElementById('pacoteAcessosEmpresas'),topo=document.getElementById('openEmpresasButton');if(card)card.hidden=false;if(topo)topo.setAttribute('aria-expanded','true');if(pac){pac.open=true;pac.scrollIntoView({behavior:'smooth',block:'start'});}});})();</script>
 
 <div class="wc-entrada" id="entrada-ja-sabe">
 <button class="wc-entrada-btn" id="entradaJaSabeBtn" type="button" aria-expanded="false" aria-controls="entradaJaSabePanel">Ana pergunta e você responde da Wallue Conecta<small>Banco com 24 perguntinhas da vida real. Cada rodada tem 8, sem repetir. Exemplo: Diarista profissional.</small></button>
@@ -1579,8 +1585,7 @@ btn.addEventListener('click',function(){
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Créditos para desbloquear contatos — como funciona e valores</summary><div class="wc-acc-body"><p>1 crédito libera 1 contato.<br>1 crédito: R$ 2,29.<br>15 créditos: R$ 16,99.<br>20 créditos: R$ 25,90.</p></div></details>
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Presente de Natal — como funciona</summary><div class="wc-acc-body"><p>Compre 20 créditos.<br>Ganhe mais 20 de bônus.<br>Use até 31/01/2027.<br>Não acumula.</p></div></details>
 <details class="wc-acc valores-acc" name="valores-wallue"><summary>Fique de Olho</summary><div class="wc-acc-body"><p>Hoje pode ter uma informação interessante para a sua área ou um bônus para quem se associa.<br>Hoje: associando-se, mais R$ 1,99 e leva Captação de clientes.<br>Profissional, salão ou empresa: total R$ 18,98.</p><p><a href="#fique-de-olho">Ver o Fique de Olho de hoje</a>.</p></div></details>
-<details class="wc-acc valores-acc" name="valores-wallue"><summary>Cursos para empresas — pacotes de acessos</summary><div class="wc-acc-body"><p>1 acesso é 1 colaborador fazendo 1 curso. Pacote maior: cada acesso sai por menos.<br>1 a 10 acessos: R$ 4,99 cada.<br>20 acessos: R$ 89,90 (R$ 4,50 por acesso).<br>50 acessos: R$ 199,90 (R$ 4,00 por acesso).<br>100 acessos: R$ 349,90 (R$ 3,50 por acesso).<br>200 acessos: R$ 649,90 (R$ 3,25 por acesso).<br>Associação da empresa: R$ 16,99 por 30 dias.</p><p><a href="#cursos-empresas">Ver cursos para sua equipe</a>.</p></div></details><details class="wc-acc valores-acc" name="valores-wallue"><summary>Recepcionista Automática — como funciona e preços</summary><div class="wc-acc-body"><p><strong>Teste grátis:</strong> 24 horas para degustação do cliente, uma única vez.<br>Associado e não associado têm acesso ao teste.</p><p><strong>Teste Requinte:</strong><br>48 horas.<br>R$ 4,99.</p><p><strong>Essencial associado:</strong><br>R$ 19,99/mês nos 3 primeiros meses.<br>Depois, R$ 24,99/mês.</p><p><strong>Premium associado:</strong><br>R$ 29,99/mês nos 3 primeiros meses.<br>Depois, R$ 39,99/mês.</p><p><strong>Ficha de Cuidado:</strong><br>Grátis por 30 dias.<br>Depois, se quiser continuar: mais R$ 4,99.</p><p><a href="#kit-agenda-cheia">Ver valores da Recepcionista</a>.</p></div></details>
-<details class="wc-acc valores-acc" name="valores-wallue"><summary>Cursos profissionalizantes — valor no card de cada curso</summary><div class="wc-acc-body"><p>O valor de cada curso fica no seu card.<br>Toque no curso para ver: associados, não associados e benefício de associado, quando tiver.</p><p><a href="#cursos-wallue">Ver cursos</a>.</p></div></details>
+<details class="wc-acc valores-acc" name="valores-wallue"><summary>Recepcionista Automática — como funciona e preços</summary><div class="wc-acc-body"><p><strong>Teste grátis:</strong> 24 horas para degustação do cliente, uma única vez.<br>Associado e não associado têm acesso ao teste.</p><p><strong>Teste Requinte:</strong><br>48 horas.<br>R$ 4,99.</p><p><strong>Essencial associado:</strong><br>R$ 19,99/mês nos 3 primeiros meses.<br>Depois, R$ 24,99/mês.</p><p><strong>Premium associado:</strong><br>R$ 29,99/mês nos 3 primeiros meses.<br>Depois, R$ 39,99/mês.</p><p><strong>Ficha de Cuidado:</strong><br>Grátis por 30 dias.<br>Depois, se quiser continuar: mais R$ 4,99.</p><p><a href="#kit-agenda-cheia">Ver valores da Recepcionista</a>.</p></div></details>
 </div>
 <script>(()=>{const itens=document.querySelectorAll('#valores-wallue .valores-acc');itens.forEach(item=>item.addEventListener('toggle',()=>{if(!item.open)return;itens.forEach(outro=>{if(outro!==item)outro.open=false;});}));})();</script>
 </section>
