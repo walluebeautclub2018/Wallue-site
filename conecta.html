@@ -1525,6 +1525,17 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <p>Sua empresa quer participar de um dia de teste com a Ana para conhecer o trabalho de um profissional associado de perto?</p>
 <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="umDiaBusinessChoice" value="sim" style="width:auto"> Sim, tenho interesse</label>
 <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="umDiaBusinessChoice" value="agora_nao" style="width:auto"> Agora não</label>
+<div id="umDiaBusinessDetails" class="hidden">
+<label for="umDiaServiceType">Tipo de serviço que quer contratar</label>
+<input id="umDiaServiceType" maxlength="140" placeholder="Ex.: escovista, manicure, diarista, bronzeamento">
+<label for="umDiaSuggestedDailyValue">Valor sugerido da diária</label>
+<input id="umDiaSuggestedDailyValue" maxlength="80" inputmode="decimal" placeholder="Ex.: R$ 120,00 pela diária de teste">
+<label for="umDiaLocality">Localidade ou bairro da oportunidade</label>
+<input id="umDiaLocality" maxlength="120" placeholder="Bairro e cidade onde será o trabalho">
+<label for="umDiaDayTime">Dia e horário pretendidos</label>
+<input id="umDiaDayTime" maxlength="120" placeholder="Ex.: sábado, das 9h às 17h">
+<p class="fine">Ao consultar ou mandar a oportunidade, o profissional recebe o tipo de serviço, o valor sugerido da diária, a localidade ou bairro, o dia e o horário. Ele sabe que o dia de teste é pela metade do preço combinado e que pode haver <strong>Oportunidade em dobro</strong>, até duas chamadas com o mesmo profissional se os dois aceitarem continuar. O nome da empresa e o bairro podem aparecer na oportunidade, mas o contato não aparece grátis antes do aceite do profissional pela plataforma.</p>
+</div>
 <p class="fine">Consulte as condições. Quando quiser, crie a oportunidade informando o serviço, o preço e a localidade, tudo muito claro. O profissional associado mostra o trabalho por um dia pela metade do preço combinado. <strong>Oportunidade em dobro:</strong> se os dois aceitarem continuar, pode acontecer uma segunda chamada nas mesmas condições, até duas chamadas com o mesmo profissional. O acerto dos valores é entre a empresa e o profissional.</p>
 </fieldset>
 <fieldset id="cadeiraLivreSalonFields" class="feature-item hidden" style="margin-top:16px;border-color:#c99a45">
@@ -2013,8 +2024,11 @@ function syncWallueExtraChoices(){
  document.getElementById('cadeiraLivreSalonFields').classList.toggle('hidden',profile!=='salon');
  const rentYes=document.querySelector('input[name="cadeiraLivreRentChoice"][value="sim"]')?.checked;
  document.getElementById('cadeiraLivreRentDetails').classList.toggle('hidden',!(profile==='salon'&&rentYes));
+ const umDiaBusinessYes=document.querySelector('input[name="umDiaBusinessChoice"][value="sim"]')?.checked;
+ document.getElementById('umDiaBusinessDetails').classList.toggle('hidden',!(businessChoice&&umDiaBusinessYes));
 }
 document.querySelectorAll('input[name="cadeiraLivreRentChoice"]').forEach(input=>input.addEventListener('change',syncWallueExtraChoices));
+document.querySelectorAll('input[name="umDiaBusinessChoice"]').forEach(input=>input.addEventListener('change',syncWallueExtraChoices));
 function syncProfileFields(){const selectedProfile=document.getElementById('profile').value;const isCompany=selectedProfile==='company',isClient=selectedProfile==='client';document.getElementById('instagramField').classList.toggle('hidden',isClient);document.getElementById('companyFields').classList.toggle('hidden',!isCompany);document.getElementById('companyName').required=isCompany;document.getElementById('neighborhood').required=!isCompany;document.getElementById('clientIntentFields').classList.toggle('hidden',!isClient);syncClientIntentFields();
  const serviceModeApplicable=['professional','salon'].includes(selectedProfile)||(selectedProfile==='client'&&document.getElementById('clientIntent').value==='job_opportunities');
  document.getElementById('serviceModeFields').classList.toggle('hidden',!serviceModeApplicable);
