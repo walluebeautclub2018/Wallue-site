@@ -352,6 +352,71 @@ body.retro-modal-open{overflow:hidden}
 </ul>
 <p>Os valores de cada plano ficam logo abaixo, nesta mesma seção, para você comparar com calma.</p>
 </div></details>
+
+<details class="wc-acc" id="link-inteligente"><summary>Link Inteligente — crie uma vez, envie para suas clientes</summary><div class="wc-acc-body">
+<style>
+.li-box{background:#FFF9F1;border:2px solid #C99A45;border-radius:20px;padding:18px;color:#2D0E35}
+.li-box h3{margin:0 0 8px;color:#4A1B50;font-family:Georgia,serif;font-size:28px;line-height:1.15}
+.li-box p{line-height:1.55}.li-grid{display:grid;gap:12px}.li-box label{font-weight:900;color:#4A1B50}
+.li-box input,.li-box textarea{box-sizing:border-box;width:100%;margin-top:6px;padding:13px;border:1px solid #C99A45;border-radius:14px;background:#fff;color:#2D0E35;font:16px Arial,sans-serif}
+.li-add,.li-send{border:0;border-radius:999px;padding:13px 18px;background:#4A1B50;color:#FFF9F1;font-weight:900;cursor:pointer}
+.li-add{background:linear-gradient(135deg,#C99A45,#F6E2A6);color:#2D0E35;border:1px solid #C99A45}
+.li-client,.li-queue-item{background:#fff;border:1px solid #E5D3AE;border-radius:16px;padding:14px;margin-top:10px}
+.li-client label{display:flex;gap:10px;align-items:flex-start;font-weight:800}.li-client input{width:auto;margin-top:4px;accent-color:#4A1B50}
+.li-muted{color:#6B5A73;font-size:14px}.li-send{display:inline-block;text-decoration:none;margin-top:10px}
+.li-send.sent{background:#F6E2A6;color:#2D0E35;border:1px solid #C99A45}.li-price{display:grid;gap:10px;margin-top:14px}
+.li-price div{background:#4A1B50;color:#FFF9F1;border-radius:16px;padding:14px}.li-price strong{color:#F6E2A6}
+@media(max-width:700px){.li-box{padding:15px}.li-box h3{font-size:24px}.li-add,.li-send{width:100%;text-align:center}}
+</style>
+<div class="li-box">
+<h3>Link Inteligente da Wallue Conecta</h3>
+<p><strong>Cadastre suas clientes no seu espaço, crie sua campanha da semana uma única vez e faça seu card do seu jeito.</strong> Finalizou? A Wallue deixa tudo pronto. Ao tocar em enviar, os links personalizados ficam no seu celular para você mandar para cada cliente pelo seu WhatsApp, com o nome dela. Simples, rápido e funcional.</p>
+<p class="li-muted"><strong>Demonstração:</strong> nesta prévia, nomes e números ficam só neste aparelho e nada é guardado no servidor. O envio abre o seu WhatsApp na conversa daquela cliente; você confere e confirma. Não é disparo automático pelo servidor e a Wallue não acessa seu WhatsApp nem sua senha.</p>
+<div class="li-grid">
+<label for="liCampanha">1. Sua campanha da semana<textarea id="liCampanha" rows="3">Essa semana estou com promoção de cortes.</textarea></label>
+<label for="liNome">2. Nome da cliente<input id="liNome" type="text" placeholder="Ex.: Maria" autocomplete="off"></label>
+<label for="liWhats">WhatsApp da cliente com DDD<input id="liWhats" type="tel" inputmode="tel" placeholder="Ex.: 71999999999" autocomplete="off"></label>
+<button type="button" class="li-add" id="liAdicionar">Adicionar cliente à minha lista</button>
+</div>
+<h4>3. Marque quem vai receber</h4>
+<div id="liClientes" aria-live="polite"></div>
+<h4>4. Fila pronta para enviar</h4>
+<p id="liContador" role="status"><strong>0 de 0 marcados como enviados.</strong></p>
+<div id="liFila" aria-live="polite"></div>
+<div class="li-price">
+<div><strong>Degustação:</strong> 24 horas para conhecer o Link Inteligente, uma única vez. Consulte condições no FAQ.</div>
+<div><strong>Associada:</strong> pacote à parte por R$ 9,99.</div>
+<div><strong>Não associada:</strong> pacote à parte por R$ 15,99. Consulte condições no FAQ.</div>
+</div>
+<p class="li-muted">Confira antes de enviar. Uma vez a mensagem pronta, a Wallue Conecta não se responsabiliza pelas informações que você colocou nela. Quem receber pode encaminhar ou tirar print.</p>
+</div>
+<script>
+(function(){
+var clientes=[{nome:'Maria',whats:'',receber:true,enviado:false},{nome:'Joana',whats:'',receber:true,enviado:false}];
+var campanha=document.getElementById('liCampanha'),nome=document.getElementById('liNome'),whats=document.getElementById('liWhats');
+var lista=document.getElementById('liClientes'),fila=document.getElementById('liFila'),contador=document.getElementById('liContador');
+function esc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function numero(v){var d=String(v||'').replace(/\D/g,'');if(d.length===10||d.length===11)d='55'+d;return d;}
+function frase(c){var texto=campanha.value.trim().replace(/\s+/g,' ');if(texto)texto=texto.charAt(0).toUpperCase()+texto.slice(1);return c.nome+', lembrei de você. '+texto+' Wallue Conecta: conexões que transformam.';}
+function render(){
+ lista.innerHTML=clientes.map(function(c,i){return '<div class="li-client"><label><input type="checkbox" data-li-receber="'+i+'" '+(c.receber?'checked':'')+'><span>'+esc(c.nome)+'<br><span class="li-muted">'+(c.whats?esc(c.whats):'Coloque o WhatsApp ao adicionar uma cliente nova para enviar de verdade.')+'</span></span></label></div>';}).join('');
+ var escolhidas=clientes.filter(function(c){return c.receber;});
+ fila.innerHTML=escolhidas.length?escolhidas.map(function(c){var i=clientes.indexOf(c),msg=frase(c),num=numero(c.whats),href=num?'https://wa.me/'+num+'?text='+encodeURIComponent(msg):'#';return '<div class="li-queue-item"><strong>Link da '+esc(c.nome)+'</strong><p>'+esc(msg)+'</p><a class="li-send'+(c.enviado?' sent':'')+'" href="'+href+'" target="_blank" rel="noopener noreferrer" data-li-enviar="'+i+'">'+(c.enviado?'Enviado ✓ — abrir de novo':'Enviar para '+esc(c.nome))+'</a></div>';}).join(''):'<p class="li-muted">Marque pelo menos uma cliente para montar a fila.</p>';
+ contador.innerHTML='<strong>'+escolhidas.filter(function(c){return c.enviado;}).length+' de '+escolhidas.length+' marcados como enviados.</strong>';
+ lista.querySelectorAll('[data-li-receber]').forEach(function(ch){ch.addEventListener('change',function(){clientes[Number(ch.dataset.liReceber)].receber=ch.checked;render();});});
+ fila.querySelectorAll('[data-li-enviar]').forEach(function(a){a.addEventListener('click',function(e){var c=clientes[Number(a.dataset.liEnviar)];if(!numero(c.whats)){e.preventDefault();alert('Adicione '+c.nome+' com o WhatsApp com DDD para enviar de verdade.');return;}c.enviado=true;setTimeout(render,300);});});
+}
+document.getElementById('liAdicionar').addEventListener('click',function(){
+ var n=nome.value.trim(),w=whats.value.trim();
+ if(!n){alert('Coloque o nome da cliente.');nome.focus();return;}
+ if(numero(w).length<12){alert('Coloque o WhatsApp com DDD.');whats.focus();return;}
+ clientes.push({nome:n,whats:w,receber:true,enviado:false});nome.value='';whats.value='';render();
+});
+campanha.addEventListener('input',render);render();
+if(location.hash==='#link-inteligente'){var d=document.getElementById('link-inteligente');var pai=d.closest('.wc-merch-acc');if(pai)pai.hidden=false;d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'});},300);}
+})();
+</script>
+</div></details>
 <p style="text-align:center"><button type="button" class="kit-feature-btn" id="kitMensagensAnimadasBtn" aria-expanded="false" aria-controls="kitMensagensAnimadas">▶ Mensagens prontas animadas — você pode editar do seu jeito</button></p>
 <div id="kitMensagensAnimadas" hidden style="max-width:420px;margin:14px auto;text-align:center">
 <style>
