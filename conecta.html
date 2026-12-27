@@ -1205,13 +1205,13 @@ if(location.hash==='#area-profissional'){var d=el('area-profissional');d.open=tr
 <section class="merch" id="cadeira-livre-reveillon" aria-label="Cadeira Livre e Casa Limpa pra Virada">
 <h2>Novidades para você</h2>
 <p class="merch-intro"><strong>Cadeira Livre, profissional conectada: salão anuncia espaço vago e profissional encontra onde atender.</strong></p>
-<details class="wc-acc" name="novidades-wallue"><summary>Consulte condições — Cadeira Livre</summary><div class="wc-acc-body">
+<details class="wc-acc wc-novo-acc" name="novidades-wallue"><summary>Consulte condições — Cadeira Livre</summary><div class="wc-acc-body">
 <p>Seu salão tem cadeira, mesa de manicure ou maca parada? Anuncie na Wallue Conecta e encontre profissional para ocupar esse espaço.</p>
 <p>Você é profissional e procura um lugar para atender? Encontre cadeira, mesa ou maca vaga perto de você.</p>
 <p><strong>Salão anuncia espaço vago:</strong> R$ 14,99/mês.<br><strong>Profissional procura cadeira ou maca vaga:</strong> R$ 14,99/mês.<br><strong>Profissional associada com Cadeira Livre:</strong> R$ 25,99/mês no total, já com os benefícios da plataforma.</p>
 <p>Associados têm mais vantagens. Consulte condições no FAQ.</p>
 </div></details>
-<details class="wc-acc" name="novidades-wallue"><summary>Casa Limpa pra Virada — Réveillon</summary><div class="wc-acc-body">
+<details class="wc-acc wc-novo-acc" name="novidades-wallue"><summary>Casa Limpa pra Virada — Réveillon</summary><div class="wc-acc-body">
 <p><strong>Sua casa pronta para o Ano Novo, sem você se acabar na faxina.</strong></p>
 <p>Diaristas com dias livres em <strong>28, 29 e 30/12/2026</strong> e também depois da virada. Informe seu bairro e o dia que você precisa.</p>
 <p>Profissional: mostre seu trabalho, seu bairro e seus dias livres. Cliente: encontre ajuda perto de você para deixar a casa limpa e cheirosa.</p>
@@ -1319,7 +1319,7 @@ btn.addEventListener('click',function(){
 </section>
 <section class="merch" id="um-dia-com-a-ana" aria-label="Um dia de teste com a Ana da Wallue Conecta">
 <p class="merch-intro"><strong>Um dia de teste com a Ana da Wallue Conecta: mostre seu trabalho e seja conhecida.</strong></p>
-<p style="text-align:center"><button type="button" class="wc-merch-btn" aria-expanded="false">Um dia de teste com a Ana — Veja como funciona</button></p>
+<p style="text-align:center;margin:12px auto;max-width:980px;padding:0 4px"><button type="button" class="wc-merch-btn wc-novo-btn" aria-expanded="false"><span>Um dia de teste com a Ana — Veja como funciona</span></button></p>
 <div class="wc-merch-acc" hidden>
 <div style="max-width:860px;margin:18px auto;padding:20px;background:#FFF9F1;border:2px solid #C99A45;border-radius:24px;color:#2D0E35;text-align:left">
 <p style="font-size:19px"><strong>Você aceita participar de um dia de teste pela metade do preço para mostrar seu trabalho? Veja como funciona.</strong></p>
@@ -3316,5 +3316,5 @@ t.addEventListener('pointerup',function(e){var quick=Date.now()-downAt<350;var m
 ['pointercancel','touchcancel','mouseleave'].forEach(function(e){t.addEventListener(e,resumeLater,{passive:true});});
 t.addEventListener('focusout',function(){if(!isOpen())resumeLater();});
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(timer){clearTimeout(timer);timer=null;}t.style.animationPlayState='paused';}else if(!holding&&!isOpen())resumeLater();});
-})();</script></body>
+})();</script><style>.wc-novo-acc{max-width:860px;margin:10px auto;background:#FFF9F1;border:1px solid #C99A45;border-radius:18px}.wc-novo-acc>summary{color:#2456a6;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.wc-novo-acc>summary:after{color:#2456a6}.wc-novo-btn{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;max-width:860px;margin:0 auto;background:#FFF9F1;color:#2456a6;border:1px solid #C99A45;border-radius:18px;padding:17px 20px;font-size:18px;font-weight:900;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;box-sizing:border-box}.wc-novo-btn:after{content:'＋';color:#2456a6;font-size:24px;line-height:1;text-decoration:none}.wc-novo-btn[aria-expanded="true"]:after{content:'−'}@media(max-width:700px){.wc-novo-btn{font-size:16px;padding:15px 16px}}</style></body>
 </html><script async data-explicit-opt-in="true" data-deployment-id="dpl_2NM6LHnt9cJBU51ckGr1p5b9qXv1" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
