@@ -322,6 +322,12 @@ body.retro-modal-open{overflow:hidden}
 <h1 id="cleanHeroTitle">Conectamos talentos a novas oportunidades.</h1>
 <div class="clean-hero-actions">
 <button class="account-create" id="openSignupButton" type="button">Criar conta</button>
+<div class="wc-topo-historia" aria-label="Nossa história, missão e benefícios">
+<style>.wc-topo-historia{display:grid;gap:10px;width:100%;margin:4px 0}.wc-topo-historia details{width:100%;margin:0;background:#FFF9F1}.wc-topo-historia summary{text-align:center;justify-content:center}.wc-topo-historia .wc-acc-body{text-align:left}</style>
+<details class="wc-acc" name="historia-wallue-topo" id="nossa-historia"><summary>Nossa história</summary><div class="wc-acc-body"><h3>Uma conexão que nasceu de uma necessidade real</h3><p>A Wallue Conecta nasceu ao percebermos dois desafios: empresas e clientes, um em busca do outro. Profissionais de confiança perto de sua localização, sem perder tempo, acima de tudo com preço justo e qualidade em atendimentos.</p><p>A Wallue Conecta aproxima esses dois públicos em um só ambiente, facilitando a busca por serviços, a divulgação de oportunidades e a criação de novas conexões.</p></div></details>
+<details class="wc-acc" name="historia-wallue-topo" id="missao-proposito"><summary>Missão e propósito</summary><div class="wc-acc-body"><h3>O que nos move</h3><p><strong>Visão:</strong> Ser uma plataforma de referência na aproximação entre quem procura serviços e oportunidades e quem tem talento e soluções para oferecer.</p><p><strong>Missão:</strong> Facilitar conexões por meio da busca de profissionais, apresentação de serviços e divulgação de oportunidades.</p><p><strong>Propósito:</strong> Ampliar a visibilidade de talentos, valorizar o trabalho e criar caminhos para novas possibilidades.</p></div></details>
+<details class="wc-acc" name="historia-wallue-topo" id="visibilidade-beneficios"><summary>Visibilidade e benefícios</summary><div class="wc-acc-body"><h3>Você cuida do seu trabalho. A Wallue cuida das conexões.</h3><p>Ao se associar, seu perfil fica organizado num lugar só, para quem procura o que você oferece.</p><p>A Wallue divulga a plataforma para trazer público. Você mantém seu perfil e suas fotos atualizados.</p><p class="story-note">A divulgação institucional e a presença do perfil na plataforma não significam garantia de quantidade de leads, alcance individual em cada rede social ou contratação. Publicações individuais e campanhas específicas dependem de ações e condições próprias, quando oferecidas.</p></div></details>
+</div>
 <button class="account-login" id="openLoginButton" type="button">Já é associado? Entrar</button><a class="account-courses" href="#cursos-wallue">Cursos profissionalizantes</a><a class="account-courses" href="#kit-agenda-cheia" id="openKitButton" aria-expanded="true" aria-controls="kit-agenda-cheia">Recepcionista Automática da Wallue Conecta</a><a class="account-courses" href="#fique-de-olho" style="font-size:20px;padding:18px 26px;background:linear-gradient(135deg,#C99A45,#F6E2A6);color:#2D0E35;border:2px solid #FFF9F1">Fique de Olho</a><a class="account-courses" href="#cursos-empresas" id="openEmpresasButton" aria-expanded="false" aria-controls="empresasCursosCard">Wallue Conecta para Empresas</a>
 </div>
 </div>
@@ -1273,8 +1279,7 @@ btn.addEventListener('click',function(){
 
 <section class="merch" id="um-dia-com-a-ana" aria-label="Um dia de teste com a Ana da Wallue Conecta">
 <h2 class="wc-destaque-titulo">Um dia de teste com a Ana — benefícios para associado profissional e empresas associadas</h2>
-<p style="text-align:center;margin:12px auto;max-width:980px;padding:0 4px"><button type="button" class="wc-merch-btn wc-novo-btn" aria-expanded="false"><span>Um dia de teste com a Ana — Veja como funciona</span></button></p>
-<div class="wc-merch-acc" hidden>
+<details class="wc-acc" id="um-dia-botao"><summary>Um dia de teste com a Ana — Veja como funciona</summary><div class="wc-acc-body">
 <div style="max-width:860px;margin:18px auto;padding:20px;background:#FFF9F1;border:2px solid #C99A45;border-radius:24px;color:#2D0E35;text-align:left">
 <p style="font-size:19px"><strong>Você aceita participar de um dia de teste pela metade do preço para mostrar seu trabalho? Veja como funciona.</strong></p>
 <p>O profissional associado tem a oportunidade de mostrar seus serviços, e o empresário, de comprovar a qualidade.</p>
@@ -1293,7 +1298,7 @@ btn.addEventListener('click',function(){
 <p>Não é associado ainda? <strong>PORQUE SE ASSOCIAR?</strong> Os associados participam de muitos benefícios e oportunidades da Wallue Conecta e têm desconto em cursos e serviços da plataforma, conforme as regras de cada um.</p>
 <p><a href="#regras-faq" data-open-um-dia-faq>Consulte condições</a></p>
 </div>
-</div>
+</details>
 <script>(()=>{const sec=document.getElementById('um-dia-com-a-ana');if(!sec)return;const fb=sec.querySelector('[data-um-dia-feedback]');sec.querySelectorAll('[data-um-dia-resposta]').forEach(b=>b.addEventListener('click',()=>{fb.textContent=b.dataset.umDiaResposta==='sim'?'Que bom! Associados podem participar. O segundo dia só acontece se profissional e empresário aceitarem.':'Tudo bem. Você pode decidir depois, sem obrigação.';}));})();</script>
 </section>
 
@@ -1458,37 +1463,6 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 </div>
 <p class="wallue-gallery-hint">Deslize para o lado para ver as áreas.</p>
 </section>
-<section class="story" id="historia">
-<h2>Uma plataforma. Diversas redes. Infinitas possibilidades.</h2>
-<p class="story-lead">Você se conecta à Wallue. A Wallue amplia seus caminhos de visibilidade.</p>
-<div class="story-tabs" role="tablist" aria-label="Conheça a Wallue Conecta">
-<button type="button" class="story-tab active" role="tab" aria-selected="true" aria-controls="story-panel-historia" data-story-tab="historia">Nossa história</button>
-<button type="button" class="story-tab" role="tab" aria-selected="false" aria-controls="story-panel-proposito" data-story-tab="proposito">Missão e propósito</button>
-<button type="button" class="story-tab" role="tab" aria-selected="false" aria-controls="story-panel-visibilidade" data-story-tab="visibilidade">Visibilidade e benefícios</button>
-</div>
-<div class="story-panel active" id="story-panel-historia" role="tabpanel">
-<h3>Uma conexão que nasceu de uma necessidade real</h3>
-<p>A Wallue Conecta nasceu ao percebermos dois desafios: empresas e clientes precisando encontrar profissionais de confiança perto de sua localização, sem perder tempo na correria do dia a dia; e muitos trabalhadores e prestadores de serviços precisando de mais oportunidades para apresentar seu talento.</p>
-<p>A plataforma aproxima esses públicos em um só ambiente, facilitando a busca por serviços, a divulgação de oportunidades e a criação de novas conexões.</p>
-</div>
-<div class="story-panel" id="story-panel-proposito" role="tabpanel" hidden>
-<h3>O que nos move</h3>
-<p><strong>Visão:</strong> Ser uma plataforma de referência na aproximação entre quem procura serviços e oportunidades e quem tem talento e soluções para oferecer.</p>
-<p><strong>Missão:</strong> Facilitar conexões por meio da busca de profissionais, apresentação de serviços e divulgação de oportunidades.</p>
-<p><strong>Propósito:</strong> Ampliar a visibilidade de talentos, valorizar o trabalho e criar caminhos para novas possibilidades.</p>
-</div>
-<div class="story-panel" id="story-panel-visibilidade" role="tabpanel" hidden>
-<h3>Você cuida do seu trabalho. A Wallue cuida das conexões.</h3>
-<p>Ao se associar, seu perfil fica organizado num lugar só, para quem procura o que você oferece.</p>
-<p>A Wallue divulga a plataforma para trazer público. Você mantém seu perfil e suas fotos atualizados.</p>
-
-<p class="story-note">A divulgação institucional e a presença do perfil na plataforma não significam garantia de quantidade de leads, alcance individual em cada rede social ou contratação. Publicações individuais e campanhas específicas dependem de ações e condições próprias, quando oferecidas.</p>
-</div>
-</section>
-
-
-
-
 <section class="panel hidden" id="registrationPanel" aria-label="Cadastro ou entrada">
 <div id="selectedPlanNotice" class="message" style="display:block;margin:0 0 16px">Escolha uma modalidade ou entre na sua conta.</div>
 <div id="sessionControls" class="message hidden" role="status" style="margin:12px 0"><span id="sessionStatusText">Você já está conectada a uma conta.</span><button type="button" id="signOutButton" class="secondary" style="display:block;margin-top:10px">Sair da conta</button></div>
@@ -3567,6 +3541,61 @@ details>summary{text-decoration:none!important}
       }
     },true);
   });
+})();
+</script>
+<script id="wallue-toque-cards-2026-12-27">
+(function(){
+ function fecharOutros(manter){
+  document.querySelectorAll('details[open]').forEach(function(d){
+   if(d===manter||d.contains(manter))return;
+   if(manter&&manter.contains&&manter.contains(d))return;
+   d.open=false;
+  });
+  document.querySelectorAll('.wc-merch-acc').forEach(function(p){if(p!==manter)p.hidden=true;});
+  document.querySelectorAll('.wc-merch-btn').forEach(function(b){
+   var p=b.parentElement&&b.parentElement.nextElementSibling;
+   if(p!==manter)b.setAttribute('aria-expanded','false');
+  });
+  document.querySelectorAll('.course-detail').forEach(function(p){if(p!==manter)p.hidden=true;});
+  document.querySelectorAll('.course-card[aria-controls]').forEach(function(c){
+   var p=document.getElementById(c.getAttribute('aria-controls'));
+   if(p!==manter){c.setAttribute('aria-expanded','false');var a=c.querySelector('.course-card-action');if(a)a.textContent=c.closest('.combo-item')?'Ver combos':'Ver curso';}
+  });
+ }
+ document.addEventListener('click',function(e){
+  var card=e.target.closest?e.target.closest('.course-card[aria-controls]'):null;
+  if(card){
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var panel=document.getElementById(card.getAttribute('aria-controls'));if(!panel)return;
+   var abrir=panel.hidden;fecharOutros(abrir?panel:null);
+   panel.hidden=!abrir;card.setAttribute('aria-expanded',String(abrir));
+   var acao=card.querySelector('.course-card-action');
+   if(acao)acao.textContent=abrir?(card.closest('.combo-item')?'Fechar combos':'Fechar curso'):(card.closest('.combo-item')?'Ver combos':'Ver curso');
+   if(abrir)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+   return;
+  }
+  var btn=e.target.closest?e.target.closest('.wc-merch-btn'):null;
+  if(btn){
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var alvo=btn.parentElement&&btn.parentElement.nextElementSibling;if(!alvo)return;
+   if(alvo.tagName==='DETAILS'){
+    var abrirD=!alvo.open;fecharOutros(abrirD?alvo:null);alvo.open=abrirD;btn.setAttribute('aria-expanded',String(abrirD));return;
+   }
+   var abrirP=alvo.hidden;fecharOutros(abrirP?alvo:null);alvo.hidden=!abrirP;btn.setAttribute('aria-expanded',String(abrirP));
+   return;
+  }
+  var link=e.target.closest?e.target.closest('[data-open-um-dia]'):null;
+  if(link){
+   var det=document.getElementById('um-dia-botao');
+   if(det)setTimeout(function(){fecharOutros(det);det.open=true;},80);
+  }
+ },true);
+ // Garante fechado ao carregar, mesmo vindo de link com âncora.
+ ['um-dia-botao','nossa-historia','missao-proposito','visibilidade-beneficios','cursos-profissionalizantes-botao'].forEach(function(id){
+  var d=document.getElementById(id);if(d)d.open=false;
+ });
+ document.querySelectorAll('.wc-merch-acc,.course-detail').forEach(function(p){p.hidden=true;});
+ document.querySelectorAll('.wc-merch-btn,.course-card[aria-controls]').forEach(function(b){b.setAttribute('aria-expanded','false');});
 })();
 </script>
 </body>
