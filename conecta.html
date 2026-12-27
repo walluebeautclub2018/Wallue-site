@@ -1264,7 +1264,7 @@ btn.addEventListener('click',function(){
 <p>Seu salão tem cadeira, mesa de manicure ou maca parada? Anuncie na Wallue Conecta e encontre profissional para ocupar esse espaço.</p>
 <p>Você é profissional e procura um lugar para atender? Encontre cadeira, mesa ou maca vaga perto de você.</p>
 <p><strong>Salão anuncia espaço vago:</strong> R$ 14,99/mês.<br><strong>Profissional procura cadeira ou maca vaga:</strong> R$ 14,99/mês.<br><strong>Profissional associada com Wallue Cadeira Livre:</strong> R$ 25,99/mês no total, já com os benefícios da plataforma.</p>
-<p>Associados têm mais vantagens. Consulte condições no FAQ.</p>
+<p>Associados têm mais vantagens. No cadastro de proprietário de salão, você escolhe se deseja alugar seu espaço e informa o que está livre. Consulte condições no FAQ.</p>
 </div></details>
 <details class="wc-acc wc-novo-acc" name="novidades-wallue"><summary>Casa Limpa pra Virada — Réveillon</summary><div class="wc-acc-body">
 <p><strong>Sua casa pronta para o Ano Novo, sem você se acabar na faxina.</strong></p>
@@ -1512,6 +1512,43 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <select id="companyDiscoveryConsent"><option value="false">Não</option><option value="true">Sim</option></select>
 <p class="fine">Se escolher Sim, você autoriza a Wallue Conecta a apresentar às empresas cadastradas apenas os dados profissionais informados aqui, sua cidade e sua disponibilidade. Seu WhatsApp e e-mail não serão exibidos nesta busca.</p>
 </div></div>
+<div id="wallueExtraChoices">
+<fieldset id="umDiaProfessionalFields" class="feature-item hidden" style="margin-top:16px;border-color:#c99a45">
+<legend><strong>Um dia de teste com a Ana</strong></legend>
+<p>Você aceita participar de um dia de teste com a Ana para mostrar seu trabalho a uma empresa associada?</p>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="umDiaProfessionalChoice" value="sim" style="width:auto"> Sim, quero participar</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="umDiaProfessionalChoice" value="agora_nao" style="width:auto"> Agora não</label>
+<p class="fine">Só para associados. Se uma empresa associada cadastrar uma oportunidade que combine com você, a Wallue Conecta avisa pela plataforma. O valor do dia de teste é a metade do preço combinado. <strong>Oportunidade em dobro:</strong> se você e o empresário aceitarem continuar, pode acontecer uma segunda chamada nas mesmas condições, até duas chamadas com o mesmo profissional. Seu contato não aparece grátis. A escolha não garante oportunidade nem contratação.</p>
+</fieldset>
+<fieldset id="umDiaBusinessFields" class="feature-item hidden" style="margin-top:16px;border-color:#c99a45">
+<legend><strong>Um dia de teste com a Ana</strong></legend>
+<p>Sua empresa quer participar de um dia de teste com a Ana para conhecer o trabalho de um profissional associado de perto?</p>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="umDiaBusinessChoice" value="sim" style="width:auto"> Sim, tenho interesse</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="umDiaBusinessChoice" value="agora_nao" style="width:auto"> Agora não</label>
+<p class="fine">Consulte as condições. Quando quiser, crie a oportunidade informando o serviço, o preço e a localidade, tudo muito claro. O profissional associado mostra o trabalho por um dia pela metade do preço combinado. <strong>Oportunidade em dobro:</strong> se os dois aceitarem continuar, pode acontecer uma segunda chamada nas mesmas condições, até duas chamadas com o mesmo profissional. O acerto dos valores é entre a empresa e o profissional.</p>
+</fieldset>
+<fieldset id="cadeiraLivreSalonFields" class="feature-item hidden" style="margin-top:16px;border-color:#c99a45">
+<legend><strong>Wallue Cadeira Livre — espaço para alugar</strong></legend>
+<p>Você deseja alugar o seu espaço, sua cadeira, sua mesa de manicure ou sua maca para um profissional associado?</p>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="cadeiraLivreRentChoice" value="sim" style="width:auto"> Sim, desejo alugar meu espaço</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="cadeiraLivreRentChoice" value="agora_nao" style="width:auto"> Agora não</label>
+<div id="cadeiraLivreRentDetails" class="hidden">
+<p><strong>O que está livre?</strong></p>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" name="cadeiraLivreSpace" value="cadeira" style="width:auto"> Cadeira de salão</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" name="cadeiraLivreSpace" value="mesa_manicure" style="width:auto"> Mesa de manicure</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" name="cadeiraLivreSpace" value="maca" style="width:auto"> Maca</label>
+<label for="cadeiraLivreSchedule">Dias e horários livres</label>
+<input id="cadeiraLivreSchedule" maxlength="180" placeholder="Ex.: segunda a sexta, das 9h às 18h">
+<label for="cadeiraLivrePriceConditions">Valor e condições do espaço</label>
+<input id="cadeiraLivrePriceConditions" maxlength="220" placeholder="Ex.: valor por dia, semana ou mês e o que está incluído">
+<label for="cadeiraLivreNeighborhood">Bairro do espaço</label>
+<input id="cadeiraLivreNeighborhood" maxlength="100" placeholder="Bairro onde fica o salão">
+<label for="cadeiraLivrePhotos">Fotos do espaço para análise</label>
+<input id="cadeiraLivrePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<p class="fine">As fotos passam por análise antes de aparecer. Não coloque telefone, WhatsApp, e-mail ou QR Code na imagem. Seu contato não aparece grátis: só depois do desbloqueio com 1 crédito. Anunciar não garante profissional nem contratação. Consulte as condições no FAQ antes de combinar.</p>
+</div>
+</fieldset>
+</div>
 </div>
 <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
 <label for="password">Senha (mínimo de 8 caracteres)</label><div style="display:flex;gap:8px;align-items:stretch"><input id="password" type="password" minlength="8" autocomplete="new-password" required style="flex:1"><button type="button" id="togglePasswordButton" aria-label="Mostrar ou ocultar senha" style="border:1px solid #d9cddd;border-radius:10px;background:#f7ebdd;padding:0 14px;font-size:18px">👁️</button></div><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px"><input id="keepConnected" type="checkbox" checked style="width:auto"><span>Continuar conectado neste aparelho</span></label>
@@ -1659,7 +1696,9 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <button type="button" class="info-close-button" data-info-close>Fechar</button>
  </div>
   <details name="wallue-faq"><summary>Como funciona a Wallue Cadeira Livre?</summary><p>O salão anuncia a cadeira, a mesa de manicure ou a maca que está vaga. A profissional procura o espaço que combina com o trabalho dela. A Wallue Conecta aproxima as duas partes. O salão pode informar os dias e horários em que o espaço está livre.</p></details>
-  <details name="wallue-faq"><summary>Quem combina o trabalho na Wallue Cadeira Livre?</summary><p>O combinado é entre a profissional e o dono do espaço. Eles acertam dias, horários, valores e a forma de trabalho, como MEI ou intermitente, conforme a lei. A Wallue Conecta conecta salão e profissional; a contratação e o combinado de trabalho são entre as partes.</p></details>
+  <details name="wallue-faq"><summary>Quem combina o trabalho na Wallue Cadeira Livre?</summary><p>O combinado é entre o profissional e o dono do espaço. Eles acertam dias, horários, valores e a forma de trabalho conforme a lei. A Wallue Conecta aproxima as partes e não garante profissional, cliente, contratação nem resultado. O contato não aparece grátis: só depois do desbloqueio com 1 crédito.</p></details>
+  <details name="wallue-faq"><summary>Alugar cadeira é a mesma coisa que salão parceiro?</summary><p>Não necessariamente. No aluguel do espaço, em regra o profissional conduz o próprio negócio, atende os próprios clientes, combina o próprio preço e paga pelo uso da cadeira, mesa ou maca. Na parceria da Lei nº 13.352/2016, o salão centraliza o recebimento do cliente, retém a cota-parte combinada e os tributos devidos pelo profissional e repassa o restante. São caminhos diferentes: o nome dado ao combinado não basta; vale como o trabalho acontece no dia a dia.</p></details>
+  <details name="wallue-faq"><summary>O que conferir antes de combinar cadeira, mesa ou maca?</summary><p>Deixe tudo por escrito antes de começar: espaço e equipamentos incluídos, dias e horários, valor ou percentual, quem recebe do cliente, quem fornece produtos, limpeza e manutenção, prazo para encerrar e responsabilidades de cada lado. Se for parceria de salão parceiro, a lei pede contrato escrito com cláusulas obrigatórias, duas testemunhas e homologação no sindicato da categoria ou, na falta dele, no órgão local do Ministério do Trabalho. O profissional parceiro pode ser MEI, mas ter MEI sozinho não substitui o contrato nem apaga risco se houver ordens, horário imposto e controle como empregado. Antes de assinar, confira o caso com contador, sindicato ou advogado.</p></details>
   <details name="wallue-faq"><summary>Sou profissional associada. Quanto pago na Wallue Cadeira Livre?</summary><p>Os valores ficam na seção <a href="#cadeira-livre-reveillon">Wallue Cadeira Livre</a>, num lugar só. Consulte condições nesta FAQ.</p></details>
   <details name="wallue-faq"><summary>Casa Limpa pra Virada: já posso contratar pela plataforma?</summary><p>Estamos preparando. Por enquanto, entre na lista de espera para ser avisada quando abrir. Os dias são 28, 29 e 30/12/2026, antes da virada, e também depois da virada, conforme a agenda de cada diarista. O contato da profissional só aparece após o desbloqueio com 1 crédito.</p></details>
   <details name="wallue-faq"><summary>Um dia de teste com a Ana: quem pode participar e quais são as regras?</summary><p>Somente associados da plataforma: profissional que procura oportunidade de trabalho e empresário associado que quer conhecer um bom trabalho de perto. Oportunidade em dobro: se o profissional e o empresário aceitarem continuar, pode acontecer uma segunda chamada nas mesmas condições, até duas chamadas com o mesmo profissional. Para o empresário utilizar os serviços pela metade do preço, isso só será aceito por intermédio da plataforma e por até duas chamadas com o mesmo profissional, caso o profissional aceite participar de novos testes nas mesmas condições. Como funciona? O empresário preencherá um cadastro informando qual serviço tem a ofertar, o preço e a localidade, tudo muito claro. O associado profissional mais próximo será acionado e informado pela Wallue Conecta. Aceitando prestar os serviços, terá acesso ao WhatsApp do contratante para acertar os quesitos finais. A Wallue Conecta não terá responsabilidade sobre valores a pagar; o acerto será entre contratante e profissional. Os associados participam de muitos benefícios e oportunidades da Wallue Conecta e têm desconto em cursos e serviços da plataforma, conforme as regras de cada um.</p></details>
@@ -1963,10 +2002,23 @@ document.getElementById('signupPhoto').addEventListener('change',e=>{const f=e.t
 
 let mode='signup';
 let requestedHubTarget='auto';
+
+function syncWallueExtraChoices(){
+ const profile=document.getElementById('profile').value;
+ const intent=document.getElementById('clientIntent').value;
+ const professionalChoice=profile==='professional'||(profile==='client'&&intent==='job_opportunities');
+ const businessChoice=profile==='salon'||profile==='company';
+ document.getElementById('umDiaProfessionalFields').classList.toggle('hidden',!professionalChoice);
+ document.getElementById('umDiaBusinessFields').classList.toggle('hidden',!businessChoice);
+ document.getElementById('cadeiraLivreSalonFields').classList.toggle('hidden',profile!=='salon');
+ const rentYes=document.querySelector('input[name="cadeiraLivreRentChoice"][value="sim"]')?.checked;
+ document.getElementById('cadeiraLivreRentDetails').classList.toggle('hidden',!(profile==='salon'&&rentYes));
+}
+document.querySelectorAll('input[name="cadeiraLivreRentChoice"]').forEach(input=>input.addEventListener('change',syncWallueExtraChoices));
 function syncProfileFields(){const selectedProfile=document.getElementById('profile').value;const isCompany=selectedProfile==='company',isClient=selectedProfile==='client';document.getElementById('instagramField').classList.toggle('hidden',isClient);document.getElementById('companyFields').classList.toggle('hidden',!isCompany);document.getElementById('companyName').required=isCompany;document.getElementById('neighborhood').required=!isCompany;document.getElementById('clientIntentFields').classList.toggle('hidden',!isClient);syncClientIntentFields();
  const serviceModeApplicable=['professional','salon'].includes(selectedProfile)||(selectedProfile==='client'&&document.getElementById('clientIntent').value==='job_opportunities');
  document.getElementById('serviceModeFields').classList.toggle('hidden',!serviceModeApplicable);
- document.getElementById('serviceMode').required=mode==='signup'&&serviceModeApplicable;const service=document.getElementById('service');const label=document.getElementById('serviceLabel');const intent=document.getElementById('clientIntent').value;const cleaning=['Diarista','Auxiliar de limpeza','Serviços gerais','Limpeza comercial','Limpeza residencial','Organização de eventos','Auxiliar de eventos','Limpeza pós-festa','Conservação e manutenção de ambientes','Cuidador de Idosos','Técnico de Enfermagem / Home Care','Outra função'];const beauty=['Manicure','Pedicure','Cabeleireiro(a)','Barbearia / Barbeiro(a)','Podologia','Estética','Bronzeamento','Depilação','Maquiagem','Design de sobrancelhas','Massoterapia','Tranças','Cuidador de Idosos','Diarista','Técnico de Enfermagem / Home Care','Serviços gerais','Outro'];const options=isCompany?cleaning:(isClient&&intent==='job_opportunities'?cleaning:beauty);const previous=service.value;label.textContent=isCompany?'Profissão ou serviço que sua empresa procura':(isClient&&intent==='job_opportunities'?'Área ou serviço que você oferece':'Profissão, serviço ou interesse principal');service.replaceChildren(new Option('Selecione uma opção',''),...options.map(value=>new Option(value,value)));service.value=options.includes(previous)?previous:'';service.required=isCompany;}
+ document.getElementById('serviceMode').required=mode==='signup'&&serviceModeApplicable;const service=document.getElementById('service');const label=document.getElementById('serviceLabel');const intent=document.getElementById('clientIntent').value;const cleaning=['Diarista','Auxiliar de limpeza','Serviços gerais','Limpeza comercial','Limpeza residencial','Organização de eventos','Auxiliar de eventos','Limpeza pós-festa','Conservação e manutenção de ambientes','Cuidador de Idosos','Técnico de Enfermagem / Home Care','Outra função'];const beauty=['Manicure','Pedicure','Cabeleireiro(a)','Barbearia / Barbeiro(a)','Podologia','Estética','Bronzeamento','Depilação','Maquiagem','Design de sobrancelhas','Massoterapia','Tranças','Cuidador de Idosos','Diarista','Técnico de Enfermagem / Home Care','Serviços gerais','Outro'];const options=isCompany?cleaning:(isClient&&intent==='job_opportunities'?cleaning:beauty);const previous=service.value;label.textContent=isCompany?'Profissão ou serviço que sua empresa procura':(isClient&&intent==='job_opportunities'?'Área ou serviço que você oferece':'Profissão, serviço ou interesse principal');service.replaceChildren(new Option('Selecione uma opção',''),...options.map(value=>new Option(value,value)));service.value=options.includes(previous)?previous:'';service.required=isCompany;syncWallueExtraChoices();}
 function syncClientIntentFields(){const isJob=document.getElementById('profile').value==='client'&&document.getElementById('clientIntent').value==='job_opportunities';document.getElementById('jobSeekerFields').classList.toggle('hidden',!isJob);}
 document.getElementById('profile').addEventListener('change',syncProfileFields);
 document.getElementById('clientIntent').addEventListener('change',()=>{syncClientIntentFields();syncProfileFields();});
