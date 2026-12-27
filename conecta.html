@@ -495,7 +495,7 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <div class="beneficio-dia">
 <p class="bd-kicker">Wallue Conecta</p>
 <h2>FIQUE DE OLHO</h2>
-<p class="bd-merchan">Volte sempre para olhar. No Fique de Olho de hoje pode ter uma informação interessante para a sua área ou um bônus para quem se associa.</p>
+<p class="bd-merchan">Volte sempre para olhar. No Fique de Olho de hoje, a cliente pode ganhar algum bônus da plataforma, receber informações do Brasil ou do mundo, com curiosidades ou uma frase motivacional, sempre com um conteúdo importante para cada um. Pode ter uma informação interessante para a sua área ou um bônus para quem se associa. Consulte condições.</p>
 <p class="bd-merchan">Hoje, associando-se, por mais <strong>R$ 1,99</strong> você leva o curso <strong>Captação de clientes</strong>.</p>
 <p class="bd-merchan"><strong>WALLUE conecta, conexões que transformam.</strong></p>
 <p style="text-align:center"><button type="button" class="wc-merch-btn bd-btn" aria-expanded="false">Ver o Fique de Olho de hoje</button></p>
@@ -584,7 +584,7 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <h3>Pacotes para empresas</h3>
 <p>Tem pacote de <strong>1 a 200 acessos</strong>. Quanto maior o pacote, menor o preço de cada acesso. A associação da empresa é separada.</p>
 <p><strong>Exemplo para começar:</strong> associação da empresa mais 1 colaborador em 1 curso = <strong>R$ 21,98</strong> no total.</p>
-<p>Veja todos os pacotes em <a href="#valores-wallue">“Valores organizados”</a>, num lugar só, para comparar com calma.</p>
+<p class="ec-valores-linha">Veja todos os pacotes em <a class="ec-valores-btn" href="#valores-wallue">Valores organizados</a> num lugar só, para comparar com calma.</p>
 <p><button type="button" class="ec-cta" onclick="document.getElementById('openSignupButton').click()">Associar empresa e comprar acessos</button></p>
 </div>
 </div>
@@ -3413,5 +3413,19 @@ details>summary:after,.wc-novo-acc>summary:after,#valores-wallue .valores-acc>su
 .retro-card{width:min(92vw,380px)!important;flex:0 0 min(92vw,380px)!important;box-sizing:border-box!important}
 .retro-card .ba img{width:100%!important;aspect-ratio:1/1!important;height:auto!important;object-fit:cover!important;object-position:center 22%!important;background:#2D0E35!important}
 @media(max-width:700px){main{padding-left:12px!important;padding-right:12px!important}.empresas-cursos .ec-panel{padding:18px 14px!important}.empresas-cursos .ec-brinde summary{padding:16px 14px!important}.empresas-cursos .ec-brinde-body{padding:0 14px 16px!important}.retro{padding:22px 8px!important}.retro-card{padding:14px!important}}
-</style></body>
+</style><style id="correcoes-jil-2026-12-27">
+/* Pacotes empresas: largura total e alinhado no celular */
+#cursos-empresas .empresas-cursos{width:100%;max-width:920px}
+#cursos-empresas .empresas-cursos-body{width:100%}
+#cursos-empresas .ec-panel{width:100%;max-width:none;margin-left:0;margin-right:0}
+#cursos-empresas .ec-valores-linha{line-height:2}
+#cursos-empresas .ec-valores-btn{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 4px;padding:8px 16px;border:1px solid #C99A45;border-radius:999px;background:#FFF9F1;color:#2D0E35!important;font-weight:900;text-decoration:none;white-space:nowrap}
+@media(max-width:700px){#cursos-empresas .empresas-cursos-body{padding:24px 12px 28px}#cursos-empresas .ec-panel{padding:20px 16px;font-size:18px}}
+/* ANTES/DEPOIS: foto inteira, sem corte e sem vazio bege */
+.retro-card .ba img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain!important;object-position:center;background:transparent}
+.retro-lightbox-box{width:min(96vw,620px)}
+.retro-big-figure img{width:auto;max-width:100%;height:auto;max-height:64dvh;margin:0 auto;object-fit:contain;object-position:center;background:transparent}
+details>summary{text-decoration:none!important}
+</style>
+</body>
 </html><script async data-explicit-opt-in="true" data-deployment-id="dpl_2NM6LHnt9cJBU51ckGr1p5b9qXv1" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
