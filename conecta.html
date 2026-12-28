@@ -1336,12 +1336,13 @@ btn.addEventListener('click',function(){
 <!-- Casa Limpa: para ESCONDER a lista de espera sem apagar cadastros, troque data-casa-limpa-visivel="sim" por "nao" abaixo. -->
 <details class="wc-acc wc-novo-acc" name="novidades-wallue" id="casa-limpa-lista-espera" data-casa-limpa-visivel="sim"><summary>Casa Limpa pra Virada — Réveillon</summary><div class="wc-acc-body">
 <p><strong>Sua casa pronta para o Ano Novo, sem você se acabar na faxina.</strong></p>
-<p>Diaristas com dias livres em <strong>29, 30 e 31/12/2026</strong> e também <strong>depois do Réveillon</strong>, para arrumar a casa depois da festa. Informe seu bairro e o dia.</p>
-<p><strong>Profissional diarista:</strong> entre na lista de oportunidade com seu bairro e seus dias livres. <strong>Cliente que quer contratar:</strong> você se associa ou compra crédito para desbloquear o contato.</p>
-<p>Entre na lista aqui mesmo: deixe seu nome, bairro e o dia que você precisa ou o dia que você pode atender. A gente avisa quando abrir.</p>
-<p>Contato da profissional <strong>nunca aparece grátis</strong>. Para desbloquear, a cliente se associa ou compra crédito e usa <strong>1 crédito</strong>, como nas regras da plataforma.</p>
+<p><strong>Dias:</strong><br>29/12/2026.<br>30/12/2026.<br>31/12/2026.<br>Depois do Réveillon, para arrumar a casa depois da festa.</p>
+<p><strong>Bônus de divulgação:</strong><br>Profissional diarista: R$ 1,99 para entrar na lista de oportunidade.<br>Cliente que quer faxina: R$ 1,99 para entrar no pedido.</p>
+<p><strong>Como funciona:</strong><br>Preencha nome, e-mail, bairro e dia.<br>Pague R$ 1,99.<br>A entrada só confirma depois do pagamento aprovado.</p>
+<p><strong>Contato da profissional:</strong><br>Nunca aparece grátis.<br>Para desbloquear, a cliente se associa ou compra crédito e usa 1 crédito.</p>
+<p><strong>Importante:</strong><br>Entrar na lista não é promessa de contratação.<br>Depende de bairro, dia e agenda.</p>
 <form id="casaLimpaForm" style="margin:18px auto;max-width:560px;padding:20px;background:#FFF9F1;border:2px solid #C99A45;border-radius:24px;color:#2D0E35;text-align:left">
-<p style="font-size:19px;margin-top:0"><strong>Quero entrar na lista de espera</strong><br>Preencha aqui mesmo, sem sair da plataforma.</p>
+<p style="font-size:19px;margin-top:0"><strong>Quero entrar — R$ 1,99</strong><br>Profissional diarista: R$ 1,99.<br>Cliente: R$ 1,99.<br>Preencha aqui mesmo e pague para confirmar.</p>
 <p><label for="casaLimpaTipo"><strong>Você precisa de diarista ou você pode atender?</strong></label><br>
 <select id="casaLimpaTipo" required style="width:100%;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35">
 <option value="">Escolha uma opção</option>
@@ -1350,6 +1351,8 @@ btn.addEventListener('click',function(){
 </select></p>
 <p><label for="casaLimpaNome"><strong>Seu nome</strong></label><br>
 <input id="casaLimpaNome" type="text" autocomplete="name" required maxlength="80" placeholder="Escreva seu nome" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35"></p>
+<p><label for="casaLimpaEmail"><strong>Seu e-mail para o pagamento</strong></label><br>
+<input id="casaLimpaEmail" type="email" autocomplete="email" required maxlength="120" placeholder="Exemplo: voce@email.com" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35"></p>
 <p><label for="casaLimpaBairro"><strong>Seu bairro</strong></label><br>
 <input id="casaLimpaBairro" type="text" required maxlength="80" placeholder="Exemplo: Centro" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35"></p>
 <p><label for="casaLimpaCidade"><strong>Sua cidade</strong></label><br>
@@ -1365,17 +1368,28 @@ btn.addEventListener('click',function(){
 <p><label for="casaLimpaContato"><strong>WhatsApp para a gente avisar você (se quiser)</strong></label><br>
 <input id="casaLimpaContato" type="tel" autocomplete="tel" maxlength="40" placeholder="Exemplo: 11 99999-9999" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35"></p>
 <p style="display:none" aria-hidden="true"><label>Não preencha<input id="casaLimpaSite" type="text" tabindex="-1" autocomplete="off"></label></p>
-<button id="casaLimpaEnviar" type="submit" style="width:100%;padding:16px 20px;font-size:18px;font-weight:900;background:#4A1B50;color:#FFF9F1;border:2px solid #C99A45;border-radius:999px;cursor:pointer">Entrar na lista de espera</button>
+<button id="casaLimpaEnviar" type="submit" style="width:100%;padding:16px 20px;font-size:18px;font-weight:900;background:#4A1B50;color:#FFF9F1;border:2px solid #C99A45;border-radius:999px;cursor:pointer">Pagar R$ 1,99 e entrar</button>
 <p id="casaLimpaMensagem" role="status" aria-live="polite" style="font-size:17px;margin-bottom:0"></p>
 </form>
 <script>(()=>{const bloco=document.getElementById('casa-limpa-lista-espera');if(bloco&&bloco.dataset.casaLimpaVisivel!=='sim'){bloco.hidden=true;return;}
 const form=document.getElementById('casaLimpaForm');if(!form)return;
 form.addEventListener('submit',async(e)=>{e.preventDefault();const btn=document.getElementById('casaLimpaEnviar'),msg=document.getElementById('casaLimpaMensagem');
-btn.disabled=true;btn.textContent='Guardando...';msg.textContent='';
-try{const r=await fetch('https://jfpjokqdaobgxfplupqr.supabase.co/functions/v1/casa-limpa-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:document.getElementById('casaLimpaTipo').value,nome:document.getElementById('casaLimpaNome').value,bairro:document.getElementById('casaLimpaBairro').value,cidade:document.getElementById('casaLimpaCidade').value,dia:document.getElementById('casaLimpaDia').value,contato:document.getElementById('casaLimpaContato').value,site:document.getElementById('casaLimpaSite').value})});
+btn.disabled=true;btn.textContent='Abrindo pagamento de R$ 1,99...';msg.textContent='';
+try{const r=await fetch('https://jfpjokqdaobgxfplupqr.supabase.co/functions/v1/casa-limpa-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:document.getElementById('casaLimpaTipo').value,nome:document.getElementById('casaLimpaNome').value,bairro:document.getElementById('casaLimpaBairro').value,cidade:document.getElementById('casaLimpaCidade').value,dia:document.getElementById('casaLimpaDia').value,contato:document.getElementById('casaLimpaContato').value,email:document.getElementById('casaLimpaEmail').value,site:document.getElementById('casaLimpaSite').value})});
 const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Não deu para guardar agora. Toque de novo em instantes.');
-msg.textContent=d.message||'Pronto! Você entrou na lista de espera.';form.reset();btn.textContent='Você entrou na lista de espera';}
-catch(err){msg.textContent=err.message;btn.disabled=false;btn.textContent='Entrar na lista de espera';}});})();</script>
+if(d.checkout_url){try{localStorage.setItem('casaLimpaPagamento',JSON.stringify({waitlist_id:d.waitlist_id,order_id:d.order_id}));}catch(_){}msg.textContent='Cadastro guardado. Abrindo o pagamento de R$ 1,99...';location.href=d.checkout_url;return;}msg.textContent=d.message||'Confira e tente de novo.';btn.disabled=false;btn.textContent='Pagar R$ 1,99 e entrar';}
+catch(err){msg.textContent=err.message;btn.disabled=false;btn.textContent='Pagar R$ 1,99 e entrar';}});
+try{const salvo=JSON.parse(localStorage.getItem('casaLimpaPagamento')||'null');
+if(salvo&&salvo.waitlist_id&&salvo.order_id){const msg=document.getElementById('casaLimpaMensagem');
+const b=document.createElement('button');b.type='button';b.textContent='Já paguei R$ 1,99 — confirmar minha entrada';
+b.style.cssText='width:100%;margin-top:12px;padding:16px 20px;font-size:18px;font-weight:900;background:#FFF9F1;color:#4A1B50;border:2px solid #C99A45;border-radius:999px;cursor:pointer';
+document.getElementById('casaLimpaForm').appendChild(b);
+b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Confirmando pagamento...';
+try{const r=await fetch('https://jfpjokqdaobgxfplupqr.supabase.co/functions/v1/casa-limpa-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',waitlist_id:salvo.waitlist_id,order_id:salvo.order_id})});
+const d=await r.json().catch(()=>({}));msg.textContent=d.message||d.error||'Não deu para confirmar agora. Não pague de novo.';
+if(d.approved){localStorage.removeItem('casaLimpaPagamento');b.remove();}else{b.disabled=false;b.textContent='Já paguei R$ 1,99 — confirmar minha entrada';}}
+catch(_){msg.textContent='Não deu para confirmar agora. Não pague de novo.';b.disabled=false;b.textContent='Já paguei R$ 1,99 — confirmar minha entrada';}});}}catch(_){}
+})();</script>
 </div></details>
 <script>(()=>{const itens=document.querySelectorAll('#cadeira-livre-reveillon details[name="novidades-wallue"]');itens.forEach(item=>item.addEventListener('toggle',()=>{if(!item.open)return;itens.forEach(outro=>{if(outro!==item)outro.open=false;});}));})();</script>
 </section>
@@ -1809,7 +1823,7 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
   <details name="wallue-faq"><summary>Foto de cliente pode ser publicada?</summary><p>Foto de cliente só com autorização. O profissional só pode publicar foto em que a cliente possa ser reconhecida se tiver autorização dela para essa divulgação. A cliente pode pedir a retirada da foto e a eliminação dos seus dados pelos canais da Wallue Conecta, sem custo. Em caso de denúncia, a Wallue poderá ocultar a foto enquanto analisa o pedido. <a href="mailto:wallueconecta@wallue.com.br?subject=Denunciar%20foto%20%2F%20pedir%20retirada&body=Ol%C3%A1%2C%20quero%20denunciar%20uma%20foto%20ou%20pedir%20a%20retirada%20de%20uma%20foto.%0A%0ALink%20ou%20nome%20do%20perfil%3A%0AMotivo%3A">Denunciar foto / pedir retirada</a> — sem precisar ter conta.</p></details>
 <button type="button" class="info-close-button" data-info-close>Fechar</button>
  </div>
-  <details name="wallue-faq"><summary>Casa Limpa pra Virada: já posso contratar pela plataforma?</summary><p>Estamos preparando. Por enquanto, entre na lista de espera para ser avisada quando abrir. Os dias são 29, 30 e 31/12/2026 e também depois do Réveillon, conforme a agenda de cada diarista. Profissional diarista entra na lista de oportunidade. Cliente que quer contratar se associa ou compra crédito: o contato nunca aparece grátis e só é desbloqueado com 1 crédito.</p></details>
+  <details name="wallue-faq"><summary>Casa Limpa pra Virada: quanto custa entrar?</summary><p><strong>Bônus de divulgação:</strong><br>Profissional diarista: R$ 1,99 para entrar na lista de oportunidade.<br>Cliente que quer faxina: R$ 1,99 para entrar no pedido.</p><p><strong>Dias:</strong><br>29/12/2026.<br>30/12/2026.<br>31/12/2026.<br>Depois do Réveillon.</p><p><strong>Contato:</strong><br>Nunca aparece grátis.<br>Para desbloquear, a cliente se associa ou compra crédito e usa 1 crédito.</p><p>Entrar na lista não é promessa de contratação. Depende de bairro, dia e agenda.</p></details>
   <details name="wallue-faq"><summary>Um dia de teste com a Ana: quem pode participar e quais são as regras?</summary><p>Somente associados da plataforma: profissional que procura oportunidade de trabalho e empresário associado que quer conhecer um bom trabalho de perto. Oportunidade em dobro: se o profissional e o empresário aceitarem continuar, pode acontecer uma segunda chamada nas mesmas condições, até duas chamadas com o mesmo profissional. Para o empresário utilizar os serviços pela metade do preço, isso só será aceito por intermédio da plataforma e por até duas chamadas com o mesmo profissional, caso o profissional aceite participar de novos testes nas mesmas condições. Como funciona? O empresário preencherá um cadastro informando qual serviço tem a ofertar, o preço e a localidade, tudo muito claro. O associado profissional mais próximo será acionado e informado pela Wallue Conecta. Aceitando prestar os serviços, terá acesso ao WhatsApp do contratante para acertar os quesitos finais. A Wallue Conecta não terá responsabilidade sobre valores a pagar; o acerto será entre contratante e profissional. Os associados participam de muitos benefícios e oportunidades da Wallue Conecta e têm desconto em cursos e serviços da plataforma, conforme as regras de cada um.</p></details>
  <div id="faq-servicos" class="feature-panel info-panel" style="text-align:left" hidden><h3>FAQ — Serviços gerais e diarista</h3>
   <details name="wallue-faq"><summary>Quem pode se cadastrar em serviços gerais e diarista?</summary><p>Profissionais autônomos dessas áreas, conforme as opções de cadastro. Associado aparece na busca e recebe oportunidades.</p></details>
