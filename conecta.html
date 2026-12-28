@@ -3780,5 +3780,32 @@ details>summary{text-decoration:none!important}
  document.querySelectorAll('.wc-merch-btn,.course-card[aria-controls]').forEach(function(b){b.setAttribute('aria-expanded','false');});
 })();
 </script>
+<style id="correcao-cadeira-acordeao-2026-12-28">
+details.wc-acc{box-sizing:border-box;width:100%;overflow:hidden}
+details.wc-acc>summary{box-sizing:border-box;width:100%}
+details.wc-acc>p,details.wc-acc>ul,details.wc-acc>ol,details.wc-acc>div:not(.wc-acc-body){box-sizing:border-box;margin:0;padding:0 20px 18px;line-height:1.55;text-align:left}
+details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
+@media(max-width:700px){details.wc-acc>p,details.wc-acc>ul,details.wc-acc>ol,details.wc-acc>div:not(.wc-acc-body){padding:0 16px 16px}}
+</style>
+<script id="correcao-acordeoes-2026-12-28">
+(function(){
+ document.addEventListener('click',function(e){
+  var summary=e.target.closest?e.target.closest('details>summary'):null;
+  if(!summary)return;
+  var alvo=summary.parentElement;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var abrir=!alvo.open;
+  if(abrir){
+   document.querySelectorAll('details[open]').forEach(function(d){
+    if(d===alvo||d.contains(alvo))return;
+    d.open=false;
+   });
+   document.querySelectorAll('.wc-merch-acc,.course-detail,.info-panel').forEach(function(p){p.hidden=true;});
+   document.querySelectorAll('.wc-merch-btn,.course-card[aria-controls],[data-info-open]').forEach(function(b){b.setAttribute('aria-expanded','false');});
+  }
+  alvo.open=abrir;
+ },true);
+})();
+</script>
 </body>
 </html><script async data-explicit-opt-in="true" data-deployment-id="dpl_2NM6LHnt9cJBU51ckGr1p5b9qXv1" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
