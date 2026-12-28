@@ -1394,6 +1394,39 @@ try{const r=await fetch('https://jfpjokqdaobgxfplupqr.supabase.co/functions/v1/c
 const d=await r.json().catch(()=>({}));msg.textContent=d.message||d.error||'Não deu para confirmar agora. Não pague de novo.';
 if(d.approved){localStorage.removeItem('casaLimpaPagamento');b.remove();}else{b.disabled=false;b.textContent='Já paguei R$ 1,99 — confirmar minha entrada';}}
 catch(_){msg.textContent='Não deu para confirmar agora. Não pague de novo.';b.disabled=false;b.textContent='Já paguei R$ 1,99 — confirmar minha entrada';}});}}catch(_){}
+// Retorno do Mercado Pago: volta direto para a Casa Limpa, abre a secao e confirma no servidor.
+try{
+ const params=new URLSearchParams(location.search);
+ const salvoRet=JSON.parse(localStorage.getItem('casaLimpaPagamento')||'null');
+ const widRet=params.get('waitlist_id')||(salvoRet&&salvoRet.waitlist_id)||'';
+ const voltou=params.get('casa_limpa_retorno')==='1'||location.hash==='#casa-limpa-lista-espera';
+ if(voltou&&bloco){
+  bloco.open=true;
+  setTimeout(()=>{bloco.scrollIntoView({behavior:'smooth',block:'start'});},350);
+  if(widRet){
+   const msgRet=document.getElementById('casaLimpaMensagem');
+   msgRet.textContent='Confirmando seu pagamento de R$ 1,99... Não pague de novo.';
+   const tentar=async(n)=>{
+    try{
+     const r=await fetch('https://jfpjokqdaobgxfplupqr.supabase.co/functions/v1/casa-limpa-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',waitlist_id:widRet,order_id:(salvoRet&&salvoRet.order_id)||''})});
+     const d=await r.json().catch(()=>({}));
+     if(d.approved){
+      msgRet.textContent=d.message||'Pagamento confirmado. Você entrou na Casa Limpa.';
+      msgRet.style.cssText='font-size:19px;font-weight:900;color:#2D0E35;background:#F6E2A6;border:2px solid #C99A45;border-radius:16px;padding:16px;margin-top:14px';
+      try{localStorage.removeItem('casaLimpaPagamento');}catch(_){}
+      form.querySelectorAll('button').forEach(b=>{b.remove();});
+      try{history.replaceState(null,'',location.pathname+'#casa-limpa-lista-espera');}catch(_){}
+      setTimeout(()=>{msgRet.scrollIntoView({behavior:'smooth',block:'center'});},250);
+      return;
+     }
+     if(n<4){setTimeout(()=>tentar(n+1),3000);return;}
+     msgRet.textContent=d.message||d.error||'Pagamento ainda não confirmado. Não pague de novo; toque em confirmar em instantes.';
+    }catch(_){ if(n<4){setTimeout(()=>tentar(n+1),3000);}else{msgRet.textContent='Não deu para confirmar agora. Não pague de novo.';} }
+   };
+   tentar(0);
+  }
+ }
+}catch(_){}
 })();</script>
 </div></details>
 <script>(()=>{const itens=document.querySelectorAll('#cadeira-livre-reveillon details[name="novidades-wallue"]');itens.forEach(item=>item.addEventListener('toggle',()=>{if(!item.open)return;itens.forEach(outro=>{if(outro!==item)outro.open=false;});}));})();</script>
