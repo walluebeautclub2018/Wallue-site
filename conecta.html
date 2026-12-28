@@ -1306,13 +1306,49 @@ btn.addEventListener('click',function(){
   <details name="cadeira-livre-faq" class="wc-acc"><summary>O que conferir antes de combinar cadeira, mesa ou maca?</summary><p>Deixe tudo por escrito antes de começar: espaço e equipamentos incluídos, dias e horários, valor ou percentual, quem recebe do cliente, quem fornece produtos, limpeza e manutenção, prazo para encerrar e responsabilidades de cada lado. Se for parceria de salão parceiro, a lei pede contrato escrito com cláusulas obrigatórias, duas testemunhas e homologação no sindicato da categoria ou, na falta dele, no órgão local do Ministério do Trabalho. O profissional parceiro pode ser MEI, mas ter MEI sozinho não substitui o contrato nem apaga risco se houver ordens, horário imposto e controle como empregado. Antes de assinar, confira o caso com contador, sindicato ou advogado.</p></details>
   <details name="cadeira-livre-faq" class="wc-acc"><summary>Sou profissional associada. Quanto pago na Wallue Cadeira Livre?</summary><p>Salão anuncia espaço vago: R$ 16,99/mês. Profissional procura cadeira, mesa de manicure ou maca vaga: R$ 16,99/mês. Para desbloquear um contato, a profissional precisa ter crédito válido: todo mês ganha 3 créditos de bonificação, não cumulativos; se precisar de mais contatos, compra crédito avulso ou pacote.</p></details>
 </div></details>
-<details class="wc-acc wc-novo-acc" name="novidades-wallue"><summary>Casa Limpa pra Virada — Réveillon</summary><div class="wc-acc-body">
+<!-- Casa Limpa: para ESCONDER a lista de espera sem apagar cadastros, troque data-casa-limpa-visivel="sim" por "nao" abaixo. -->
+<details class="wc-acc wc-novo-acc" name="novidades-wallue" id="casa-limpa-lista-espera" data-casa-limpa-visivel="sim"><summary>Casa Limpa pra Virada — Réveillon</summary><div class="wc-acc-body">
 <p><strong>Sua casa pronta para o Ano Novo, sem você se acabar na faxina.</strong></p>
 <p>Diaristas com dias livres em <strong>28, 29 e 30/12/2026</strong> e também depois da virada. Informe seu bairro e o dia que você precisa.</p>
 <p>Profissional: mostre seu trabalho, seu bairro e seus dias livres. Cliente: encontre ajuda perto de você para deixar a casa limpa e cheirosa.</p>
 <p>Estamos preparando a Casa Limpa pra Virada. Entre na lista de espera para ser avisada quando abrir: deixe seu nome, bairro e o dia que você precisa ou o dia que você pode atender.</p>
 <p>Contato da profissional não aparece grátis. Para desbloquear o contato, usa <strong>1 crédito</strong>, como nas regras da plataforma.</p>
-<p><a href="mailto:wallueconecta@wallue.com.br?subject=Casa%20Limpa%20pra%20Virada%20-%20lista%20de%20espera">Quero entrar na lista de espera</a></p>
+<form id="casaLimpaForm" style="margin:18px auto;max-width:560px;padding:20px;background:#FFF9F1;border:2px solid #C99A45;border-radius:24px;color:#2D0E35;text-align:left">
+<p style="font-size:19px;margin-top:0"><strong>Quero entrar na lista de espera</strong><br>Preencha aqui mesmo, sem sair da plataforma.</p>
+<p><label for="casaLimpaTipo"><strong>Você precisa de diarista ou você pode atender?</strong></label><br>
+<select id="casaLimpaTipo" required style="width:100%;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35">
+<option value="">Escolha uma opção</option>
+<option value="precisa">Eu preciso de diarista</option>
+<option value="atende">Eu sou profissional e posso atender</option>
+</select></p>
+<p><label for="casaLimpaNome"><strong>Seu nome</strong></label><br>
+<input id="casaLimpaNome" type="text" autocomplete="name" required maxlength="80" placeholder="Escreva seu nome" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35"></p>
+<p><label for="casaLimpaBairro"><strong>Seu bairro</strong></label><br>
+<input id="casaLimpaBairro" type="text" required maxlength="80" placeholder="Exemplo: Centro" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35"></p>
+<p><label for="casaLimpaCidade"><strong>Sua cidade</strong></label><br>
+<input id="casaLimpaCidade" type="text" maxlength="80" placeholder="Exemplo: São Paulo" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35"></p>
+<p><label for="casaLimpaDia"><strong>Qual dia?</strong></label><br>
+<select id="casaLimpaDia" required style="width:100%;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35">
+<option value="">Escolha o dia</option>
+<option value="28/12/2026">28/12/2026</option>
+<option value="29/12/2026">29/12/2026</option>
+<option value="30/12/2026">30/12/2026</option>
+<option value="depois_da_virada">Depois da virada</option>
+</select></p>
+<p><label for="casaLimpaContato"><strong>WhatsApp para a gente avisar você (se quiser)</strong></label><br>
+<input id="casaLimpaContato" type="tel" autocomplete="tel" maxlength="40" placeholder="Exemplo: 11 99999-9999" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #C99A45;border-radius:14px;background:#FFFFFF;color:#2D0E35"></p>
+<p style="display:none" aria-hidden="true"><label>Não preencha<input id="casaLimpaSite" type="text" tabindex="-1" autocomplete="off"></label></p>
+<button id="casaLimpaEnviar" type="submit" style="width:100%;padding:16px 20px;font-size:18px;font-weight:900;background:#4A1B50;color:#FFF9F1;border:2px solid #C99A45;border-radius:999px;cursor:pointer">Entrar na lista de espera</button>
+<p id="casaLimpaMensagem" role="status" aria-live="polite" style="font-size:17px;margin-bottom:0"></p>
+</form>
+<script>(()=>{const bloco=document.getElementById('casa-limpa-lista-espera');if(bloco&&bloco.dataset.casaLimpaVisivel!=='sim'){bloco.hidden=true;return;}
+const form=document.getElementById('casaLimpaForm');if(!form)return;
+form.addEventListener('submit',async(e)=>{e.preventDefault();const btn=document.getElementById('casaLimpaEnviar'),msg=document.getElementById('casaLimpaMensagem');
+btn.disabled=true;btn.textContent='Guardando...';msg.textContent='';
+try{const r=await fetch('https://gfjxhyhhmebqespecbwp.supabase.co/functions/v1/recep-staging-app',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'casa_limpa_waitlist',tipo:document.getElementById('casaLimpaTipo').value,nome:document.getElementById('casaLimpaNome').value,bairro:document.getElementById('casaLimpaBairro').value,cidade:document.getElementById('casaLimpaCidade').value,dia:document.getElementById('casaLimpaDia').value,contato:document.getElementById('casaLimpaContato').value,site:document.getElementById('casaLimpaSite').value})});
+const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Não deu para guardar agora. Toque de novo em instantes.');
+msg.textContent=d.message||'Pronto! Você entrou na lista de espera.';form.reset();btn.textContent='Você entrou na lista de espera';}
+catch(err){msg.textContent=err.message;btn.disabled=false;btn.textContent='Entrar na lista de espera';}});})();</script>
 </div></details>
 <script>(()=>{const itens=document.querySelectorAll('#cadeira-livre-reveillon details[name="novidades-wallue"]');itens.forEach(item=>item.addEventListener('toggle',()=>{if(!item.open)return;itens.forEach(outro=>{if(outro!==item)outro.open=false;});}));})();</script>
 </section>
