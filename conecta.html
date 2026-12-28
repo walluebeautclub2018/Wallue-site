@@ -2519,6 +2519,7 @@ if(savedPlan&&['client_monthly','professional_monthly','salon_monthly','company_
 await openMemberAreas(result.data.user,requestedHubTarget);
 requestedHubTarget='auto';
 await refreshSessionControls();
+try{if(new URLSearchParams(location.search).get('renewal')==='pending'){var rm=document.getElementById('directoryMessage');if(rm){rm.textContent='Renovação: se você já pagou, aguarde a confirmação do Mercado Pago e entre novamente para ver seu acesso renovado. Não pague de novo.';rm.className='message';rm.style.display='block';}}}catch(e){}
 checkReturnedCheckout();
 }
 message.className='message';message.style.display='block';
@@ -2804,7 +2805,7 @@ document.getElementById('memberRenewButton')?.addEventListener('click',async()=>
   if(!confirm('Renovar seu acesso por mais 30 dias com pagamento avulso de '+preco+'? Não há débito automático.'))return;
   b.disabled=true;b.textContent='Preparando pagamento…';
   try{
-    const sellerCode=await sellerCodeForCheckout(); const {data,error}=await supabase.functions.invoke('create-manual-renewal-checkout',{body:{seller_code:sellerCode}});
+    const sellerCode=await sellerCodeForCheckout(); const {data,error}=await supabase.functions.invoke('create-manual-renewal-checkout',{body:{seller_code:sellerCode,return_url:location.origin+location.pathname}});
     if(error||!data?.checkout_url)throw new Error(data?.error||'Não foi possível iniciar a renovação. Tente novamente.');
     location.href=data.checkout_url;
   }catch(e){alert(e.message||'Não foi possível iniciar a renovação.');b.disabled=false;b.textContent='Renovar meu acesso';}
@@ -3927,4 +3928,4 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
 })();
 </script>
 </body>
-</html><script async data-explicit-opt-in="true" data-deployment-id="dpl_2NM6LHnt9cJBU51ckGr1p5b9qXv1" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
+</html><script async data-explicit-opt-in="true" data-deployment-id="dpl_2NM6LHnt9cJBU51ckGr1p5b9qXv1" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_55zxvMZHw5VUR5ZH8UBoEJG2t94Q" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
