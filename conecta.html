@@ -1339,7 +1339,7 @@ btn.addEventListener('click',function(){
 <p><strong>Sua casa pronta para o Ano Novo, sem você se acabar na faxina.</strong></p>
 <p><strong>Dias:</strong><br>29/12/2026.<br>30/12/2026.<br>31/12/2026.<br>Depois do Réveillon, para arrumar a casa depois da festa.</p>
 <p><strong>Bônus de divulgação:</strong><br>Profissional diarista: R$ 1,99 para entrar na lista de oportunidade.<br>Cliente que quer faxina: R$ 1,99 para entrar no pedido.</p>
-<p><strong>Como funciona:</strong><br>Preencha nome, e-mail, bairro e dia.<br>Pague R$ 1,99.<br>A entrada só confirma depois do pagamento aprovado.</p>
+<p><strong>Como funciona:</strong><br>Preencha nome, e-mail, bairro e dia.<br>Pague R$ 1,99.<br>A entrada só confirma depois do pagamento aprovado.<br>Depois do pagamento confirmado, você recebe no seu e-mail as informações do seu cadastro.</p>
 <p><strong>Contato da profissional:</strong><br>Nunca aparece grátis.<br>Cadastro da lista de espera de R$ 1,99:<br>Já vale por 1 crédito.<br>Se precisar desbloquear 1 contato:<br>Usa esse crédito.<br>Quer outro contato:<br>Compra crédito.</p>
 <p><strong>Importante:</strong><br>Entrar na lista não é promessa de contratação.<br>Depende de bairro, dia e agenda.</p>
 <form id="casaLimpaForm" style="margin:18px auto;max-width:560px;padding:20px;background:#FFF9F1;border:2px solid #C99A45;border-radius:24px;color:#2D0E35;text-align:left">
@@ -1373,6 +1373,9 @@ btn.addEventListener('click',function(){
 <p style="display:none" aria-hidden="true"><label>Não preencha<input id="casaLimpaSite" type="text" tabindex="-1" autocomplete="off"></label></p>
 <button id="casaLimpaEnviar" type="submit" style="width:100%;padding:16px 20px;font-size:18px;font-weight:900;background:#4A1B50;color:#FFF9F1;border:2px solid #C99A45;border-radius:999px;cursor:pointer">Pagar R$ 1,99 e entrar</button>
 <p id="casaLimpaMensagem" role="status" aria-live="polite" style="font-size:17px;margin-bottom:0"></p>
+<button type="button" id="casaLimpaVerCadastro" style="width:100%;margin-top:12px;padding:14px 18px;font-size:17px;font-weight:900;background:#FFF9F1;color:#4A1B50;border:2px solid #C99A45;border-radius:999px;cursor:pointer">Ver meu cadastro</button>
+<div id="casaLimpaVerCadastroInfo" hidden style="margin-top:12px;padding:16px;background:#F6E2A6;border:2px solid #C99A45;border-radius:16px;font-size:17px"><strong>Seu cadastro fica no seu e-mail.</strong><br>Depois do pagamento confirmado, enviamos para o e-mail do cadastro:<br>Nome.<br>Bairro.<br>Cidade.<br>Dia.<br>Tipo: profissional ou cliente.<br>Pagamento confirmado de R$ 1,99.<br>1 crédito.<br>Confira também spam/lixo eletrônico.</div>
+<script>document.getElementById('casaLimpaVerCadastro').addEventListener('click',()=>{const i=document.getElementById('casaLimpaVerCadastroInfo');i.hidden=!i.hidden;});</script>
 </form>
 <script>(()=>{const bloco=document.getElementById('casa-limpa-lista-espera');if(bloco&&bloco.dataset.casaLimpaVisivel!=='sim'){bloco.hidden=true;return;}
 const form=document.getElementById('casaLimpaForm');if(!form)return;
