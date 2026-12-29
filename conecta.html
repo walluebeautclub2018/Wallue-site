@@ -1426,6 +1426,12 @@ btn.addEventListener('click',function(){
 #missao-brasil-2027 .missao-ong-code input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #C99A45;border-radius:12px;background:#fff;color:#2D0E35;font:inherit;font-weight:600}
 #missao-brasil-2027 .missao-ong-code button{width:100%;padding:15px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#4A1B50,#2D0E35);color:#F6E2A6;font:inherit;font-size:18px;font-weight:900;cursor:not-allowed;opacity:.88}
 #missao-brasil-2027 .missao-ong-code p{margin:0;color:#2D0E35;font-size:16px;line-height:1.45}
+#missao-brasil-2027 .missao-form{display:grid;gap:12px;max-width:760px;margin:0 auto;text-align:left}
+#missao-brasil-2027 .missao-form label{display:grid;gap:7px;color:#2D0E35;font-weight:800;font-size:17px}
+#missao-brasil-2027 .missao-form input,#missao-brasil-2027 .missao-form select{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #C99A45;border-radius:12px;background:#fff;color:#2D0E35;font:inherit;font-weight:600}
+#missao-brasil-2027 .missao-form .missao-check{display:flex;align-items:flex-start;gap:10px;font-weight:700;line-height:1.4}
+#missao-brasil-2027 .missao-form .missao-check input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+#missao-brasil-2027 .missao-form button{width:100%;padding:15px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#4A1B50,#2D0E35);color:#F6E2A6;font:inherit;font-size:18px;font-weight:900;cursor:not-allowed;opacity:.88}
 @media(max-width:640px){#missao-brasil-2027 .missao-body{padding:8px 6px 18px}#missao-brasil-2027 .missao-hero{grid-template-columns:1fr;padding:16px}#missao-brasil-2027 .missao-hero img.missao-ana{width:min(100%,320px);height:auto;max-height:none}}
 </style>
 <details class="wc-acc missao-acc" name="novidades-wallue" id="missao-brasil-botao"><summary>Wallue Conecta Missão Brasil — Cursos Profissionalizantes 2027</summary><div class="wc-acc-body missao-body">
@@ -1546,6 +1552,43 @@ btn.addEventListener('click',function(){
 <button type="button" disabled aria-disabled="true">Quero o Cuidador Completo</button>
 </div>
 </div></div></details>
+<details class="wc-acc missao-sub" name="missao-brasil-detalhes" id="cadastro-ong-missao"><summary>Cadastro da ONG</summary><div class="wc-acc-body">
+<p><strong>Tenho interesse, quero me cadastrar.</strong></p>
+<p>Formulário leve para a direção da instituição ou ONG demonstrar interesse na parceria.</p>
+<form class="missao-form" aria-label="Cadastro leve da instituição ou ONG">
+<label for="missao-ong-instituicao">Nome da instituição ou ONG
+<input id="missao-ong-instituicao" type="text" placeholder="Nome da instituição" disabled>
+</label>
+<label for="missao-ong-direcao">Nome da pessoa da direção
+<input id="missao-ong-direcao" type="text" placeholder="Nome de quem responde pela instituição" disabled>
+</label>
+<label for="missao-ong-email">E-mail de contato
+<input id="missao-ong-email" type="email" placeholder="E-mail da direção" disabled>
+</label>
+<label for="missao-ong-whatsapp">WhatsApp de contato
+<input id="missao-ong-whatsapp" type="tel" placeholder="WhatsApp com DDD" disabled>
+</label>
+<label for="missao-ong-cidade">Cidade e estado
+<input id="missao-ong-cidade" type="text" placeholder="Cidade / UF" disabled>
+</label>
+<label for="missao-ong-quantidade">Quantidade de bolsas de interesse
+<input id="missao-ong-quantidade" type="number" min="1" placeholder="Exemplo: 100" disabled>
+</label>
+<label class="missao-check" for="missao-ong-autorizacao">
+<input id="missao-ong-autorizacao" type="checkbox" disabled>
+<span>Autorizo a Wallue Conecta a divulgar o nome e a logo da instituição como parceira da Missão Brasil, depois da aprovação do cadastro.</span>
+</label>
+<button type="button" disabled aria-disabled="true">Tenho interesse, quero me cadastrar</button>
+</form>
+</div></details>
+<details class="wc-acc missao-sub" name="missao-brasil-detalhes"><summary>Veja como funciona</summary><div class="wc-acc-body">
+<ul class="missao-lines">
+<li><strong>Importância dos cursos</strong>Os cursos ajudam a aluna a começar com informação de qualidade, cuidado e mais confiança para dar os primeiros passos.</li>
+<li><strong>Cuidado com as pessoas</strong>A parceria aproxima conhecimento de quem tem talento e dom guardados e ainda não sabe como começar.</li>
+<li><strong>Valores simbólicos</strong>Os valores da campanha são simbólicos e ajudam no auxílio à manutenção da plataforma, para a aluna começar com compromisso e dignidade.</li>
+<li><strong>Parceria com a instituição</strong>A direção indica as alunas, a Wallue Conecta aprova a instituição e libera código e link próprios, com quantidade combinada de bolsas.</li>
+</ul>
+</div></details>
 <details class="wc-acc missao-sub" name="missao-brasil-detalhes"><summary>Como funciona para a instituição ou ONG</summary><div class="wc-acc-body">
 <ul class="missao-lines">
 <li><strong>Primeiro, a diretora conhece a campanha</strong>Depois, se aceitar, envia o nome e os dados da instituição ou ONG.</li>
