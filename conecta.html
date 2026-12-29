@@ -1781,7 +1781,7 @@ try{
 <h2 class="wc-destaque-titulo">Um dia de teste com a Ana — Benefícios para associado profissional e empresas associadas</h2><figure style="margin:18px auto;max-width:540px"><img data-wallue-b64="/assets-wallue/um-dia-teste-ana.webp.b64" alt="Ana da Wallue Conecta apresentando profissional associada com bolsa de material chegando a um salão, recebida pela empresária" width="720" height="1760" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;border:3px solid #C99A45;border-radius:24px"></figure>
 <details class="wc-acc" id="um-dia-botao"><summary>Veja como funciona</summary><div class="wc-acc-body">
 <div style="max-width:860px;margin:18px auto;padding:20px;background:#FFF9F1;border:2px solid #C99A45;border-radius:24px;color:#2D0E35;text-align:left">
-<p style="font-size:19px"><strong>Você aceita participar de um dia de teste pela metade do preço para mostrar seu trabalho? Veja como funciona.</strong></p>
+<p style="font-size:19px"><strong>Você aceita participar pela metade do preço para mostrar seu trabalho?</strong></p>
 <p>O profissional associado tem a oportunidade de mostrar seus serviços, e o empresário, de comprovar a qualidade.</p>
 <p><strong>Para quem pode ser?</strong> Pode ser para diarista, serviços gerais, escovista, cabeleireira, manicure, bronzeamento e outros serviços da Wallue Conecta, conforme a oportunidade cadastrada pela empresa associada. A conexão acontece conforme a oportunidade cadastrada e o aceite dos dois lados.</p>
 <p><strong>Quem ganha com isso? Os dois.</strong> Com serviços de qualidade comprovada, o profissional tem a possibilidade de ser chamado novamente ou até ser contratado.</p>
@@ -1790,7 +1790,7 @@ try{
 <p><strong>Regras aplicadas:</strong></p>
 <ul>
 <li>Para o empresário utilizar os serviços pela metade do preço, isso só será aceito por intermédio da plataforma e por até <strong>duas chamadas com o mesmo profissional</strong>, caso o profissional aceite participar de novos testes nas mesmas condições.</li>
-<li><strong>Como funciona?</strong> O empresário preencherá um cadastro informando qual serviço tem a ofertar, o preço e a localidade, tudo muito claro.</li>
+<li><strong>Como acontece?</strong> O empresário preencherá um cadastro informando qual serviço tem a ofertar, o preço e a localidade, tudo muito claro.</li>
 <li>O associado profissional mais próximo será acionado e informado pela Wallue Conecta. Aceitando prestar os serviços, terá acesso ao WhatsApp do contratante para acertar os quesitos finais.</li>
 <li>A Wallue Conecta não terá responsabilidade sobre valores a pagar; o acerto será entre contratante e profissional.</li>
 </ul>
@@ -2058,6 +2058,13 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <input id="cadeiraLivrePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
 <p class="fine">As fotos passam por análise antes de aparecer. Não coloque telefone, WhatsApp, e-mail ou QR Code na imagem. Seu contato não aparece grátis: só depois do desbloqueio com 1 crédito. Anunciar divulga seu espaço ou trabalho para pessoas interessadas em se conectar. Consulte as condições no FAQ antes de combinar.</p>
 </div>
+</fieldset>
+<fieldset id="muralAntesDepoisFields" class="feature-item hidden" style="margin-top:16px;border-color:#c99a45">
+<legend><strong>Mural de associados — Antes e depois</strong></legend>
+<p>Você autoriza mostrar seu trabalho no mural de associados?</p>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="radio" name="muralAntesDepoisChoice" value="sim" style="width:auto;margin-top:4px"><span><strong>Sim, autorizo</strong> colocar meu antes e depois no mural.</span></label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="radio" name="muralAntesDepoisChoice" value="agora_nao" style="width:auto"> Agora não</label>
+<p class="fine">No mural aparece só o seu nome, a sua área, a sua região (bairro e cidade) e as 2 fotos do seu trabalho, uma do antes e uma do depois, depois da análise da Wallue Conecta. Não aparece telefone, WhatsApp, e-mail nem QR Code. Foto de cliente só entra com a autorização dela. Não coloque contato na imagem.</p>
 </fieldset>
 </div>
 </div>
@@ -2545,6 +2552,7 @@ function syncWallueExtraChoices(){
  document.getElementById('umDiaProfessionalFields').classList.toggle('hidden',!professionalChoice);
  document.getElementById('umDiaBusinessFields').classList.toggle('hidden',!businessChoice);
  document.getElementById('cadeiraLivreSalonFields').classList.toggle('hidden',profile!=='salon');
+ document.getElementById('muralAntesDepoisFields').classList.toggle('hidden',!['professional','salon'].includes(profile));
  const rentYes=document.querySelector('input[name="cadeiraLivreRentChoice"][value="sim"]')?.checked;
  document.getElementById('cadeiraLivreRentDetails').classList.toggle('hidden',!(profile==='salon'&&rentYes));
  const umDiaBusinessYes=document.querySelector('input[name="umDiaBusinessChoice"][value="sim"]')?.checked;
@@ -2731,7 +2739,10 @@ company_discovery_consent_at:profile==='client'&&document.getElementById('client
 candidate_job_title:profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'?document.getElementById('candidateJobTitle').value:null,
 candidate_experience:profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'?document.getElementById('candidateExperience').value:null,
 candidate_skills:profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'?document.getElementById('candidateSkills').value.trim():null,
-candidate_availability:profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'?document.getElementById('candidateAvailability').value:null
+candidate_availability:profile==='client'&&document.getElementById('clientIntent').value==='job_opportunities'?document.getElementById('candidateAvailability').value:null,
+mural_antes_depois_autorizado:['professional','salon'].includes(profile)&&document.querySelector('input[name="muralAntesDepoisChoice"][value="sim"]')?.checked===true,
+mural_antes_depois_autorizado_em:['professional','salon'].includes(profile)&&document.querySelector('input[name="muralAntesDepoisChoice"][value="sim"]')?.checked===true?new Date().toISOString():null,
+mural_antes_depois_escopo:['professional','salon'].includes(profile)&&document.querySelector('input[name="muralAntesDepoisChoice"][value="sim"]')?.checked===true?'nome_area_regiao_e_fotos_apos_analise_sem_contato':null
 };
 if(signupPhoto)await savePendingProfilePhoto(email,signupPhoto);
 if(paidRecoveryMode){
