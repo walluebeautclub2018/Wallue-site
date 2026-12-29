@@ -425,7 +425,7 @@ figure:has(>img[data-wallue-b64]:not(.wallue-img-loaded)){background:linear-grad
 function carregar(){if(loaded||loading)return;loading=true;aviso.textContent='Carregando o vídeo...';fetch('/assets-wallue/video-recepcionista-temas-v4.mp4.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(b){var bin=atob(b.trim()),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));loaded=true;aviso.textContent='Toque no play para assistir. A Ana mostra como escolher o tema, colocar a sua foto e deixar a mensagem pronta.';}).catch(function(){aviso.textContent='Não consegui carregar o vídeo agora. Toque de novo em instantes.';}).finally(function(){loading=false;});}
 vid.addEventListener('click',carregar);
 var btn=vid.closest('.wc-merch-acc').previousElementSibling.querySelector('.wc-merch-btn');
-if(btn)btn.addEventListener('click',function(){setTimeout(function(){if(!vid.closest('.wc-merch-acc').hidden)carregar();else vid.pause();},50);});
+if(btn)document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.wc-merch-btn')===btn)setTimeout(function(){if(!vid.closest('.wc-merch-acc').hidden)carregar();else vid.pause();},50);},true);
 })();
 </script>
 <h2>Você já imaginou deixar a sua divulgação pronta em poucos cliques?</h2>
@@ -1391,7 +1391,7 @@ btn.addEventListener('click',function(){
 <section class="merch" id="missao-brasil-2027" aria-label="Wallue Conecta Missão Brasil — Cursos Profissionalizantes 2027">
 <style>
 #missao-brasil-2027 .missao-acc{max-width:980px;margin:0 auto;background:#FFF9F1}
-#missao-brasil-2027 .missao-acc>summary{font-size:clamp(21px,5vw,30px);text-align:center;justify-content:center;line-height:1.25}
+#missao-brasil-2027 .missao-acc>summary{font-size:clamp(22px,5vw,30px);text-align:center;justify-content:center;line-height:1.25}
 #missao-brasil-2027 .missao-body{padding:10px 14px 22px;color:#2D0E35}
 #missao-brasil-2027 .missao-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:center;max-width:860px;margin:8px auto 18px;padding:20px;border:2px solid #C99A45;border-radius:24px;background:linear-gradient(150deg,#2D0E35,#4A1B50);color:#FFF9F1;box-sizing:border-box}
 #missao-brasil-2027 .missao-hero img.missao-ana{display:block;width:min(100%,360px);height:auto;max-height:none;margin:0 auto;object-fit:contain;object-position:center top;border-radius:18px}
@@ -4093,7 +4093,6 @@ details>summary{text-decoration:none!important}
   document.querySelectorAll('[data-info-open]').forEach(function(b){add(b,document.getElementById(b.getAttribute('data-info-open')),'panel');});
   document.querySelectorAll('.course-card[aria-controls]').forEach(function(b){add(b,document.getElementById(b.getAttribute('aria-controls')),'course');});
   document.querySelectorAll('[data-app-tab]').forEach(function(b){add(b,document.getElementById(b.getAttribute('aria-controls')),'panel');});
-  add(document.getElementById('openEmpresasButton'),document.getElementById('empresasCursosCard'),'panel');
 
   function isOpen(unit){
     return unit.kind==='details' ? !!unit.panel.open : !unit.panel.hidden;
@@ -4112,13 +4111,33 @@ details>summary{text-decoration:none!important}
       });
     }
   }
+  function scopeOf(el){
+    var p=el&&el.parentElement;
+    while(p){
+      if(p.matches&&p.matches('details,.wc-merch-acc,.info-panel,.course-detail'))return p;
+      p=p.parentElement;
+    }
+    return document.body;
+  }
   function closeOthers(opened){
+    var scope=scopeOf(opened.panel);
     units.forEach(function(unit){
       if(unit===opened)return;
-      // Mantém aberto somente o "pai" do item aberto (ex.: Recepcionista > Horário vago).
       if(unit.panel.contains(opened.panel)||unit.panel.contains(opened.button))return;
+      if(opened.panel.contains(unit.panel))return;
+      // Só fecha vizinhos do mesmo nível; item interno nunca fecha o painel pai.
+      if(scopeOf(unit.panel)!==scope)return;
       close(unit);
     });
+    // Abrir um painel principal fecha os outros principais, sem tocar nos internos.
+    if(scope===document.body){
+      document.querySelectorAll('details[open]').forEach(function(d){
+        if(d!==opened.panel&&scopeOf(d)===document.body&&!d.contains(opened.panel))d.open=false;
+      });
+      document.querySelectorAll('.wc-merch-acc,.info-panel,.course-detail').forEach(function(p){
+        if(p!==opened.panel&&scopeOf(p)===document.body)p.hidden=true;
+      });
+    }
   }
   units.forEach(function(unit){
     if(unit.kind==='details'){
@@ -4151,21 +4170,34 @@ details>summary{text-decoration:none!important}
 </script>
 <script id="wallue-toque-cards-2026-12-27">
 (function(){
+ function escopo(el){
+  var p=el&&el.parentElement;
+  while(p){
+   if(p.matches&&p.matches('details,.wc-merch-acc,.info-panel,.course-detail'))return p;
+   p=p.parentElement;
+  }
+  return document.body;
+ }
  function fecharOutros(manter){
+  if(!manter)return; // fechar só o item tocado; nunca fecha o pai
+  var scope=escopo(manter);
   document.querySelectorAll('details[open]').forEach(function(d){
-   if(d===manter||d.contains(manter))return;
-   if(manter&&manter.contains&&manter.contains(d))return;
-   d.open=false;
+   if(d===manter||d.contains(manter)||manter.contains(d))return;
+   if(escopo(d)===scope)d.open=false;
   });
-  document.querySelectorAll('.wc-merch-acc').forEach(function(p){if(p!==manter)p.hidden=true;});
-  document.querySelectorAll('.wc-merch-btn').forEach(function(b){
-   var p=b.parentElement&&b.parentElement.nextElementSibling;
-   if(p!==manter)b.setAttribute('aria-expanded','false');
+  document.querySelectorAll('.wc-merch-acc,.info-panel,.course-detail').forEach(function(p){
+   if(p===manter||p.contains(manter)||manter.contains(p))return;
+   if(escopo(p)===scope)p.hidden=true;
   });
-  document.querySelectorAll('.course-detail').forEach(function(p){if(p!==manter)p.hidden=true;});
+  if(scope===document.body){
+   document.querySelectorAll('.wc-merch-btn,[data-info-open]').forEach(function(b){
+    var p=b.classList.contains('wc-merch-btn')?(b.parentElement&&b.parentElement.nextElementSibling):document.getElementById(b.getAttribute('data-info-open'));
+    if(p&&p!==manter&&escopo(p)===document.body)b.setAttribute('aria-expanded','false');
+   });
+  }
   document.querySelectorAll('.course-card[aria-controls]').forEach(function(c){
    var p=document.getElementById(c.getAttribute('aria-controls'));
-   if(p!==manter){c.setAttribute('aria-expanded','false');var a=c.querySelector('.course-card-action');if(a)a.textContent=c.closest('.combo-item')?'Ver combos':'Ver curso';}
+   if(p&&p!==manter&&escopo(p)===scope){c.setAttribute('aria-expanded','false');var a=c.querySelector('.course-card-action');if(a)a.textContent=c.closest('.combo-item')?'Ver combos':'Ver curso';}
   });
  }
  document.addEventListener('click',function(e){
@@ -4220,12 +4252,29 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   var abrir=!alvo.open;
   if(abrir){
+   var pai=alvo.parentElement,scope=document.body;
+   while(pai){
+    if(pai.matches&&pai.matches('details,.wc-merch-acc,.info-panel,.course-detail')){scope=pai;break;}
+    pai=pai.parentElement;
+   }
+   function escopo(el){
+    var p=el&&el.parentElement;
+    while(p){
+     if(p.matches&&p.matches('details,.wc-merch-acc,.info-panel,.course-detail'))return p;
+     p=p.parentElement;
+    }
+    return document.body;
+   }
    document.querySelectorAll('details[open]').forEach(function(d){
-    if(d===alvo||d.contains(alvo))return;
-    d.open=false;
+    if(d===alvo||d.contains(alvo)||alvo.contains(d))return;
+    if(escopo(d)===scope)d.open=false;
    });
-   document.querySelectorAll('.wc-merch-acc,.course-detail,.info-panel').forEach(function(p){p.hidden=true;});
-   document.querySelectorAll('.wc-merch-btn,.course-card[aria-controls],[data-info-open]').forEach(function(b){b.setAttribute('aria-expanded','false');});
+   if(scope===document.body){
+    document.querySelectorAll('.wc-merch-acc,.course-detail,.info-panel').forEach(function(p){
+     if(escopo(p)===document.body)p.hidden=true;
+    });
+    document.querySelectorAll('.wc-merch-btn,.course-card[aria-controls],[data-info-open]').forEach(function(b){b.setAttribute('aria-expanded','false');});
+   }
   }
   alvo.open=abrir;
  },true);
@@ -4385,5 +4434,10 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
 })();
 </script>
 <script>(()=>{document.querySelectorAll('[data-open-casa-limpa]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const bloco=document.getElementById('casa-limpa-lista-espera');if(!bloco)return;bloco.open=true;try{history.replaceState(null,'',location.pathname+'#casa-limpa-lista-espera');}catch(_){}setTimeout(()=>{const form=document.getElementById('casaLimpaForm');(form||bloco).scrollIntoView({behavior:'smooth',block:'start'});const campo=document.getElementById('casaLimpaTipo');if(campo)setTimeout(()=>campo.focus({preventScroll:true}),600);},80);}));})();</script>
-</body>
+<style id="padrao-botoes-principais-2026-12-29">
+#wallue-empresas-botao,#missao-brasil-botao{box-sizing:border-box;width:100%;max-width:980px;margin:0 auto;border:1px solid #C99A45;border-radius:18px;background:#FFF9F1;overflow:hidden}
+#wallue-empresas-botao>summary,#missao-brasil-botao>summary{position:relative;box-sizing:border-box;width:100%;min-height:76px;padding:17px 56px;font-size:clamp(22px,5vw,30px);font-weight:900;line-height:1.25;text-align:center;justify-content:center;color:#4A1B50}
+#wallue-empresas-botao>summary:after,#missao-brasil-botao>summary:after{position:absolute;right:20px;top:50%;transform:translateY(-50%);color:#A97925;font-size:24px;line-height:1}
+@media(max-width:700px){#wallue-empresas-botao>summary,#missao-brasil-botao>summary{min-height:70px;padding:15px 52px}}
+</style></body>
 </html><script async data-explicit-opt-in="true" data-deployment-id="dpl_2NM6LHnt9cJBU51ckGr1p5b9qXv1" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_55zxvMZHw5VUR5ZH8UBoEJG2t94Q" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
