@@ -1786,6 +1786,76 @@ try{
 <p><a href="#regras-faq" data-open-um-dia-faq>Consulte condições</a></p>
 </div>
 </details>
+<div style="max-width:860px;margin:18px auto;text-align:left">
+<style>
+.dt-btn{width:100%;box-sizing:border-box;margin:10px 0 0;padding:17px 20px;border:2px solid #C99A45;border-radius:999px;background:linear-gradient(135deg,#4A1B50,#2D0E35);color:#F6E2A6;font:900 18px Arial,sans-serif;cursor:pointer}
+.dt-panel{margin:12px 0;padding:20px;background:#FFF9F1;border:2px solid #C99A45;border-radius:24px;color:#2D0E35}
+.dt-panel label{display:block;margin:14px 0 6px;font-weight:900;color:#4A1B50}
+.dt-panel input{width:100%;box-sizing:border-box;padding:14px;border:2px solid #C99A45;border-radius:14px;font-size:17px;background:#fff;color:#2D0E35}
+.dt-criar{width:100%;margin-top:18px;padding:16px;border:0;border-radius:999px;background:#C99A45;color:#2D0E35;font:900 18px Arial,sans-serif;cursor:pointer}
+.dt-card{margin-top:18px;padding:20px;border:3px solid #C99A45;border-radius:24px;background:linear-gradient(150deg,#2D0E35,#4A1B50);color:#FFF9F1}
+.dt-card h3{margin:0 0 12px;color:#F6E2A6;font-family:Georgia,serif}
+.dt-card p{margin:8px 0;font-size:18px}
+.dt-aceitar{margin:8px 8px 0 0;padding:12px 16px;border:2px solid #F6E2A6;border-radius:999px;background:#FFF9F1;color:#4A1B50;font-weight:900;cursor:pointer}
+</style>
+<button type="button" class="dt-btn" data-dt-toggle="dtCadastro" aria-expanded="false">Empresa: chamar profissional para o dia de teste</button>
+<div class="dt-panel" id="dtCadastro" hidden>
+<p style="font-size:18px;margin-top:0">Preencha as informações do serviço a ser prestado. A Wallue Conecta cria o card automático e envia para até três profissionais combinarem com a oportunidade.</p>
+<label>Nome da empresa</label><input id="dtEmpresa" placeholder="Ex.: Salão da Maria">
+<label>Serviço a ser prestado</label><input id="dtServico" placeholder="Ex.: Escova e finalização">
+<label>Local</label><input id="dtLocal" placeholder="Cidade e bairro">
+<label>Dia</label><input id="dtDia" type="date">
+<label>Horário</label><input id="dtHorario" type="time">
+<label>Valor do dia de teste (R$)</label><input id="dtValor" type="number" min="1" step="0.01" placeholder="Ex.: 60,00">
+<label>WhatsApp do empresário</label><input id="dtContato" inputmode="tel" placeholder="Só aparece para o primeiro profissional que aceitar">
+<button type="button" class="dt-criar" id="dtCriar">Criar card e enviar para até 3 profissionais</button>
+<div id="dtResultado" aria-live="polite"></div>
+</div>
+<button type="button" class="dt-btn" data-dt-toggle="dtInfo" aria-expanded="false">Informações do serviço e boas-vindas de 5 minutos</button>
+<div class="dt-panel" id="dtInfo" hidden>
+<p style="font-size:18px"><strong>Como acontece:</strong></p>
+<p style="font-size:18px">1. A empresa escreve o serviço, o local, o dia, o horário e o valor.</p>
+<p style="font-size:18px">2. A Wallue Conecta cria um card elaborado e automático com essas informações.</p>
+<p style="font-size:18px">3. O card é enviado para até três profissionais combinarem com a oportunidade.</p>
+<p style="font-size:18px">4. O primeiro profissional que aceitar desbloqueia o contato do empresário para combinar os detalhes finais.</p>
+<p style="font-size:18px"><strong>Boas-vindas de 5 minutos:</strong> ao chegar, o profissional é recebido, conhece o local, sabe quem vai acompanhar e confirma horário, serviço e valor combinado antes de começar.</p>
+<p style="font-size:18px">Chegou, caprichou, foi chamado de novo.</p>
+</div>
+<script>
+(function(){
+var botoes=document.querySelectorAll('[data-dt-toggle]');
+botoes.forEach(function(b){b.addEventListener('click',function(){
+ var alvo=document.getElementById(b.getAttribute('data-dt-toggle'));var abrir=alvo.hidden;
+ ['dtCadastro','dtInfo'].forEach(function(id){document.getElementById(id).hidden=true;});
+ botoes.forEach(function(x){x.setAttribute('aria-expanded','false');});
+ if(abrir){alvo.hidden=false;b.setAttribute('aria-expanded','true');}
+});});
+var aceito=false;
+document.getElementById('dtCriar').addEventListener('click',function(){
+ aceito=false;
+ var v=function(id){return document.getElementById(id).value.trim().replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+ var r=document.getElementById('dtResultado');
+ if(!v('dtEmpresa')||!v('dtServico')||!v('dtLocal')||!v('dtDia')||!v('dtHorario')||!v('dtValor')||!v('dtContato')){r.innerHTML='<p style="font-size:18px"><strong>Preencha todas as informações do serviço para criar o card.</strong></p>';return;}
+ var dia=v('dtDia').split('-').reverse().join('/');
+ var valor=Number(v('dtValor')).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ r.innerHTML='<div class="dt-card"><p>WC WALLUE CONECTA</p><h3>Dia de teste com a Ana</h3>'
+ +'<p><strong>Empresa:</strong> '+v('dtEmpresa')+'</p><p><strong>Serviço:</strong> '+v('dtServico')+'</p>'
+ +'<p><strong>Local:</strong> '+v('dtLocal')+'</p><p><strong>Dia:</strong> '+dia+'</p><p><strong>Horário:</strong> '+v('dtHorario')+'</p>'
+ +'<p><strong>Valor:</strong> '+valor+'</p><p><strong>Boas-vindas de 5 minutos</strong> na chegada.</p>'
+ +'<p>Card enviado para até 3 profissionais combinarem.</p><div id="dtAceites"></div></div>';
+ var box=document.getElementById('dtAceites');
+ ['Profissional 1','Profissional 2','Profissional 3'].forEach(function(nome){
+  var btn=document.createElement('button');btn.type='button';btn.className='dt-aceitar';btn.textContent=nome+': aceitar';
+  btn.addEventListener('click',function(){
+   if(aceito){box.insertAdjacentHTML('beforeend','<p>Esta oportunidade já foi aceita por outro profissional.</p>');return;}
+   aceito=true;
+   box.innerHTML='<p><strong>'+nome+' aceitou primeiro.</strong></p><p><strong>Contato do empresário desbloqueado:</strong> '+v('dtContato')+'</p><p>Agora é combinar os detalhes finais e receber as boas-vindas de 5 minutos na chegada.</p>';
+  });box.appendChild(btn);
+ });
+});
+})();
+</script>
+</div>
 </section>
 
 <section class="merch" id="beneficio-do-dia" hidden data-main-panel="beneficio-do-dia" aria-label="Fique de Olho da Wallue Conecta"><span id="fique-de-olho"></span>
