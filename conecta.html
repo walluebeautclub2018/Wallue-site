@@ -4541,12 +4541,19 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
   async function invoke(action,extra){
     var client=window.wallueSupabase;
     if(!client)throw new Error('A área da aluna ainda está carregando. Atualize a página e tente de novo.');
-    var res=await client.functions.invoke('wallue-cursos',{body:Object.assign({action:action},extra||{})});
-    if(res.error){
-      var msg='';try{msg=(await res.error.context.json()).error||'';}catch(e){}
-      throw new Error(msg||'Não conseguimos carregar seu curso agora.');
-    }
-    return res.data;
+    // Chamada direta, sem o cabeçalho x-client-info da biblioteca: a função
+    // wallue-cursos não autoriza esse cabeçalho e o navegador bloqueava a
+    // chamada antes de ela chegar ao servidor (erro em 31/12/2026).
+    var sess=await client.auth.getSession();
+    var token=(sess&&sess.data&&sess.data.session&&sess.data.session.access_token)||client.supabaseKey;
+    var res=await fetch(client.supabaseUrl+'/functions/v1/wallue-cursos',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':client.supabaseKey,'Authorization':'Bearer '+token},
+      body:JSON.stringify(Object.assign({action:action},extra||{}))
+    });
+    var data=await res.json().catch(function(){return null;});
+    if(!res.ok)throw new Error((data&&data.error)||'Não conseguimos carregar seu curso agora.');
+    return data;
   }
   function certificateHtml(cert){
     return '<div id="wallueCertificate"><h5>Certificado de conclusão</h5>'+
