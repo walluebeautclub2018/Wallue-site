@@ -4644,25 +4644,28 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
     box.innerHTML='<h4>Área da aluna</h4><p class="student-status">Carregando seu curso…</p>';
     status=box.querySelector('.student-status');
     try{
-      var courses=null;
-      try{
-        var data=await invoke('my_courses');
-        courses=((data&&data.my_courses)||[]).filter(function(item){
-          var e=item.enrollment||{};
-          return e.status==='ativa'&&(!e.expires_at||Date.parse(e.expires_at)>Date.now());
-        });
-      }catch(firstError){
-        try{await client.auth.refreshSession();}catch(e){}
+      var courses=null,lastLoadError=null;
+      for(var attempt=0;attempt<3&&courses===null;attempt++){
         try{
-          var data2=await invoke('my_courses');
-          courses=((data2&&data2.my_courses)||[]).filter(function(item){
+          if(attempt>0){
+            try{await client.auth.refreshSession();}catch(e){}
+            await new Promise(function(r){setTimeout(r,900*attempt);});
+            var sess2=await client.auth.getSession();
+            var user2=sess2&&sess2.data&&sess2.data.session&&sess2.data.session.user;
+            if(user2)user=user2;
+          }
+          var data=await invoke('my_courses');
+          courses=((data&&data.my_courses)||[]).filter(function(item){
             var e=item.enrollment||{};
             return e.status==='ativa'&&(!e.expires_at||Date.parse(e.expires_at)>Date.now());
           });
-        }catch(secondError){
-          courses=await fallbackCourses(user);
+        }catch(loadError){
+          lastLoadError=loadError;
+          try{courses=await fallbackCourses(user);}catch(fallbackError){lastLoadError=fallbackError;courses=null;}
+          if(courses!==null&&!courses.length&&attempt<2)courses=null;
         }
       }
+      if(courses===null)throw lastLoadError||new Error('Não conseguimos carregar seu curso agora.');
       loadedFor=user.id;
       if(!courses.length){showEmpty();return;}
       var firstTitle=(courses[0].course||{}).title||'seu curso';
