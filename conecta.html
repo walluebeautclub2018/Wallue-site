@@ -2990,6 +2990,7 @@ async function performSignOut(button){
     setMode('login');
     sessionControls.classList.add('hidden');
     sessionControls.style.display='none';
+    document.body.classList.remove('wallue-student-focus');
     message.textContent='Você saiu da conta. Agora entre com o seu e-mail e a sua senha. Se você tiver curso comprado nesta conta, o sistema reconhece o seu e-mail e abre direto o seu curso.';
     message.className='message';message.style.display='block';
     document.getElementById('registrationPanel').scrollIntoView({behavior:'smooth',block:'start'});
@@ -3245,6 +3246,7 @@ async function openMemberAreas(user,target='auto'){
     signedInProfile=profile?.profile_type||'client';
     signedInClientIntent=profile?.client_intent||null;
     memberHub.classList.remove('hidden');
+    document.body.classList.add('wallue-student-focus');
     document.querySelectorAll('#memberMenu [data-member-view]').forEach(b=>b.classList.toggle('hidden',b.dataset.memberView!=='courses'));
     document.getElementById('memberRenewButton')?.classList.add('hidden');
     document.getElementById('memberWelcome').textContent=activeCourseCount>1?'Olá! Estes são os cursos que você comprou. Toque no curso que você quer ver agora.':'Olá! Você está no seu curso. Suas aulas liberadas estão logo abaixo.';
@@ -3299,6 +3301,7 @@ async function openMemberAreas(user,target='auto'){
   // Meus cursos. Um curso só abre com as aulas; mais de um mostra a lista
   // dos comprados para a aluna tocar no curso que quer ver agora.
   const loginTarget=(target==='auto'&&hasActiveCourse)?'courses':target;
+  document.body.classList.toggle('wallue-student-focus',hasActiveCourse&&loginTarget==='courses');
   showMemberView('menu',false);
   memberHub.scrollIntoView({behavior:'smooth',block:'start'});
   if(loginTarget==='client'){
@@ -4516,7 +4519,13 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
 #wallueStudentCourses{margin:18px 0;padding:18px;border:2px solid #c99a45;border-radius:18px;background:#fff9f1;color:#32104f;text-align:left}
 #wallueStudentCourses h4{margin:0 0 8px;font-size:20px}
 #wallueStudentCourses .student-course{margin-top:14px;padding:16px;border:1px solid #e5d3ae;border-radius:14px;background:#fff}
-#wallueStudentCourses .student-lesson{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #f0e2c8}
+#wallueStudentCourses .student-lesson{display:block;padding:14px 0;border-top:1px solid #f0e2c8}
+#wallueStudentCourses .student-lesson-title{display:block;font-weight:800;line-height:1.45;margin-bottom:10px}
+#wallueStudentCourses .student-lesson-actions{display:grid;gap:10px}
+#wallueStudentCourses .student-lesson-actions button{display:block;width:100%;margin:0;padding:13px 16px}
+#wallueStudentCourses .student-lesson-player:empty{display:none}
+body.wallue-student-focus main>*:not(#memberHub){display:none!important}
+body.wallue-student-focus footer{display:none!important}
 #wallueStudentCourses button{border:0;border-radius:24px;padding:10px 16px;background:#32104f;color:#fff;font-weight:800;cursor:pointer}
 #wallueStudentCourses button.secondary{background:#c99a45;color:#2d0e35}
 #wallueStudentCourses button:disabled{opacity:.55;cursor:wait}
@@ -4688,13 +4697,13 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
           '<p>Progresso: '+esc(item.completed_lessons)+' de '+esc(course.total_lessons)+' aulas</p>'+
           '<p>Acesso até '+esc(fmtDate(enr.expires_at))+'</p>'+
           (many?'<p><button type="button" data-open-course="'+ci+'" aria-expanded="false">Abrir este curso</button></p>':'')+
-          '<div class="student-course-body"'+(many?' hidden':'')+'><div class="student-player"></div>';
+          '<div class="student-course-body"'+(many?' hidden':'')+'>';
         (item.lessons||[]).forEach(function(lesson){
-          html+='<div class="student-lesson"><span>'+(lesson.completed?'✅ ':'')+esc(lesson.title)+'</span><span>'+
-            '<button type="button" data-lesson-video="'+esc(lesson.id)+'">Assistir</button> '+
-            (lesson.pdf_available?'<button type="button" class="secondary" data-lesson-pdf="'+esc(lesson.id)+'">Apostila em PDF</button> ':'')+
+          html+='<div class="student-lesson"><span class="student-lesson-title">'+(lesson.completed?'✅ ':'')+esc(lesson.title)+'</span><span class="student-lesson-actions">'+
+            '<button type="button" data-lesson-video="'+esc(lesson.id)+'">Assistir</button>'+
+            (lesson.pdf_available?'<button type="button" class="secondary" data-lesson-pdf="'+esc(lesson.id)+'">Apostila em PDF</button>':'')+
             (lesson.completed?'':'<button type="button" class="secondary" data-lesson-complete="'+esc(lesson.id)+'">Concluir aula</button>')+
-            '</span></div>';
+            '</span><div class="student-lesson-player"></div></div>';
         });
         if(item.certificate_eligible||enr.certificate_code){
           html+='<p><button type="button" data-certificate="'+esc(course.code)+'">Emitir / ver certificado</button></p><div class="student-certificate"></div>';
@@ -4717,9 +4726,9 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
       box.querySelectorAll('[data-lesson-video]').forEach(function(btn){btn.addEventListener('click',async function(){
         btn.disabled=true;try{
           var d=await invoke('lesson_url',{lesson_id:btn.dataset.lessonVideo,kind:'video'});
-          var player=btn.closest('.student-course').querySelector('.student-player');
-          player.innerHTML='<video controls playsinline preload="metadata" src="'+esc(d.url)+'"></video><p>'+esc(d.lesson.title)+'</p>';
-          player.scrollIntoView({behavior:'smooth',block:'nearest'});
+          box.querySelectorAll('.student-lesson-player').forEach(function(pl){pl.innerHTML='';});
+          var player=btn.closest('.student-lesson').querySelector('.student-lesson-player');
+          player.innerHTML='<video controls playsinline preload="metadata" src="'+esc(d.url)+'"></video><p>Você está assistindo: '+esc(d.lesson.title)+'.</p>';
         }catch(e){alert(e.message);}finally{btn.disabled=false;}
       });});
       box.querySelectorAll('[data-lesson-pdf]').forEach(function(btn){btn.addEventListener('click',async function(){
@@ -4729,7 +4738,7 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
         }catch(e){alert(e.message);}finally{btn.disabled=false;}
       });});
       box.querySelectorAll('[data-lesson-complete]').forEach(function(btn){btn.addEventListener('click',async function(){
-        btn.disabled=true;try{var d=await invoke('complete_lesson',{lesson_id:btn.dataset.lessonComplete});alert(d.message);await load(true);}
+        btn.disabled=true;try{var d=await invoke('complete_lesson',{lesson_id:btn.dataset.lessonComplete});var keepY=window.scrollY;alert(d.message);await load(true);window.scrollTo(0,keepY);}
         catch(e){alert(e.message);btn.disabled=false;}
       });});
       box.querySelectorAll('[data-certificate]').forEach(function(btn){btn.addEventListener('click',async function(){
@@ -4739,7 +4748,6 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
           holder.innerHTML=certificateHtml(d.certificate);
           var printBtn=holder.querySelector('#walluePrintCertificate');
           if(printBtn)printBtn.addEventListener('click',function(){window.print();});
-          holder.scrollIntoView({behavior:'smooth',block:'nearest'});
         }catch(e){alert(e.message);}finally{btn.disabled=false;}
       });});
     }catch(e){loadedFor=null;showError();}
