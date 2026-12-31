@@ -4805,7 +4805,14 @@ body.wallue-student-focus footer{display:none!important}
           '<p>Acesso até '+esc(fmtDate(enr.expires_at))+'</p>'+
           (many?'<p><button type="button" data-open-course="'+ci+'" aria-expanded="false">Abrir este curso</button></p>':'')+
           '<div class="student-course-body"'+(many?' hidden':'')+'>';
-        (item.lessons||[]).forEach(function(lesson){
+        (item.lessons||[]).forEach(function(lesson,li,arr){
+          var prev=li>0?arr[li-1]:null;
+          var unlocked=!!lesson.completed||arr.slice(0,li).every(function(x){return !!x.completed;});
+          if(!unlocked){
+            html+='<div class="student-lesson"><span class="student-lesson-title">'+esc(lesson.title)+'</span>'+
+              '<p>Esta aula abre depois que você concluir a aula anterior. Termine a aula anterior com calma e esta aula será liberada para você assistir, ler a apostila e concluir.</p></div>';
+            return;
+          }
           html+='<div class="student-lesson"><span class="student-lesson-title">'+(lesson.completed?'✅ ':'')+esc(lesson.title)+'</span><span class="student-lesson-actions">'+
             '<button type="button" data-lesson-video="'+esc(lesson.id)+'">Assistir</button>'+
             (lesson.pdf_available?'<button type="button" class="secondary" data-lesson-pdf="'+esc(lesson.id)+'">Apostila em PDF</button>':'')+
