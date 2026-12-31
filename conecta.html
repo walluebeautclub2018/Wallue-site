@@ -349,6 +349,14 @@ figure:has(>img[data-wallue-b64]:not(.wallue-img-loaded)){background:linear-grad
 <body>
 <header><strong>WALLUE CONECTA</strong><span>Conexões que transformam</span></header>
 <main>
+<section id="wallueAreaStatus" class="hidden" role="status" aria-live="polite" style="max-width:760px;margin:18px auto;padding:22px;border:3px solid #C99A45;border-radius:22px;background:#FFF9F1;color:#2D0E35;text-align:center">
+<h2 style="margin:0 0 10px;color:#4A1B50">Sua área Wallue Conecta</h2>
+<p id="wallueAreaStatusText" style="font-size:17px;line-height:1.55;margin:0 0 16px">Carregando sua área. Aguarde alguns instantes, por favor.</p>
+<div style="display:grid;gap:10px">
+<button type="button" id="wallueAreaRetry" class="hidden" style="background:#4A1B50;color:#FFF9F1;border:3px solid #C99A45;border-radius:999px;padding:15px 20px;font-weight:900;font-size:17px;cursor:pointer">Tentar de novo</button>
+<button type="button" id="wallueAreaLogin" class="hidden" style="background:#C99A45;color:#2D0E35;border:3px solid #4A1B50;border-radius:999px;padding:15px 20px;font-weight:900;font-size:17px;cursor:pointer">Entrar com meu e-mail</button>
+</div>
+</section>
 <section class="clean-hero" id="inicio" aria-labelledby="cleanHeroTitle">
 <figure class="clean-hero-visual" style="max-width:420px;width:100%;margin:auto;background:#FFF9F1"><img data-wallue-b64="/assets-wallue/o-que-e-wallue-conecta-ana.webp.b64" alt="Card O que é a Wallue Conecta, com a Ana apresentando: conecta profissionais, clientes e empresas; cria oportunidades de trabalho; divulga serviços e talentos; cursos profissionalizantes; Recepcionista Automática. Conexões que transformam." width="720" height="1728" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;object-position:center"></figure>
 <div class="clean-hero-copy">
@@ -2942,6 +2950,37 @@ submitButton.textContent=mode==='login'?'Entrar':mode==='recovery'?'Salvar nova 
 
 // Áreas de profissionais e oportunidades, com permissões conferidas pelo perfil no banco.
 const memberHub=document.getElementById('memberHub');
+const wallueAreaStatus=document.getElementById('wallueAreaStatus');
+function showWallueAreaStatus(texto,comAcoes=false){
+  if(!wallueAreaStatus)return;
+  document.getElementById('wallueAreaStatusText').textContent=texto;
+  document.getElementById('wallueAreaRetry').classList.toggle('hidden',!comAcoes);
+  document.getElementById('wallueAreaLogin').classList.toggle('hidden',!comAcoes);
+  wallueAreaStatus.classList.remove('hidden');
+}
+function hideWallueAreaStatus(){wallueAreaStatus?.classList.add('hidden');}
+document.getElementById('wallueAreaRetry')?.addEventListener('click',async()=>{
+  showWallueAreaStatus('Carregando sua área. Aguarde alguns instantes, por favor.');
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(session?.user){await openMemberAreas(session.user,'courses');}
+    else{hideWallueAreaStatus();openPublicDirectoryLogin();}
+  }catch(e){showWallueAreaStatus('Não conseguimos carregar sua área agora. Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” em alguns instantes.',true);}
+});
+document.getElementById('wallueAreaLogin')?.addEventListener('click',()=>{
+  document.body.classList.remove('wallue-student-focus');
+  hideWallueAreaStatus();
+  openPublicDirectoryLogin();
+});
+// Vigia: foco da aluna sem Meu Espaço visível escondia a página toda e
+// deixava a tela em branco (captura de 31/12/2026 às 08h55). Se isso
+// acontecer, desfaz o foco e mostra caminho de tentar de novo ou entrar.
+setInterval(()=>{
+  if(document.body.classList.contains('wallue-student-focus')&&memberHub.classList.contains('hidden')){
+    document.body.classList.remove('wallue-student-focus');
+    showWallueAreaStatus('Sua área não abriu como deveria. Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” ou entre com o seu e-mail.',true);
+  }
+},800);
 const sessionControls=document.getElementById('sessionControls');
 const sessionStatusText=document.getElementById('sessionStatusText');
 async function refreshSessionControls(){
@@ -2965,6 +3004,8 @@ function showPasswordRecovery(session){
   document.getElementById('signupFields').classList.add('hidden');
   document.getElementById('consentWrap').classList.add('hidden');
   memberHub.classList.add('hidden');
+  document.body.classList.remove('wallue-student-focus');
+  hideWallueAreaStatus();
   sessionControls.classList.add('hidden');sessionControls.style.display='none';
   document.getElementById('email').value=session.user.email||'';
   document.getElementById('email').readOnly=true;
@@ -3061,6 +3102,7 @@ async function renderProfilePreview(p){const box=document.getElementById('profil
 document.getElementById('saveProfileButton').addEventListener('click',async()=>{const b=document.getElementById('saveProfileButton'),m=document.getElementById('profileEditMessage');b.disabled=true;try{const full_name=document.getElementById('editFullName').value.trim(),city=document.getElementById('editCity').value.trim(),whatsapp=document.getElementById('editWhatsapp').value.trim(),instagram_url=document.getElementById('editInstagram').value.trim();if(full_name.length<2||city.length<2)throw new Error('Informe nome completo e cidade.');const digits=whatsapp.replace(/\\D/g,'');if(digits.length<10||digits.length>15)throw new Error('Informe um WhatsApp válido com DDD.');if(instagram_url){const u=new URL(instagram_url);if(!['instagram.com','www.instagram.com'].includes(u.hostname.toLowerCase()))throw new Error('Informe um link válido do Instagram.');}const serviceModeApplicable=['professional','salon'].includes(signedInProfile)||(signedInProfile==='client'&&signedInClientIntent==='job_opportunities');const service_mode=document.getElementById('editServiceMode').value||null;if(serviceModeApplicable&&!service_mode)throw new Error('Informe como você atende.');const patch={full_name,city,neighborhood:document.getElementById('editNeighborhood').value.trim()||null,whatsapp,service_interest:document.getElementById('editService').value.trim()||null,service_mode:serviceModeApplicable?service_mode:null,instagram_url:instagram_url||null,updated_at:new Date().toISOString()};if(signedInProfile==='company')patch.company_name=document.getElementById('editCompanyName').value.trim();const {error}=await supabase.from('wallue_profiles').update(patch).eq('user_id',signedInUser.id);if(error)throw error;const {data:p,error:re}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',signedInUser.id).single();if(re)throw re;await renderProfilePreview(p);m.textContent='Perfil atualizado com sucesso.';m.classList.remove('hidden','error');}catch(e){m.textContent=e.message||'Não foi possível salvar.';m.classList.remove('hidden');m.classList.add('error');}finally{b.disabled=false;}});
 
 function showMemberView(view,scroll=true){
+  hideWallueAreaStatus();
   const panels=['myProfilePanel','profileEditPanel','mediaPanel','memberDirectory','memberOpportunities','memberInterests','memberReceived','creditWalletPanel','photoModerationPanel','memberCoursesPanel','sellerAdminPanel'];
   panels.forEach(id=>document.getElementById(id)?.classList.add('hidden'));
   // Fecha fluxos públicos e de cadastro ao navegar dentro da área autenticada.
@@ -3225,14 +3267,15 @@ document.querySelectorAll('[data-member-view]').forEach(button=>button.addEventL
 }));
 async function openMemberAreas(user,target='auto'){
   if(wallueRecoveryPending)return;
+  showWallueAreaStatus('Carregando sua área. Aguarde alguns instantes, por favor.');
   document.getElementById('publicDirectoryPreview').classList.add('hidden');
   document.getElementById('registrationPanel').classList.add('hidden');
   signedInUser=user;
   refreshModerationButton(user);
   const {data:profile,error}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',user.id).maybeSingle();
-  if(error){showFeatureMessage('directoryMessage','Seu perfil ainda não está disponível. Entre em contato com o suporte para regularizar o cadastro.',true);return;}
+  if(error){document.body.classList.remove('wallue-student-focus');showWallueAreaStatus('Seu perfil ainda não está disponível nesta conta. Toque em “Tentar de novo” em alguns instantes ou entre com outro e-mail.',true);return;}
   const {data:subscriptionRows,error:subscriptionError}=await supabase.from('wallue_subscriptions').select('id,status,plan_code,access_expires_at').eq('user_id',user.id).eq('status','authorized').order('updated_at',{ascending:false}).limit(10);
-  if(subscriptionError){message.textContent='Não foi possível confirmar seu pagamento agora. Sua área ficará protegida até a verificação ser concluída.';message.className='message error';message.style.display='block';return;}
+  if(subscriptionError){document.body.classList.remove('wallue-student-focus');showWallueAreaStatus('Não conseguimos confirmar seu acesso agora. Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” em alguns instantes.',true);message.textContent='Não foi possível confirmar seu pagamento agora. Sua área ficará protegida até a verificação ser concluída.';message.className='message error';message.style.display='block';return;}
   const now=Date.now();
   const activeSubscription=(subscriptionRows||[]).find(row=>!row.access_expires_at||Date.parse(row.access_expires_at)>now);
   // Aluna só de curso: matrícula ativa abre Meus cursos sem exigir associação.
@@ -3254,10 +3297,13 @@ async function openMemberAreas(user,target='auto'){
     return true;
   }
   if(!profile){
-    showFeatureMessage('directoryMessage','Seu perfil ainda não está disponível. Entre em contato com o suporte para regularizar o cadastro.',true);
+    document.body.classList.remove('wallue-student-focus');
+    showWallueAreaStatus('Seu perfil ainda não está disponível nesta conta. Toque em “Tentar de novo” em alguns instantes ou entre com outro e-mail.',true);
     return false;
   }
   if(!activeSubscription){
+    document.body.classList.remove('wallue-student-focus');
+    hideWallueAreaStatus();
     memberHub.classList.add('hidden');
     checkoutButton.style.display='block';
     checkoutButton.disabled=false;
@@ -3303,7 +3349,7 @@ async function openMemberAreas(user,target='auto'){
   const loginTarget=(target==='auto'&&hasActiveCourse)?'courses':target;
   document.body.classList.toggle('wallue-student-focus',hasActiveCourse&&loginTarget==='courses');
   showMemberView('menu',false);
-  memberHub.scrollIntoView({behavior:'smooth',block:'start'});
+  memberHub.scrollIntoView({behavior:document.body.classList.contains('wallue-student-focus')?'auto':'smooth',block:'start'});
   if(loginTarget==='client'){
     showMemberView('directory');
   }else if(loginTarget==='opportunities'){
@@ -3425,6 +3471,8 @@ async function loadPublicDirectoryPreview(){
  }
 }
 function openPublicDirectoryLogin(){
+ document.body.classList.remove('wallue-student-focus');
+ hideWallueAreaStatus();
  document.getElementById('publicDirectoryPreview').classList.add('hidden');
  document.getElementById('memberHub').classList.add('hidden');
  document.getElementById('registrationPanel').classList.remove('hidden');
@@ -4524,7 +4572,7 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
 #wallueStudentCourses .student-lesson-actions{display:grid;gap:10px}
 #wallueStudentCourses .student-lesson-actions button{display:block;width:100%;margin:0;padding:13px 16px}
 #wallueStudentCourses .student-lesson-player:empty{display:none}
-body.wallue-student-focus main>*:not(#memberHub){display:none!important}
+body.wallue-student-focus:has(#memberHub:not(.hidden)) main>*:not(#memberHub):not(#wallueAreaStatus){display:none!important}
 body.wallue-student-focus footer{display:none!important}
 #wallueStudentCourses button{border:0;border-radius:24px;padding:10px 16px;background:#32104f;color:#fff;font-weight:800;cursor:pointer}
 #wallueStudentCourses button.secondary{background:#c99a45;color:#2d0e35}
