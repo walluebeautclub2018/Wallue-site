@@ -4816,7 +4816,7 @@ body.wallue-student-focus footer{display:none!important}
             html+='<div class="student-lesson student-lesson-locked"><span class="student-lesson-title">'+esc(lesson.title)+'</span>'+
               '<span class="student-lesson-actions">'+
               '<button type="button" class="locked" data-lesson-locked="1" aria-disabled="true">Assistir</button>'+
-              '<button type="button" class="secondary locked" data-lesson-locked="1" aria-disabled="true">Abrir PDF</button>'+
+              '<button type="button" class="secondary" data-lesson-pdf="'+esc(lesson.id)+'">Abrir PDF</button>'+
               '<button type="button" class="secondary locked" data-lesson-locked="1" aria-disabled="true">Concluir aula</button>'+
               '</span><div class="student-lesson-player"></div></div>';
             return;
@@ -4824,7 +4824,7 @@ body.wallue-student-focus footer{display:none!important}
           html+='<div class="student-lesson"><span class="student-lesson-title">'+(lesson.completed?'✅ ':'')+esc(lesson.title)+'</span><span class="student-lesson-actions">'+
             '<button type="button" data-lesson-video="'+esc(lesson.id)+'">Assistir</button>'+
             (lesson.pdf_available?'<button type="button" class="secondary" data-lesson-pdf="'+esc(lesson.id)+'">Abrir PDF</button>':'<button type="button" class="secondary locked" data-lesson-locked="1" aria-disabled="true">Abrir PDF</button>')+
-            (lesson.completed?'':'<button type="button" class="secondary" data-lesson-complete="'+esc(lesson.id)+'">Concluir aula</button>')+
+            (lesson.completed?'<button type="button" class="secondary locked" data-lesson-locked="1" aria-disabled="true">Concluir aula</button>':'<button type="button" class="secondary" data-lesson-complete="'+esc(lesson.id)+'">Concluir aula</button>')+
             '</span><div class="student-lesson-player"></div></div>';
         });
         if(item.certificate_eligible||enr.certificate_code){
