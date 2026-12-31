@@ -357,6 +357,64 @@ figure:has(>img[data-wallue-b64]:not(.wallue-img-loaded)){background:linear-grad
 <button type="button" id="wallueAreaLogin" class="hidden" style="background:#C99A45;color:#2D0E35;border:3px solid #4A1B50;border-radius:999px;padding:15px 20px;font-weight:900;font-size:17px;cursor:pointer">Entrar com meu e-mail</button>
 </div>
 </section>
+<script id="wallue-trava-tela-branco">
+(function(){
+  var panel=document.getElementById('wallueAreaStatus');
+  var text=document.getElementById('wallueAreaStatusText');
+  var retry=document.getElementById('wallueAreaRetry');
+  var login=document.getElementById('wallueAreaLogin');
+  if(!panel||!text)return;
+  var started=Date.now();
+  function hasSession(){
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(k&&k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1&&localStorage.getItem(k))return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  function show(msg,actions){
+    text.textContent=msg;
+    if(retry)retry.classList.toggle('hidden',!actions);
+    if(login)login.classList.toggle('hidden',!actions);
+    panel.classList.remove('hidden');
+  }
+  window.wallueTravaShow=show;
+  // Visivel desde o primeiro instante para quem ja tem sessao neste aparelho.
+  if(hasSession())show('Carregando sua área. Aguarde alguns instantes, por favor.',false);
+  if(retry)retry.addEventListener('click',function(){
+    var u=new URL(location.href);
+    u.searchParams.set('v',String(Date.now()));
+    location.replace(u.toString());
+  });
+  if(login)login.addEventListener('click',function(){
+    document.body.classList.remove('wallue-student-focus');
+    panel.classList.add('hidden');
+    var btn=document.getElementById('openLoginButton');
+    if(btn){btn.scrollIntoView({behavior:'auto',block:'center'});btn.click();}
+    else window.scrollTo(0,0);
+  });
+  // Vigia independente do modulo principal: nunca tela em branco.
+  setInterval(function(){
+    var hub=document.getElementById('memberHub');
+    var hubVisible=hub&&!hub.classList.contains('hidden');
+    if(document.body.classList.contains('wallue-student-focus')&&!hubVisible){
+      document.body.classList.remove('wallue-student-focus');
+      show('Sua área não abriu como deveria. Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” ou entre com o seu e-mail.',true);
+      window.scrollTo(0,0);
+      return;
+    }
+    // Espera longa sem area aberta: oferece caminho, sem esconder a pagina.
+    if(!hubVisible&&hasSession()&&Date.now()-started>7000&&!panel.classList.contains('hidden')){
+      show('Sua área está demorando para abrir. Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” ou entre com o seu e-mail.',true);
+    }
+    if(hubVisible&&!panel.classList.contains('hidden')&&document.body.classList.contains('wallue-student-focus')){
+      panel.classList.add('hidden');
+    }
+  },500);
+})();
+</script>
 <section class="clean-hero" id="inicio" aria-labelledby="cleanHeroTitle">
 <figure class="clean-hero-visual" style="max-width:420px;width:100%;margin:auto;background:#FFF9F1"><img data-wallue-b64="/assets-wallue/o-que-e-wallue-conecta-ana.webp.b64" alt="Card O que é a Wallue Conecta, com a Ana apresentando: conecta profissionais, clientes e empresas; cria oportunidades de trabalho; divulga serviços e talentos; cursos profissionalizantes; Recepcionista Automática. Conexões que transformam." width="720" height="1728" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;object-position:center"></figure>
 <div class="clean-hero-copy">
@@ -2951,6 +3009,7 @@ submitButton.textContent=mode==='login'?'Entrar':mode==='recovery'?'Salvar nova 
 // Áreas de profissionais e oportunidades, com permissões conferidas pelo perfil no banco.
 const memberHub=document.getElementById('memberHub');
 const wallueAreaStatus=document.getElementById('wallueAreaStatus');
+function wallueComTimeout(promessa,ms){return Promise.race([promessa,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms||8000))]);}
 function showWallueAreaStatus(texto,comAcoes=false){
   if(!wallueAreaStatus)return;
   document.getElementById('wallueAreaStatusText').textContent=texto;
@@ -3017,7 +3076,7 @@ function showPasswordRecovery(session){
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')showPasswordRecovery(session);});
 if(location.hash.includes('type=recovery')){supabase.auth.getSession().then(({data:{session}})=>{if(session)showPasswordRecovery(session);});}
 document.getElementById('togglePasswordButton')?.addEventListener('click',()=>{const i=document.getElementById('password');i.type=i.type==='password'?'text':'password';});
-(async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session?.user&&localStorage.getItem('wallue_keep_connected')!=='0'&&!location.search.includes('checkout_token')&&!location.search.includes('course_purchase')&&!location.hash.includes('type=recovery')){await openMemberAreas(session.user,requestedHubTarget);}}catch(e){}})();
+(async()=>{try{const {data:{session}}=await wallueComTimeout(supabase.auth.getSession(),8000);if(session?.user&&localStorage.getItem('wallue_keep_connected')!=='0'&&!location.search.includes('checkout_token')&&!location.search.includes('course_purchase')&&!location.hash.includes('type=recovery')){await openMemberAreas(session.user,requestedHubTarget);}}catch(e){}})();
 async function performSignOut(button){
   button.disabled=true;button.textContent='Saindo…';
   try{
@@ -3272,16 +3331,16 @@ async function openMemberAreas(user,target='auto'){
   document.getElementById('registrationPanel').classList.add('hidden');
   signedInUser=user;
   refreshModerationButton(user);
-  const {data:profile,error}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',user.id).maybeSingle();
+  const {data:profile,error}=await wallueComTimeout(supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',user.id).maybeSingle()).catch(()=>({data:null,error:new Error('timeout')}));
   if(error){document.body.classList.remove('wallue-student-focus');showWallueAreaStatus('Seu perfil ainda não está disponível nesta conta. Toque em “Tentar de novo” em alguns instantes ou entre com outro e-mail.',true);return;}
-  const {data:subscriptionRows,error:subscriptionError}=await supabase.from('wallue_subscriptions').select('id,status,plan_code,access_expires_at').eq('user_id',user.id).eq('status','authorized').order('updated_at',{ascending:false}).limit(10);
+  const {data:subscriptionRows,error:subscriptionError}=await wallueComTimeout(supabase.from('wallue_subscriptions').select('id,status,plan_code,access_expires_at').eq('user_id',user.id).eq('status','authorized').order('updated_at',{ascending:false}).limit(10)).catch(()=>({data:null,error:new Error('timeout')}));
   if(subscriptionError){document.body.classList.remove('wallue-student-focus');showWallueAreaStatus('Não conseguimos confirmar seu acesso agora. Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” em alguns instantes.',true);message.textContent='Não foi possível confirmar seu pagamento agora. Sua área ficará protegida até a verificação ser concluída.';message.className='message error';message.style.display='block';return;}
   const now=Date.now();
   const activeSubscription=(subscriptionRows||[]).find(row=>!row.access_expires_at||Date.parse(row.access_expires_at)>now);
   // Aluna só de curso: matrícula ativa abre Meus cursos sem exigir associação.
   let hasActiveCourse=false;let activeCourseCount=0;
   try{
-    const {data:enrollments}=await supabase.from('wallue_course_enrollments').select('id,status,expires_at').eq('user_id',user.id).eq('status','ativa').gt('expires_at',new Date(now).toISOString()).limit(20);
+    const {data:enrollments}=await wallueComTimeout(supabase.from('wallue_course_enrollments').select('id,status,expires_at').eq('user_id',user.id).eq('status','ativa').gt('expires_at',new Date(now).toISOString()).limit(20)).catch(()=>({data:[]}));
     activeCourseCount=(enrollments||[]).length;
     hasActiveCourse=activeCourseCount>0;
   }catch(e){}
