@@ -4633,6 +4633,9 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
 #wallueStudentCourses .student-lesson-player:empty{display:none}
 body.wallue-student-focus:has(#memberHub:not(.hidden)) main>*:not(#memberHub):not(#wallueAreaStatus):not(:has(#memberHub)){display:none!important}
 body.wallue-student-focus footer{display:none!important}
+body.wallue-student-focus #memberMenu button:not(#memberCoursesButton){display:none!important}
+body.wallue-student-focus #memberCoursesPanel .member-back,body.wallue-student-focus #memberCoursesPanel>h3,body.wallue-student-focus #memberCoursesPanel>.fine,body.wallue-student-focus #sellerCourseBonus{display:none!important}
+body.wallue-student-focus #memberSignOutButton{padding:6px 12px!important;font-size:13px!important;opacity:.85}
 #wallueStudentCourses button{border:0;border-radius:24px;padding:10px 16px;background:#32104f;color:#fff;font-weight:800;cursor:pointer}
 #wallueStudentCourses button.secondary{background:#c99a45;color:#2d0e35}
 #wallueStudentCourses button:disabled{opacity:.55;cursor:wait}
@@ -5060,6 +5063,10 @@ body.wallue-student-focus footer{display:none!important}
   window.addEventListener('hashchange',openFromHash);
   openFromHash();
 })();
+</script>
+<script id="area-aluno-um-botao-2026-12-31">
+(function(){function sync(){var b=document.getElementById('memberCoursesButton');if(!b)return;var f=document.body.classList.contains('wallue-student-focus');b.textContent=f?'Área do aluno':'Meus cursos';}
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync();setInterval(sync,800);})();
 </script>
 </body>
 </html>
