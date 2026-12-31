@@ -349,7 +349,7 @@ figure:has(>img[data-wallue-b64]:not(.wallue-img-loaded)){background:linear-grad
 <body>
 <header><strong>WALLUE CONECTA</strong><span>Conexões que transformam</span></header>
 <main>
-<section id="wallueAreaStatus" class="hidden" role="status" aria-live="polite" style="max-width:760px;margin:18px auto;padding:22px;border:3px solid #C99A45;border-radius:22px;background:#FFF9F1;color:#2D0E35;text-align:center">
+<section id="wallueAreaStatus" role="status" aria-live="polite" style="max-width:760px;margin:18px auto;padding:22px;border:3px solid #C99A45;border-radius:22px;background:#FFF9F1;color:#2D0E35;text-align:center">
 <h2 style="margin:0 0 10px;color:#4A1B50">Sua área Wallue Conecta</h2>
 <p id="wallueAreaStatusText" style="font-size:17px;line-height:1.55;margin:0 0 16px">Carregando sua área. Aguarde alguns instantes, por favor.</p>
 <div style="display:grid;gap:10px">
@@ -382,7 +382,7 @@ figure:has(>img[data-wallue-b64]:not(.wallue-img-loaded)){background:linear-grad
   }
   window.wallueTravaShow=show;
   // Visivel desde o primeiro instante para quem ja tem sessao neste aparelho.
-  if(hasSession())show('Carregando sua área. Aguarde alguns instantes, por favor.',false);
+  show('Carregando sua área. Aguarde alguns instantes, por favor.',false); if(!hasSession())setTimeout(function(){if(!hasSession()&&!document.body.classList.contains('wallue-student-focus'))panel.classList.add('hidden');},900);
   if(retry)retry.addEventListener('click',function(){
     var u=new URL(location.href);
     u.searchParams.set('v',String(Date.now()));
@@ -398,7 +398,7 @@ figure:has(>img[data-wallue-b64]:not(.wallue-img-loaded)){background:linear-grad
   // Vigia independente do modulo principal: nunca tela em branco.
   setInterval(function(){
     var hub=document.getElementById('memberHub');
-    var hubVisible=hub&&!hub.classList.contains('hidden');
+    var hubVisible=hub&&!hub.classList.contains('hidden')&&hub.getClientRects().length>0;
     if(document.body.classList.contains('wallue-student-focus')&&!hubVisible){
       document.body.classList.remove('wallue-student-focus');
       show('Sua área não abriu como deveria. Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” ou entre com o seu e-mail.',true);
@@ -1220,7 +1220,7 @@ if(location.hash==='#area-profissional'){var bloco=document.getElementById('rece
 <p><strong>3. Não associados</strong> também podem contratar os benefícios. Associado aparece na busca e recebe contato direto dentro da Wallue Conecta.</p>
 <p><strong>4. Associados ativos</strong> têm a vantagem completa: podem ser encontrados por clientes novos dentro da Wallue Conecta, têm botão de contato direto interno, oportunidades e cotas melhores da Recepcionista.</p>
 <p><strong>5. Confira antes de baixar ou enviar.</strong> Uma vez o card pronto, a Wallue Conecta não se responsabiliza pelas informações que você colocou nele. Quem receber pode encaminhar ou tirar print.</p>
-<p><strong>6. Crédito é só para desbloquear contato/indicação: 1 crédito libera 1 contato. Card e mimo não consomem crédito de contato. Como conta a cota: cada card ou mimo final baixado, compartilhado ou enviado conta 1 dos cards e mimos do mês. Essencial: 30/mês. Premium: 60/mês, incluindo mimos e cards criados. Não associado: máximo de 30/mês. Extra: +50 por R$ 7,99. Só olhar e editar antes de baixar não conta.</p>
+<p><strong>6. Crédito é só para desbloquear contato/indicação: 1 crédito libera 1 contato. Card e mimo não consomem crédito de contato. Como conta a cota: cada card ou mimo final baixado, compartilhado ou enviado conta 1 dos cards e mimos do mês. Essencial: 30/mês. Premium: 60/mês, incluindo mimos e cards criados. Não associado: máximo de 30/mês. Extra: +50 por R$ 7,99. Só olhar e editar antes de baixar não conta.</strong></p>
 <p><strong>7. Instagram direto:</strong> Premium, para associados e não associados, tem Instagram direto e +5 cards bônus. Toque em “Enviar card para o Instagram”, escolha o Instagram na tela do celular e confirme a postagem; a legenda fica copiada para colar. Se não abrir, baixe o card, copie a legenda e poste manualmente. Não pedimos senha do Instagram.</p>
 </div>
 </div></details>
@@ -3035,7 +3035,7 @@ document.getElementById('wallueAreaLogin')?.addEventListener('click',()=>{
 // deixava a tela em branco (captura de 31/12/2026 às 08h55). Se isso
 // acontecer, desfaz o foco e mostra caminho de tentar de novo ou entrar.
 setInterval(()=>{
-  if(document.body.classList.contains('wallue-student-focus')&&memberHub.classList.contains('hidden')){
+  if(document.body.classList.contains('wallue-student-focus')&&(memberHub.classList.contains('hidden')||memberHub.getClientRects().length===0)){
     document.body.classList.remove('wallue-student-focus');
     showWallueAreaStatus('Sua área não abriu como deveria. Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” ou entre com o seu e-mail.',true);
   }
@@ -4631,7 +4631,7 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
 #wallueStudentCourses .student-lesson-actions{display:grid;gap:10px}
 #wallueStudentCourses .student-lesson-actions button{display:block;width:100%;margin:0;padding:13px 16px}
 #wallueStudentCourses .student-lesson-player:empty{display:none}
-body.wallue-student-focus:has(#memberHub:not(.hidden)) main>*:not(#memberHub):not(#wallueAreaStatus){display:none!important}
+body.wallue-student-focus:has(#memberHub:not(.hidden)) main>*:not(#memberHub):not(#wallueAreaStatus):not(:has(#memberHub)){display:none!important}
 body.wallue-student-focus footer{display:none!important}
 #wallueStudentCourses button{border:0;border-radius:24px;padding:10px 16px;background:#32104f;color:#fff;font-weight:800;cursor:pointer}
 #wallueStudentCourses button.secondary{background:#c99a45;color:#2d0e35}
