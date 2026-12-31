@@ -1181,6 +1181,7 @@ if(location.hash==='#area-profissional'){var bloco=document.getElementById('rece
 <div class="wc-acc cursos-main-acc" id="cursos-profissionalizantes-botao"><div class="wc-acc-body cursos-main-body">
 <p class="merch-intro">Escolha um curso e aprenda no celular.</p>
 <p>Você recebe as aulas no formato escolhido no cadastro, material completo, checklist, modelos para copiar, material bônus e certificado de conclusão.</p>
+<p style="text-align:center;margin:16px auto;max-width:640px"><button type="button" id="wallueMyCoursesButton" style="display:block;width:100%;background:#4A1B50;color:#FFF9F1;border:3px solid #C99A45;border-radius:999px;padding:16px 20px;font-weight:900;font-size:18px;cursor:pointer">Meus cursos — já paguei, entrar no meu curso</button></p>
 <div class="course-grid" aria-label="Escolha um curso profissionalizante">
 <div class="course-item"><a class="course-card" href="#curso-captacao-clientes" aria-expanded="false" aria-controls="curso-captacao-clientes"><img data-wallue-b64="/assets-wallue/curso-captacao-clientes-v2.webp.b64" alt="Wallue Conecta — Captação de clientes: Ana apresentando celular e agenda a uma cliente" width="640" height="956" loading="lazy" decoding="async"><span class="course-card-body"><h3>Captação de clientes</h3><p>Confiança, fotos, preço, WhatsApp, fidelização e indicação.</p><span class="course-price-lines"><span class="course-card-price">R$ 16,99</span></span><span class="course-card-action">Ver curso</span></span></a><div class="feature-item course-detail" hidden id="curso-captacao-clientes"><p>Perfil que passa confiança, fotos que vendem, preço sem desvalorizar, atendimento no WhatsApp, fidelização e indicação.</p><p><strong>Bônus:</strong> 5 cards para divulgação, agendinha de lembretes para baixar e imprimir, modelos premium e prioridade em novidades.</p><div class="course-buy-actions" aria-label="Comprar curso"><button type="button" class="course-buy-button" disabled aria-disabled="true">Comprar — R$ 16,99</button></div><p class="course-buy-message" hidden role="status"></p><p class="merch-note"><strong>Antes de pagar:</strong> Curso livre e introdutório, sem registro do MEC. Acesso liberado após a confirmação do pagamento; videoaulas por 12 meses na plataforma, sem download; PDF baixável; certificado após concluir as 5 aulas.</p></div></div>
 <div class="course-item"><a class="course-card" href="#curso-diarista-profissional" aria-expanded="false" aria-controls="curso-diarista-profissional"><img data-wallue-b64="/assets-wallue/curso-diarista-profissional-v3.webp.b64" alt="Wallue Conecta — Diarista profissional: Ana apresentando uma casa organizada" width="640" height="956" loading="lazy" decoding="async"><span class="course-card-body"><h3>Diarista profissional</h3><p>Organização, produtos, orçamento, segurança e fidelização.</p><span class="course-price-lines"><span class="course-card-price">R$ 16,99</span></span><span class="course-card-action">Ver curso</span></span></a><div class="feature-item course-detail" hidden id="curso-diarista-profissional"><p>Organização por ambientes, produtos e superfícies, pontualidade e comunicação, orçamento e segurança, confiança e fidelização.</p><p><strong>Bônus:</strong> 5 cards para divulgação e planilhas de produtos e de rotina para baixar e imprimir.</p><div class="course-buy-actions" aria-label="Comprar curso"><button type="button" class="course-buy-button" disabled aria-disabled="true">Comprar — R$ 16,99</button></div><p class="course-buy-message" hidden role="status"></p><p class="merch-note"><strong>Antes de pagar:</strong> Curso livre e introdutório, sem registro do MEC. Acesso liberado após a confirmação do pagamento; videoaulas por 12 meses na plataforma, sem download; PDF baixável; certificado após concluir as 5 aulas.</p></div></div>
@@ -2643,6 +2644,7 @@ document.getElementById('signupPhoto').addEventListener('change',e=>{const f=e.t
 
 let mode='signup';
 let requestedHubTarget='auto';
+try{if(localStorage.getItem('wallueAfterLoginTarget')==='courses')requestedHubTarget='courses';}catch(e){}
 
 function syncWallueExtraChoices(){
  const profile=document.getElementById('profile').value;
@@ -2792,6 +2794,12 @@ if(mode==='recovery'){
  history.replaceState({},document.title,location.pathname);
  setMode('login');
  document.getElementById('password').value='';
+ try{
+  if(localStorage.getItem('wallueAfterLoginTarget')==='courses'){
+   const {data:{session:recoverySession}}=await supabase.auth.getSession();
+   if(recoverySession?.user){localStorage.removeItem('wallueAfterLoginTarget');requestedHubTarget='auto';await openMemberAreas(recoverySession.user,'courses');}
+  }
+ }catch(e){}
 }else if(mode==='signup'){
 
 if(!approvedCheckoutToken) throw new Error('Conclua o pagamento e aguarde a confirmação antes de preencher o cadastro.');
@@ -2916,6 +2924,7 @@ if(savedPlan&&['client_monthly','professional_monthly','salon_monthly','company_
 }
 await openMemberAreas(result.data.user,requestedHubTarget);
 requestedHubTarget='auto';
+try{localStorage.removeItem('wallueAfterLoginTarget');}catch(e){}
 await refreshSessionControls();
 try{if(new URLSearchParams(location.search).get('renewal')==='pending'){var rm=document.getElementById('directoryMessage');if(rm){rm.textContent='Renovação: se você já pagou, aguarde a confirmação do Mercado Pago e entre novamente para ver seu acesso renovado. Não pague de novo.';rm.className='message';rm.style.display='block';}}}catch(e){}
 checkReturnedCheckout();
@@ -2967,7 +2976,7 @@ function showPasswordRecovery(session){
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')showPasswordRecovery(session);});
 if(location.hash.includes('type=recovery')){supabase.auth.getSession().then(({data:{session}})=>{if(session)showPasswordRecovery(session);});}
 document.getElementById('togglePasswordButton')?.addEventListener('click',()=>{const i=document.getElementById('password');i.type=i.type==='password'?'text':'password';});
-(async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session?.user&&localStorage.getItem('wallue_keep_connected')!=='0'&&!location.search.includes('checkout_token')&&!location.hash.includes('type=recovery')){await openMemberAreas(session.user);}}catch(e){}})();
+(async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session?.user&&localStorage.getItem('wallue_keep_connected')!=='0'&&!location.search.includes('checkout_token')&&!location.search.includes('course_purchase')&&!location.hash.includes('type=recovery')){await openMemberAreas(session.user,requestedHubTarget);}}catch(e){}})();
 async function performSignOut(button){
   button.disabled=true;button.textContent='Saindo…';
   try{
@@ -3218,20 +3227,45 @@ async function openMemberAreas(user,target='auto'){
   signedInUser=user;
   refreshModerationButton(user);
   const {data:profile,error}=await supabase.from('wallue_profiles').select('profile_type,client_intent,full_name,company_name,city,neighborhood,whatsapp,service_interest,service_mode,instagram_url').eq('user_id',user.id).maybeSingle();
-  if(error||!profile){showFeatureMessage('directoryMessage','Seu perfil ainda não está disponível. Entre em contato com o suporte para regularizar o cadastro.',true);return;}
+  if(error){showFeatureMessage('directoryMessage','Seu perfil ainda não está disponível. Entre em contato com o suporte para regularizar o cadastro.',true);return;}
   const {data:subscriptionRows,error:subscriptionError}=await supabase.from('wallue_subscriptions').select('id,status,plan_code,access_expires_at').eq('user_id',user.id).eq('status','authorized').order('updated_at',{ascending:false}).limit(10);
   if(subscriptionError){message.textContent='Não foi possível confirmar seu pagamento agora. Sua área ficará protegida até a verificação ser concluída.';message.className='message error';message.style.display='block';return;}
   const now=Date.now();
   const activeSubscription=(subscriptionRows||[]).find(row=>!row.access_expires_at||Date.parse(row.access_expires_at)>now);
+  // Aluna só de curso: matrícula ativa abre Meus cursos sem exigir associação.
+  let hasActiveCourse=false;
+  try{
+    const {data:enrollments}=await supabase.from('wallue_course_enrollments').select('id,status,expires_at').eq('user_id',user.id).eq('status','ativa').gt('expires_at',new Date(now).toISOString()).limit(1);
+    hasActiveCourse=!!(enrollments&&enrollments.length);
+  }catch(e){}
+  if(!activeSubscription&&hasActiveCourse){
+    signedInProfile=profile?.profile_type||'client';
+    signedInClientIntent=profile?.client_intent||null;
+    memberHub.classList.remove('hidden');
+    document.querySelectorAll('#memberMenu [data-member-view]').forEach(b=>b.classList.toggle('hidden',b.dataset.memberView!=='courses'));
+    document.getElementById('memberRenewButton')?.classList.add('hidden');
+    document.getElementById('memberWelcome').textContent='Olá! Seu curso fica aqui, em Meus cursos. Toque no curso para ver suas aulas liberadas.';
+    showMemberView('courses');
+    return true;
+  }
+  if(!profile){
+    showFeatureMessage('directoryMessage','Seu perfil ainda não está disponível. Entre em contato com o suporte para regularizar o cadastro.',true);
+    return false;
+  }
   if(!activeSubscription){
     memberHub.classList.add('hidden');
     checkoutButton.style.display='block';
     checkoutButton.disabled=false;
     checkoutButton.textContent='Continuar para pagamento';
-    message.textContent='Cadastro localizado. Para liberar sua área, realize o pagamento do período e aguarde a confirmação do Mercado Pago.';
+    message.textContent=target==='courses'
+      ?'Ainda não encontramos um curso liberado nesta conta. Se você já pagou, não pague de novo: aguarde a confirmação e toque em “Meus cursos — já paguei, entrar no meu curso”.'
+      :'Cadastro localizado. Para liberar sua área, realize o pagamento do período e aguarde a confirmação do Mercado Pago.';
     message.className='message';message.style.display='block';
-    return;
+    document.getElementById('registrationPanel').classList.remove('hidden');
+    return false;
   }
+  document.querySelectorAll('#memberMenu [data-member-view]').forEach(b=>{if(!['wallet','moderation','sales'].includes(b.dataset.memberView))b.classList.remove('hidden');});
+  document.getElementById('memberRenewButton')?.classList.remove('hidden');
   signedInProfile=profile.profile_type;
   signedInClientIntent=profile.client_intent||null;
   memberHub.classList.remove('hidden');
@@ -3264,8 +3298,31 @@ async function openMemberAreas(user,target='auto'){
     showMemberView('directory');
   }else if(target==='opportunities'){
     showMemberView('opportunities');
+  }else if(target==='courses'){
+    showMemberView('courses');
   }
+  return true;
 }
+window.wallueOpenLoginForCourses=function(email){
+  requestedHubTarget='courses';
+  try{localStorage.setItem('wallueAfterLoginTarget','courses');}catch(e){}
+  openPublicDirectoryLogin();
+  const emailInput=document.getElementById('email');
+  if(email&&emailInput)emailInput.value=email;
+  message.textContent='Pagamento confirmado. Entre com o e-mail da compra e sua senha para abrir seu curso. Se ainda não tem senha, toque em “Esqueci minha senha” para criar a senha pelo e-mail. Depois de entrar, você cai direto em Meus cursos.';
+  message.className='message';message.style.display='block';
+};
+window.wallueOpenMyCourses=async function(){
+  const {data:{session}}=await supabase.auth.getSession();
+  if(session?.user){
+    const opened=await openMemberAreas(session.user,'courses');
+    return opened!==false;
+  }
+  let pendingEmail='';
+  try{pendingEmail=(JSON.parse(localStorage.getItem('wallueCoursePurchasePending')||'{}').email)||'';}catch(e){}
+  window.wallueOpenLoginForCourses(pendingEmail);
+  return false;
+};
 async function refreshCreditBalance(){
  const {data:ledger,error}=await supabase.from('wallue_referral_credit_ledger')
   .select('id,credits_delta,expires_at,transaction_type,source_credit_id')
@@ -3494,7 +3551,7 @@ const checkout=async(extra={})=>{
     else show('Não foi possível iniciar a compra agora. Nenhum pagamento foi iniciado. Tente de novo em alguns minutos.');
     return;
   }
-  try{if(data.purchase_id)localStorage.setItem('wallueCoursePurchaseId',data.purchase_id);}catch(e){} show('Redirecionando para o pagamento seguro do Mercado Pago…');
+  try{if(data.purchase_id){localStorage.setItem('wallueCoursePurchaseId',data.purchase_id);localStorage.setItem('wallueCoursePurchasePending',JSON.stringify({purchase_id:data.purchase_id,course_code:button.dataset.courseCode||'',email:extra.buyer_email||'',created_at:Date.now()}));}}catch(e){} show('Redirecionando para o pagamento seguro do Mercado Pago…');
   window.location.href=data.checkout_url;
  }catch(e){show('Não foi possível iniciar a compra agora. Nenhum pagamento foi iniciado.');}
  finally{button.disabled=false;button.textContent=old;}
@@ -4501,30 +4558,108 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
     else if(tries>40)clearInterval(timer);
   },250);
 
-    var params=new URLSearchParams(location.search);
-  if(params.get('course_purchase')==='pending'){
-    var purchaseId='';try{purchaseId=localStorage.getItem('wallueCoursePurchaseId')||'';}catch(e){}
-    var clean=function(){try{var u=new URL(location.href);u.searchParams.delete('course_purchase');u.searchParams.delete('course_code');history.replaceState(null,'',u.pathname+u.search+'#cursos-wallue');}catch(e){}};
-    if(purchaseId){
-      var attempts=0;
-      var check=async function(){
-        attempts++;
-        try{
-          var client=window.wallueSupabase;
-          if(!client)throw new Error('carregando');
-          var res=await client.functions.invoke('verify-course-purchase',{body:{purchase_id:purchaseId}});
-          var data=res.data||{};
-          if(data.paid){
-            try{localStorage.removeItem('wallueCoursePurchaseId');}catch(e){}
-            clean();alert(data.message||'Pagamento confirmado. Seu curso já está liberado em Meus cursos.');
-            loadedFor=null;load(true);return;
-          }
-          if(attempts<6){setTimeout(check,5000);return;}
-          clean();alert('Pagamento ainda não confirmado. Não pague de novo. Aguarde alguns minutos e entre em Meus cursos.');
-        }catch(e){if(attempts<6)setTimeout(check,5000);else clean();}
-      };
-      setTimeout(check,1200);
-    }else{clean();}
+  // Retorno do Mercado Pago: painel visível, sem alerta e sem beco sem saída.
+  var myCoursesBtn=document.getElementById('wallueMyCoursesButton');
+  if(myCoursesBtn)myCoursesBtn.addEventListener('click',async function(){
+    myCoursesBtn.disabled=true;
+    try{
+      var tries=0;
+      while(!window.wallueOpenMyCourses&&tries<40){await new Promise(function(r){setTimeout(r,250);});tries++;}
+      if(window.wallueOpenMyCourses)await window.wallueOpenMyCourses();
+    }finally{myCoursesBtn.disabled=false;}
+  });
+  var params=new URLSearchParams(location.search);
+  var pending=null;
+  try{pending=JSON.parse(localStorage.getItem('wallueCoursePurchasePending')||'null');}catch(e){}
+  var purchaseId=(pending&&pending.purchase_id)||'';
+  try{if(!purchaseId)purchaseId=localStorage.getItem('wallueCoursePurchaseId')||'';}catch(e){}
+  var pendingEmail=(pending&&pending.email)||'';
+  var returnedFromPayment=params.get('course_purchase')==='pending';
+  var pendingFresh=!pending||!pending.created_at||(Date.now()-pending.created_at<30*24*60*60*1000);
+  if((returnedFromPayment||purchaseId)&&pendingFresh){
+    var clean=function(){try{var u=new URL(location.href);u.searchParams.delete('course_purchase');u.searchParams.delete('course_code');history.replaceState(null,'',u.pathname+u.search);}catch(e){}};
+    var returnPanel=document.createElement('section');
+    returnPanel.id='walluePaymentReturn';
+    returnPanel.setAttribute('role','status');
+    returnPanel.setAttribute('aria-live','polite');
+    returnPanel.style.cssText='max-width:760px;margin:18px auto;padding:22px;border:3px solid #C99A45;border-radius:22px;background:#FFF9F1;color:#2D0E35;text-align:center;box-shadow:0 10px 28px #32104f26';
+    returnPanel.innerHTML='<h3 style="margin:0 0 10px;color:#4A1B50;font-size:24px">Você voltou do Mercado Pago. Não pague de novo.</h3>'+
+      '<p class="wallue-return-status" style="font-size:17px;line-height:1.55;margin:0 0 16px">Estamos conferindo a confirmação do seu pagamento. Assim que confirmar, seu curso abre direto em Meus cursos.</p>'+
+      '<button type="button" class="wallue-return-button" style="display:block;width:100%;background:#4A1B50;color:#FFF9F1;border:3px solid #C99A45;border-radius:999px;padding:16px 20px;font-weight:900;font-size:18px;cursor:pointer">Já paguei — entrar no meu curso</button>'+
+      '<button type="button" class="wallue-return-close" style="margin-top:12px;background:transparent;border:0;color:#4A1B50;font-weight:800;text-decoration:underline;cursor:pointer">Fechar por agora</button>';
+    var mainEl=document.querySelector('main');
+    if(mainEl&&mainEl.firstChild)mainEl.insertBefore(returnPanel,mainEl.firstChild);
+    else document.body.insertBefore(returnPanel,document.body.firstChild);
+    setTimeout(function(){returnPanel.scrollIntoView({behavior:'smooth',block:'start'});},80);
+    var returnStatus=returnPanel.querySelector('.wallue-return-status');
+    var returnButton=returnPanel.querySelector('.wallue-return-button');
+    returnPanel.querySelector('.wallue-return-close').addEventListener('click',function(){returnPanel.remove();});
+    var paidConfirmed=false,checking=false,attempts=0,autoTimer=null;
+    var waitFor=function(name){return new Promise(function(resolve){var t=0;var iv=setInterval(function(){t++;if(window[name]||t>40){clearInterval(iv);resolve(window[name]||null);}},250);});};
+    var openCourse=async function(){
+      var opener=await waitFor('wallueOpenMyCourses');
+      loadedFor=null;
+      if(opener){
+        var opened=await opener();
+        if(opened){returnPanel.remove();load(true);return;}
+        // Sem login: a tela de entrar já abriu com o e-mail da compra.
+        returnStatus.textContent='Pagamento confirmado. Entre com o e-mail da compra e sua senha. Se ainda não tem senha, toque em “Esqueci minha senha” para criar a senha pelo e-mail. Depois de entrar, você cai direto em Meus cursos.';
+        returnButton.textContent='Entrar e abrir meu curso';
+        return;
+      }
+      var hub=document.getElementById('memberHub');
+      if(hub){hub.classList.remove('hidden');panel.classList.remove('hidden');load(true);hub.scrollIntoView({behavior:'smooth',block:'start'});}
+    };
+    var check=async function(manual){
+      if(paidConfirmed){await openCourse();return;}
+      if(checking)return;
+      if(!purchaseId){
+        returnStatus.textContent='Não encontramos os dados desta compra neste aparelho para conferir sozinhos. Toque no botão para entrar e abrir Meus cursos. Não pague de novo.';
+        if(manual)await openCourse();
+        return;
+      }
+      checking=true;attempts++;
+      returnButton.disabled=true;returnButton.textContent='Conferindo seu pagamento…';
+      try{
+        var client=window.wallueSupabase;
+        if(!client)throw new Error('carregando');
+        var res=await client.functions.invoke('verify-course-purchase',{body:{purchase_id:purchaseId}});
+        var data=res.data||{};
+        if(data.paid){
+          paidConfirmed=true;
+          try{localStorage.removeItem('wallueCoursePurchaseId');localStorage.removeItem('wallueCoursePurchasePending');localStorage.setItem('wallueAfterLoginTarget','courses');}catch(e){}
+          clean();
+          returnStatus.textContent='Pagamento confirmado. Seu curso já está liberado. Estamos abrindo Meus cursos para você.';
+          returnButton.disabled=false;returnButton.textContent='Entrar no meu curso';
+          await openCourse();
+          return;
+        }
+        if(attempts<36){
+          returnStatus.textContent='Ainda estamos aguardando a confirmação do Mercado Pago. Não pague de novo. A conferência continua sozinha por alguns minutos e o botão fica aqui para você conferir na hora.';
+          autoTimer=setTimeout(function(){check(false);},5000);
+        }else{
+          returnStatus.textContent='Ainda não recebemos a confirmação do Mercado Pago. Não pague de novo. Aguarde alguns minutos e toque no botão para conferir de novo, ou entre em Meus cursos pelo botão na aba de cursos.';
+        }
+      }catch(e){
+        if(attempts<36){
+          returnStatus.textContent='Estamos conferindo a confirmação do seu pagamento. Não pague de novo.';
+          autoTimer=setTimeout(function(){check(false);},5000);
+        }else{
+          returnStatus.textContent='Não deu para conferir agora. Não pague de novo. Toque no botão para tentar de novo em alguns minutos.';
+        }
+      }finally{
+        checking=false;
+        if(!paidConfirmed){returnButton.disabled=false;returnButton.textContent='Já paguei — entrar no meu curso';}
+      }
+    };
+    returnButton.addEventListener('click',function(){
+      if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}
+      if(paidConfirmed){openCourse();return;}
+      attempts=0;check(true);
+    });
+    setTimeout(function(){check(false);},600);
+  }else if(returnedFromPayment){
+    try{var u2=new URL(location.href);u2.searchParams.delete('course_purchase');u2.searchParams.delete('course_code');history.replaceState(null,'',u2.pathname+u2.search);}catch(e){}
   }
 })();
 </script>
