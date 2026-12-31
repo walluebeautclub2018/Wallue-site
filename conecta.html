@@ -2178,7 +2178,7 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <button type="button" data-member-view="moderation" id="memberModerationButton" class="hidden">Aprovação de fotos <span id="moderationCount"></span></button>
 <button type="button" data-member-view="sales" id="memberSalesButton" class="hidden">Vendas e vendedores</button>
 </nav>
-<section class="feature-panel hidden" id="memberCoursesPanel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Meus cursos</h3><div id="sellerCourseBonus" class="feature-list"></div><p class="fine">Seus cursos ficam aqui, no seu acesso. Videoaulas, apostilas e PDFs ficam travados e só destravam após a confirmação do pagamento.</p><div class="feature-list"><div class="feature-item"><strong>Captação de clientes para profissionais</strong><ul><li>🔒 Apostila completa — 42 páginas (Aulas 1 a 5)</li><li>🔒 Kit de Precificação (extensão) — Apostila de 7 páginas</li></ul><p class="fine">PDF travado: abre aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div><div class="feature-item"><strong>Cuidador de idosos — Iniciante introdutório</strong><ul><li>🔒 Apostila resumida — 22 páginas</li></ul><p class="fine">PDF travado: abre aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div><div class="feature-item"><strong>Cuidador de idosos — Completo introdutório</strong><ul><li>🔒 Apostila completa da aluna — 26 páginas</li><li>🔒 Checklist prático — 2 páginas</li><li>🔒 Modelos de registros e comunicação com a família — 3 páginas</li><li>🔒 Guia de bolso — 2 páginas</li></ul><p class="fine">PDF travado: abre aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div><div class="feature-item"><strong>Cuidador de idosos — Extensão / Ampliação do curso completo</strong><ul><li>🔒 Apostila da ampliação — 24 páginas</li><li>🔒 Módulo 1 — Demência e Alzheimer · PDF de 11 páginas · vídeo de 1min55s</li><li>🔒 Módulo 2 — Primeiros socorros básicos e emergência · PDF de 11 páginas · vídeo de 2min04s</li><li>🔒 Módulo 3 — Registro profissional do cuidado · PDF de 11 páginas · vídeo de 1min48s</li><li>🔒 Módulo 4 — Entrevista, acordo e seu futuro · PDF de 11 páginas · vídeo de 1min52s</li></ul><p class="fine">PDF travado: abre aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div><div class="feature-item"><strong>Serviços gerais</strong><ul><li>🔒 Aula 2 — Apostila de 13 páginas</li><li>🔒 Aula 3 — Apostila de 13 páginas</li><li>🔒 Aula 4 — Apostila de 13 páginas</li><li>🔒 Aula 5 — Apostila de 13 páginas</li></ul><p class="fine">PDF travado: abre aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div><div class="feature-item"><strong>Babá</strong><ul><li>🔒 Apostila completa — 13 páginas</li></ul><p class="fine">PDF travado: abre aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div><div class="feature-item"><strong>Computação básica</strong><ul><li>🔒 Apostila completa — 14 páginas</li></ul><p class="fine">PDF travado: abre aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div><div class="feature-item"><strong>Home Care introdutório</strong><ul><li>🔒 Aula 1 — O que é Home Care e seus limites · vídeo de 2min07s</li><li>🔒 Aula 2 — Rotina, higiene e conforto · vídeo de 2min05s</li><li>🔒 Aula 3 — Alimentação, hidratação e remédios · vídeo de 2min08s</li><li>🔒 Aula 4 — Mobilidade, quedas e segurança · vídeo de 2min07s</li><li>🔒 Aula 5 — Registros, família e seu futuro · vídeo de 2min04s</li><li>🔒 Apostila completa — 18 páginas</li></ul><p class="fine">Conteúdo travado: vídeos e PDF abrem aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div><div class="feature-item"><strong>Intensivo de Primeiros Socorros para diversas áreas</strong><ul><li>🔒 Videoaula completa · 12min56s</li><li>🔒 Apostila completa — 20 páginas</li><li>🔒 <strong>Bônus do curso: checklist prático — 2 páginas</strong></li></ul><p class="fine">Conteúdo travado: vídeo e PDFs abrem aqui, logada, só após a confirmação do pagamento. Sem link público do conteúdo completo.</p></div></div></section>
+<section class="feature-panel hidden" id="memberCoursesPanel"><div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div><h3>Meus cursos</h3><div id="sellerCourseBonus" class="feature-list"></div><p class="fine">Aqui aparece somente o curso que você comprou, com as aulas liberadas. Os outros cursos ficam na aba pública Cursos profissionalizantes.</p></section>
 <section class="feature-panel hidden" id="creditWalletPanel">
 <div class="feature-actions member-back"><button type="button" data-member-view="menu">Voltar ao menu</button></div>
 <h3>Minha carteira de créditos</h3>
@@ -3284,7 +3284,9 @@ async function openMemberAreas(user,target='auto'){
   if(['professional','salon'].includes(profile.profile_type)){await uploadPendingProfilePhoto(user);await loadMyMedia();}
   await renderProfilePreview(profile);
   const profileLabels={client:profile.client_intent==='job_opportunities'?'Pessoa em busca de emprego':'Cliente que procura serviços de beleza',professional:'Profissional',salon:'Salão de beleza',company:'Empresa'};
-  document.getElementById('memberWelcome').textContent='Olá! Esta é sua área Wallue Conecta. Perfil de acesso: '+(profileLabels[profile.profile_type]||'Associado')+'.';
+  document.getElementById('memberWelcome').textContent=(target==='courses'&&hasActiveCourse)
+    ?'Olá! Você está no seu curso. Suas aulas liberadas ficam em Meus cursos, logo abaixo.'
+    :'Olá! Esta é sua área Wallue Conecta. Perfil de acesso: '+(profileLabels[profile.profile_type]||'Associado')+'.';
   // Pré-carrega os dados sem abrir ferramentas incompatíveis com o perfil.
   if(profile.profile_type==='client'&&profile.client_intent!=='job_opportunities')await loadDirectory();
   if(['client','professional','salon','company'].includes(profile.profile_type))await loadOpportunities();
@@ -4537,7 +4539,7 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
     var res=await client.functions.invoke('wallue-cursos',{body:Object.assign({action:action},extra||{})});
     if(res.error){
       var msg='';try{msg=(await res.error.context.json()).error||'';}catch(e){}
-      throw new Error(msg||'Não deu para abrir agora. Tente de novo em instantes.');
+      throw new Error(msg||'Não conseguimos carregar seu curso agora.');
     }
     return res.data;
   }
@@ -4551,24 +4553,119 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
       '<p>Curso livre e introdutório, sem registro do MEC.</p></div>'+
       '<p><button type="button" class="secondary" id="walluePrintCertificate">Imprimir / salvar certificado</button></p>';
   }
+  function actionButtons(){
+    return '<p style="display:grid;gap:10px;margin-top:14px">'+
+      '<button type="button" data-student-retry>Tentar de novo</button>'+
+      '<button type="button" class="secondary" data-student-paid>Já paguei — conferir meu curso</button>'+
+      '<button type="button" class="secondary" data-student-other-email>Entrar com outro e-mail</button>'+
+      '<button type="button" class="secondary" data-student-see-courses>Ver cursos profissionalizantes</button></p>';
+  }
+  function bindActions(){
+    var retry=box.querySelector('[data-student-retry]');
+    if(retry)retry.addEventListener('click',function(){loadedFor=null;load(true);});
+    var paid=box.querySelector('[data-student-paid]');
+    if(paid)paid.addEventListener('click',async function(){
+      paid.disabled=true;paid.textContent='Conferindo seu pagamento…';
+      try{
+        var pending=null;try{pending=JSON.parse(localStorage.getItem('wallueCoursePurchasePending')||'null');}catch(e){}
+        var pid=(pending&&pending.purchase_id)||'';
+        try{if(!pid)pid=localStorage.getItem('wallueCoursePurchaseId')||'';}catch(e){}
+        if(pid&&window.wallueSupabase){
+          await window.wallueSupabase.functions.invoke('verify-course-purchase',{body:{purchase_id:pid}});
+        }
+      }catch(e){}
+      loadedFor=null;load(true);
+    });
+    var other=box.querySelector('[data-student-other-email]');
+    if(other)other.addEventListener('click',async function(){
+      try{await window.wallueSupabase.auth.signOut();}catch(e){}
+      loadedFor=null;
+      if(window.wallueOpenLoginForCourses)window.wallueOpenLoginForCourses('');
+    });
+    var see=box.querySelector('[data-student-see-courses]');
+    if(see)see.addEventListener('click',function(){
+      var tab=document.querySelector('[data-main-tab="cursos-wallue"]');
+      if(tab){tab.click();tab.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  }
+  function showEmpty(){
+    box.innerHTML='<h4>Área da aluna</h4><p class="student-status">Ainda não encontramos um curso liberado nesta conta. '+
+      'Se você já pagou, não pague de novo: confira se entrou com o mesmo e-mail da compra e toque em “Já paguei — conferir meu curso”. '+
+      'Se comprou com outro e-mail, toque em “Entrar com outro e-mail”.</p>'+actionButtons();
+    status=box.querySelector('.student-status');bindActions();
+  }
+  function showError(){
+    box.innerHTML='<h4>Área da aluna</h4><p class="student-status">Não conseguimos carregar seu curso agora. '+
+      'Seu pagamento não se perde por isso e você não precisa pagar de novo. Toque em “Tentar de novo” em alguns instantes. '+
+      'Se já pagou, toque também em “Já paguei — conferir meu curso”.</p>'+actionButtons();
+    status=box.querySelector('.student-status');bindActions();
+  }
+  async function fallbackCourses(user){
+    var client=window.wallueSupabase;
+    var enrRes=await client.from('wallue_course_enrollments')
+      .select('id,course_id,status,starts_at,expires_at,certificate_code,certificate_issued_at')
+      .eq('user_id',user.id).eq('status','ativa').gt('expires_at',new Date().toISOString())
+      .order('created_at',{ascending:false});
+    if(enrRes.error)throw enrRes.error;
+    var enrollments=enrRes.data||[];
+    if(!enrollments.length)return [];
+    var catalog=await invoke('catalog');
+    var byId={};(catalog.courses||[]).forEach(function(c){byId[c.id]=c;});
+    var out=[];
+    for(var i=0;i<enrollments.length;i++){
+      var e=enrollments[i],course=byId[e.course_id];
+      if(!course)continue;
+      var progRes=await client.from('wallue_course_progress').select('lesson_id').eq('user_id',user.id).eq('course_id',e.course_id);
+      var done=new Set(((progRes&&progRes.data)||[]).map(function(x){return x.lesson_id;}));
+      out.push({enrollment:e,course:course,
+        lessons:(course.lessons||[]).map(function(l){return {id:l.id,position:l.position,title:l.title,duration_seconds:l.duration_seconds,pdf_available:true,completed:done.has(l.id)};}),
+        completed_lessons:done.size,
+        certificate_eligible:done.size>=(course.total_lessons||0)});
+    }
+    return out;
+  }
   async function load(force){
     if(loading)return;
     var client=window.wallueSupabase;
     if(!client){status.textContent='A área da aluna ainda está carregando. Atualize a página e tente de novo.';return;}
     var sess=await client.auth.getSession();
     var user=sess&&sess.data&&sess.data.session&&sess.data.session.user;
-    if(!user){status.textContent='Entre com seu e-mail e senha para ver suas aulas liberadas.';loadedFor=null;return;}
+    if(!user){
+      box.innerHTML='<h4>Área da aluna</h4><p class="student-status">Entre com o e-mail e a senha da compra para ver seu curso liberado.</p>'+actionButtons();
+      status=box.querySelector('.student-status');bindActions();loadedFor=null;return;
+    }
     if(!force&&loadedFor===user.id)return;
-    loading=true;status.textContent='Carregando suas aulas…';
+    loading=true;
+    box.innerHTML='<h4>Área da aluna</h4><p class="student-status">Carregando seu curso…</p>';
+    status=box.querySelector('.student-status');
     try{
-      var data=await invoke('my_courses');
-      loadedFor=user.id;
-      var courses=(data&&data.my_courses)||[];
-      if(!courses.length){
-        box.innerHTML='<h4>Área da aluna</h4><p class="student-status">Nenhum curso liberado ainda nesta conta. Quando o pagamento for confirmado, suas aulas aparecem aqui.</p>';
-        status=box.querySelector('.student-status');return;
+      var courses=null;
+      try{
+        var data=await invoke('my_courses');
+        courses=((data&&data.my_courses)||[]).filter(function(item){
+          var e=item.enrollment||{};
+          return e.status==='ativa'&&(!e.expires_at||Date.parse(e.expires_at)>Date.now());
+        });
+      }catch(firstError){
+        try{await client.auth.refreshSession();}catch(e){}
+        try{
+          var data2=await invoke('my_courses');
+          courses=((data2&&data2.my_courses)||[]).filter(function(item){
+            var e=item.enrollment||{};
+            return e.status==='ativa'&&(!e.expires_at||Date.parse(e.expires_at)>Date.now());
+          });
+        }catch(secondError){
+          courses=await fallbackCourses(user);
+        }
       }
-      var html='<h4>Área da aluna</h4><p class="student-status">Suas aulas liberadas ficam aqui. O vídeo abre só para você, logada.</p>';
+      loadedFor=user.id;
+      if(!courses.length){showEmpty();return;}
+      var firstTitle=(courses[0].course||{}).title||'seu curso';
+      var html='<h4>Área da aluna</h4><p class="student-status">'+
+        (courses.length===1
+          ? 'Você está no seu curso: <strong>'+esc(firstTitle)+'</strong>. Suas aulas liberadas estão logo abaixo.'
+          : 'Seus cursos comprados estão logo abaixo, com as aulas liberadas.')+
+        ' O vídeo abre só para você, logada.</p>';
       courses.forEach(function(item,ci){
         var course=item.course||{},enr=item.enrollment||{};
         html+='<article class="student-course" data-course-index="'+ci+'"><strong>'+esc(course.title||'Curso')+'</strong>'+
@@ -4584,7 +4681,7 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
         if(item.certificate_eligible||enr.certificate_code){
           html+='<p><button type="button" data-certificate="'+esc(course.code)+'">Emitir / ver certificado</button></p><div class="student-certificate"></div>';
         }else{
-          html+='<p>Certificado: conclua todas as aulas para emitir.</p>';
+          html+='<p>Certificado de conclusão: conclua todas as aulas do seu curso para emitir.</p>';
         }
         html+='</article>';
       });
@@ -4617,9 +4714,10 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
           holder.scrollIntoView({behavior:'smooth',block:'nearest'});
         }catch(e){alert(e.message);}finally{btn.disabled=false;}
       });});
-    }catch(e){status.textContent=e.message;}
+    }catch(e){loadedFor=null;showError();}
     finally{loading=false;}
   }
+  window.wallueLoadMyCourses=load;
   var btn=document.getElementById('memberCoursesButton');
   if(btn)btn.addEventListener('click',function(){setTimeout(function(){load(false);},350);});
   new MutationObserver(function(){if(!panel.classList.contains('hidden'))load(false);})
