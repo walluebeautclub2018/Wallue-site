@@ -2166,7 +2166,7 @@ conferir();client.auth.onAuthStateChange(function(){conferir();});},250);
 <div class="feature-item" style="margin-top:16px;text-align:center"><strong>Quer abrir um perfil completo?</strong><p>Crie sua conta ou entre na Wallue Conecta para acessar as funcionalidades reservadas aos participantes.</p><button type="button" id="publicDirectoryLogin" class="primary">Criar conta ou entrar</button></div>
 </section>
 <section class="panel hidden" id="memberHub">
-<h2 style="color:var(--purple);margin-top:0">Meu Espaço Wallue</h2><p id="memberWelcome" class="fine"></p><div style="display:flex;justify-content:flex-end;margin:8px 0 16px"><button type="button" id="memberSignOutButton" style="border:1px solid #d9cddd;border-radius:22px;background:#f1e6d8;color:#32104f;padding:10px 16px;font-weight:700">Sair da conta</button></div><nav class="member-menu" id="memberMenu" aria-label="Menu do Meu Espaço">
+<h2 style="color:var(--purple);margin-top:0">Meu Espaço Wallue</h2><p id="memberWelcome" class="fine"></p><div style="display:flex;justify-content:flex-end;margin:8px 0 16px"><button type="button" id="memberSignOutButton" style="border:1px solid #d9cddd;border-radius:22px;background:#f1e6d8;color:#32104f;padding:10px 16px;font-weight:700">Sair e entrar de novo</button></div><nav class="member-menu" id="memberMenu" aria-label="Menu do Meu Espaço">
 <button type="button" data-member-view="profile">Acessar perfil</button>
 <button type="button" data-member-view="edit">Atualizar cadastro</button>
 <button type="button" data-member-view="photos" id="memberAreaButton">Meu perfil e minhas fotos</button>
@@ -2985,16 +2985,18 @@ async function performSignOut(button){
     memberHub.classList.add('hidden');
     document.getElementById('mediaPanel').classList.add('hidden');
     document.getElementById('authForm').reset();
-    setMode('signup');
+    document.getElementById('registrationPanel').classList.remove('hidden');
+    document.getElementById('authForm').classList.remove('hidden');
+    setMode('login');
     sessionControls.classList.add('hidden');
     sessionControls.style.display='none';
-    message.textContent='Você saiu da conta. Agora pode criar um novo cadastro ou entrar com outra conta.';
+    message.textContent='Você saiu da conta. Agora entre com o seu e-mail e a sua senha. Se você tiver curso comprado nesta conta, o sistema reconhece o seu e-mail e abre direto o seu curso.';
     message.className='message';message.style.display='block';
     document.getElementById('registrationPanel').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(err){
     sessionStatusText.textContent='Não foi possível sair da conta: '+(err.message||'Tente novamente.');
   }finally{
-    button.disabled=false;button.textContent='Sair da conta';
+    button.disabled=false;button.textContent=button.id==='memberSignOutButton'?'Sair e entrar de novo':'Sair da conta';
   }
 }
 document.getElementById('signOutButton').addEventListener('click',()=>performSignOut(document.getElementById('signOutButton')));
@@ -3233,10 +3235,11 @@ async function openMemberAreas(user,target='auto'){
   const now=Date.now();
   const activeSubscription=(subscriptionRows||[]).find(row=>!row.access_expires_at||Date.parse(row.access_expires_at)>now);
   // Aluna só de curso: matrícula ativa abre Meus cursos sem exigir associação.
-  let hasActiveCourse=false;
+  let hasActiveCourse=false;let activeCourseCount=0;
   try{
-    const {data:enrollments}=await supabase.from('wallue_course_enrollments').select('id,status,expires_at').eq('user_id',user.id).eq('status','ativa').gt('expires_at',new Date(now).toISOString()).limit(1);
-    hasActiveCourse=!!(enrollments&&enrollments.length);
+    const {data:enrollments}=await supabase.from('wallue_course_enrollments').select('id,status,expires_at').eq('user_id',user.id).eq('status','ativa').gt('expires_at',new Date(now).toISOString()).limit(20);
+    activeCourseCount=(enrollments||[]).length;
+    hasActiveCourse=activeCourseCount>0;
   }catch(e){}
   if(!activeSubscription&&hasActiveCourse){
     signedInProfile=profile?.profile_type||'client';
@@ -3244,7 +3247,7 @@ async function openMemberAreas(user,target='auto'){
     memberHub.classList.remove('hidden');
     document.querySelectorAll('#memberMenu [data-member-view]').forEach(b=>b.classList.toggle('hidden',b.dataset.memberView!=='courses'));
     document.getElementById('memberRenewButton')?.classList.add('hidden');
-    document.getElementById('memberWelcome').textContent='Olá! Seu curso fica aqui, em Meus cursos. Toque no curso para ver suas aulas liberadas.';
+    document.getElementById('memberWelcome').textContent=activeCourseCount>1?'Olá! Estes são os cursos que você comprou. Toque no curso que você quer ver agora.':'Olá! Você está no seu curso. Suas aulas liberadas estão logo abaixo.';
     showMemberView('courses');
     return true;
   }
@@ -3284,23 +3287,25 @@ async function openMemberAreas(user,target='auto'){
   if(['professional','salon'].includes(profile.profile_type)){await uploadPendingProfilePhoto(user);await loadMyMedia();}
   await renderProfilePreview(profile);
   const profileLabels={client:profile.client_intent==='job_opportunities'?'Pessoa em busca de emprego':'Cliente que procura serviços de beleza',professional:'Profissional',salon:'Salão de beleza',company:'Empresa'};
-  document.getElementById('memberWelcome').textContent=(target==='courses'&&hasActiveCourse)
-    ?'Olá! Você está no seu curso. Suas aulas liberadas ficam em Meus cursos, logo abaixo.'
+  document.getElementById('memberWelcome').textContent=hasActiveCourse
+    ?(activeCourseCount>1?'Olá! Estes são os cursos que você comprou. Toque no curso que você quer ver agora.':'Olá! Você está no seu curso. Suas aulas liberadas estão logo abaixo.')
     :'Olá! Esta é sua área Wallue Conecta. Perfil de acesso: '+(profileLabels[profile.profile_type]||'Associado')+'.';
   // Pré-carrega os dados sem abrir ferramentas incompatíveis com o perfil.
   if(profile.profile_type==='client'&&profile.client_intent!=='job_opportunities')await loadDirectory();
   if(['client','professional','salon','company'].includes(profile.profile_type))await loadOpportunities();
   if(['professional','salon','client'].includes(profile.profile_type))await loadMyInterests();
   if(canPublish)await loadReceivedInterests();
+  // Login reconhecido pelo e-mail: quem tem curso comprado cai direto em
+  // Meus cursos. Um curso só abre com as aulas; mais de um mostra a lista
+  // dos comprados para a aluna tocar no curso que quer ver agora.
+  const loginTarget=(target==='auto'&&hasActiveCourse)?'courses':target;
   showMemberView('menu',false);
   memberHub.scrollIntoView({behavior:'smooth',block:'start'});
-  // Os atalhos do painel público devem abrir diretamente a ferramenta solicitada
-  // depois que o login e a assinatura autorizada forem confirmados.
-  if(target==='client'){
+  if(loginTarget==='client'){
     showMemberView('directory');
-  }else if(target==='opportunities'){
+  }else if(loginTarget==='opportunities'){
     showMemberView('opportunities');
-  }else if(target==='courses'){
+  }else if(loginTarget==='courses'){
     showMemberView('courses');
   }
   return true;
@@ -4664,13 +4669,16 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
       var html='<h4>Área da aluna</h4><p class="student-status">'+
         (courses.length===1
           ? 'Você está no seu curso: <strong>'+esc(firstTitle)+'</strong>. Suas aulas liberadas estão logo abaixo.'
-          : 'Seus cursos comprados estão logo abaixo, com as aulas liberadas.')+
+          : 'Estes são os cursos que você comprou. Toque no curso que você quer ver agora.')+
         ' O vídeo abre só para você, logada.</p>';
       courses.forEach(function(item,ci){
         var course=item.course||{},enr=item.enrollment||{};
+        var many=courses.length>1;
         html+='<article class="student-course" data-course-index="'+ci+'"><strong>'+esc(course.title||'Curso')+'</strong>'+
           '<p>Progresso: '+esc(item.completed_lessons)+' de '+esc(course.total_lessons)+' aulas</p>'+
-          '<p>Acesso até '+esc(fmtDate(enr.expires_at))+'</p><div class="student-player"></div>';
+          '<p>Acesso até '+esc(fmtDate(enr.expires_at))+'</p>'+
+          (many?'<p><button type="button" data-open-course="'+ci+'" aria-expanded="false">Abrir este curso</button></p>':'')+
+          '<div class="student-course-body"'+(many?' hidden':'')+'><div class="student-player"></div>';
         (item.lessons||[]).forEach(function(lesson){
           html+='<div class="student-lesson"><span>'+(lesson.completed?'✅ ':'')+esc(lesson.title)+'</span><span>'+
             '<button type="button" data-lesson-video="'+esc(lesson.id)+'">Assistir</button> '+
@@ -4683,9 +4691,19 @@ details.wc-acc .wc-acc{box-sizing:border-box;width:100%;margin:12px 0}
         }else{
           html+='<p>Certificado de conclusão: conclua todas as aulas do seu curso para emitir.</p>';
         }
-        html+='</article>';
+        html+='</div></article>';
       });
       box.innerHTML=html;status=box.querySelector('.student-status');
+      box.querySelectorAll('[data-open-course]').forEach(function(btn){btn.addEventListener('click',function(){
+        var body=btn.closest('.student-course').querySelector('.student-course-body');
+        var opening=body.hidden;
+        box.querySelectorAll('.student-course-body').forEach(function(b){b.hidden=true;});
+        box.querySelectorAll('[data-open-course]').forEach(function(b){b.setAttribute('aria-expanded','false');b.textContent='Abrir este curso';});
+        body.hidden=!opening;
+        btn.setAttribute('aria-expanded',opening?'true':'false');
+        btn.textContent=opening?'Fechar este curso':'Abrir este curso';
+        if(opening)btn.closest('.student-course').scrollIntoView({behavior:'smooth',block:'start'});
+      });});
       box.querySelectorAll('[data-lesson-video]').forEach(function(btn){btn.addEventListener('click',async function(){
         btn.disabled=true;try{
           var d=await invoke('lesson_url',{lesson_id:btn.dataset.lessonVideo,kind:'video'});
